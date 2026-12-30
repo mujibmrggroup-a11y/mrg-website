@@ -47,23 +47,23 @@ export interface EnquirySubmission {
  * photography sourced directly from mrggroup.ae.
  */
 export const MEDIA_ASSETS = {
-  logo: '/src/assets/mrg/logo_mrg.png',
-  logoTransparent: '/src/assets/mrg/logo_mrg_transparent.png',
-  hero: '/src/assets/mrg/b10.jpg',
-  heroVilla: '/src/assets/mrg/b16.jpg',
-  substructure: '/src/assets/mrg/srv_stw.jpg',
-  roofGrs3d: '/src/assets/mrg/srv_grs.jpg',
-  roofDeck: '/src/assets/mrg/grs6.jpg',
-  flooring: '/src/assets/mrg/srv_fwp.jpg',
-  wetArea3d: '/src/assets/mrg/srv_wetarea.jpg',
-  grpLining: '/src/assets/mrg/grp1.jpg',
-  swimmingPool: '/src/assets/mrg/srv_wtsp.jpg',
-  polyurea: '/src/assets/mrg/puc1.jpg',
-  eifs: '/src/assets/mrg/eifs4.jpg',
-  crackInjection3d: '/src/assets/mrg/srv_icr.jpg',
-  projectMajaz: '/src/assets/mrg/proj_ak3.jpg',
-  projectDewa: '/src/assets/mrg/proj_p7.jpg',
-  projectHotel: '/src/assets/mrg/proj_p12.jpg',
+  logo: './src/assets/mrg/logo_mrg.png',
+  logoTransparent: './src/assets/mrg/logo_mrg_transparent.png',
+  hero: './src/assets/mrg/b10.jpg',
+  heroVilla: './src/assets/mrg/b16.jpg',
+  substructure: './src/assets/mrg/srv_stw.jpg',
+  roofGrs3d: './src/assets/mrg/srv_grs.jpg',
+  roofDeck: './src/assets/mrg/grs6.jpg',
+  flooring: './src/assets/mrg/srv_fwp.jpg',
+  wetArea3d: './src/assets/mrg/srv_wetarea.jpg',
+  grpLining: './src/assets/mrg/grp1.jpg',
+  swimmingPool: './src/assets/mrg/srv_wtsp.jpg',
+  polyurea: './src/assets/mrg/puc1.jpg',
+  eifs: './src/assets/mrg/eifs4.jpg',
+  crackInjection3d: './src/assets/mrg/srv_icr.jpg',
+  projectMajaz: './src/assets/mrg/proj_ak3.jpg',
+  projectDewa: './src/assets/mrg/proj_p7.jpg',
+  projectHotel: './src/assets/mrg/proj_p12.jpg',
 } as const;
 
 export const COMPANY_INFO = {
@@ -330,13 +330,13 @@ export interface ClientLogo {
 }
 
 export const MATERIAL_PARTNERS = [
-  { name: 'BASF', specialty: 'Construction Chemicals', logo: '/src/assets/mrg/suppliers/basf.jpg' },
-  { name: 'Sika', specialty: 'Waterproofing & Sealants', logo: '/src/assets/mrg/suppliers/sika1.jpg' },
-  { name: 'Fosroc', specialty: 'Structural Systems', logo: '/src/assets/mrg/suppliers/Fosroc.jpg' },
-  { name: 'Awazel', specialty: 'Bituminous Membranes', logo: '/src/assets/mrg/suppliers/Awazel-Logo.jpg' },
-  { name: 'Pidilite', specialty: 'Specialty Adhesives', logo: '/src/assets/mrg/suppliers/Pidilite.jpg' },
-  { name: 'Falcon', specialty: 'Insulation Systems', logo: '/src/assets/mrg/suppliers/falcon.jpg' },
-  { name: 'Styro', specialty: 'EPS & PIR Thermal Boards', logo: '/src/assets/mrg/suppliers/styro.jpg' },
+  { name: 'BASF', specialty: 'Construction Chemicals', logo: './src/assets/mrg/suppliers/basf.jpg' },
+  { name: 'Sika', specialty: 'Waterproofing & Sealants', logo: './src/assets/mrg/suppliers/sika1.jpg' },
+  { name: 'Fosroc', specialty: 'Structural Systems', logo: './src/assets/mrg/suppliers/Fosroc.jpg' },
+  { name: 'Awazel', specialty: 'Bituminous Membranes', logo: './src/assets/mrg/suppliers/Awazel-Logo.jpg' },
+  { name: 'Pidilite', specialty: 'Specialty Adhesives', logo: './src/assets/mrg/suppliers/Pidilite.jpg' },
+  { name: 'Falcon', specialty: 'Insulation Systems', logo: './src/assets/mrg/suppliers/falcon.jpg' },
+  { name: 'Styro', specialty: 'EPS & PIR Thermal Boards', logo: './src/assets/mrg/suppliers/styro.jpg' },
 ] as const;
 
 const GOVERNMENT_CLIENT_IDS = [
@@ -352,14 +352,14 @@ const PRIVATE_CLIENT_IDS = [
 
 export const GOVERNMENT_CLIENTS: ClientLogo[] = GOVERNMENT_CLIENT_IDS.map((id, idx) => ({
   id,
-  logo: `/src/assets/mrg/clients/${id}.jpg`,
+  logo: `./src/assets/mrg/clients/${id}.jpg`,
   group: 'government',
   alt: `MRG Group government and public sector client ${idx + 1}`,
 }));
 
 export const PRIVATE_CLIENTS: ClientLogo[] = PRIVATE_CLIENT_IDS.map((id, idx) => ({
   id,
-  logo: `/src/assets/mrg/clients/${id}.jpg`,
+  logo: `./src/assets/mrg/clients/${id}.jpg`,
   group: 'private',
   alt: `MRG Group private sector client ${idx + 1}`,
 }));

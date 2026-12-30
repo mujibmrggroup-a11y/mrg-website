@@ -11,7 +11,11 @@ import {
   validateEnquiryForm,
   type EnquiryFormValues,
 } from '../utils/mrgFilters';
-import { buildMailtoFallbackHref } from '../utils/enquiryEmail';
+import {
+  buildFormSubmitPayload,
+  buildMailtoFallbackHref,
+  DEFAULT_FORM_ENDPOINT,
+} from '../utils/enquiryEmail';
 import { useReveal } from '../hooks/useReveal';
 import { TiltCard } from './TiltCard';
 
@@ -104,29 +108,30 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
 
     setIsSubmitting(true);
     try {
-      const response = await fetch('/api/enquiry', {
+      const endpoint =
+        (import.meta.env.VITE_FORM_ENDPOINT as string | undefined)?.trim() ||
+        DEFAULT_FORM_ENDPOINT;
+
+      const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          botField,
-          reference: submission.reference,
-          name: submission.name,
-          company: submission.company,
-          email: submission.email,
-          phone: submission.phone,
-          service: submission.service,
-          sector: submission.sector,
-          message: submission.message,
-        }),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(buildFormSubmitPayload(submission, botField)),
       });
 
       const contentType = response.headers.get('content-type') || '';
       const resultBody = contentType.includes('application/json')
-        ? ((await response.json()) as { ok?: boolean; error?: string })
+        ? ((await response.json()) as { success?: string | boolean; message?: string })
         : null;
 
-      if (!response.ok || !resultBody?.ok) {
-        throw new Error(resultBody?.error || `HTTP ${response.status}`);
+      if (
+        !response.ok ||
+        resultBody?.success === false ||
+        resultBody?.success === 'false'
+      ) {
+        throw new Error(resultBody?.message || `HTTP ${response.status}`);
       }
 
       const updated = [submission, ...savedEnquiries].slice(0, 5);
