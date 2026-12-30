@@ -57,8 +57,9 @@ export function SuppliersPage() {
         </div>
 
         <p className="mt-10 border-t border-[#E6ECE7] pt-5 text-xs leading-relaxed text-[#627688]">
-          Each supplier card reserves a fixed logo space for approved brand files. Names
-          remain shown as text until written permission is recorded.
+          All supplier trademarks belong to their respective owners and are shown solely to
+          identify materials specified or installed on MRG Waterproofing &amp; Flooring
+          projects.
         </p>
       </div>
     </section>

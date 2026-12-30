@@ -38,9 +38,8 @@ function OrganizationCard({
   org: ProjectOrganization;
   onSelect: (query: string) => void;
 }) {
-  const showLogo = Boolean(
-    org.approvedToPublish && org.logo && org.category !== 'government'
-  );
+  const showLogo = Boolean(org.approvedToPublish && org.logo);
+  const darkBg = Boolean(org.darkLogoBg);
 
   const href = `/projects/?q=${encodeURIComponent(org.projectSearchQuery)}`;
 
@@ -52,16 +51,24 @@ function OrganizationCard({
         e.preventDefault();
         onSelect(org.projectSearchQuery);
       }}
-      className="group flex h-full w-full flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white px-4 py-3.5 text-left shadow-arch-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#111E2B]/40 hover:shadow-arch"
+      className="group flex h-full w-full flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white px-4 py-4 text-left shadow-arch-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#111E2B]/40 hover:shadow-arch"
     >
       <div>
         {showLogo && org.logo && (
-          <div className="mb-2.5 flex h-10 items-center">
+          <div
+            className={`mb-3 flex h-16 w-full items-center justify-center rounded-lg border px-3 py-2 ${
+              darkBg
+                ? 'border-[#132230] bg-[#132230]'
+                : 'border-[#EDF1EE] bg-white'
+            }`}
+          >
             <ResilientImage
               src={org.logo}
               alt={org.alt}
-              className="max-h-full max-w-[120px] object-contain"
-              containerClassName="flex h-full items-center"
+              className={`max-h-full max-w-full object-contain ${
+                darkBg ? '' : 'mix-blend-multiply'
+              }`}
+              containerClassName="flex h-full w-full items-center justify-center"
               fallbackTitle={org.name}
             />
           </div>
@@ -201,10 +208,10 @@ export function ClientsSection({ onFilterProjects }: ClientsSectionProps) {
         </div>
 
         <p className="mt-8 border-t border-[#E6ECE7] pt-5 text-xs leading-relaxed text-[#627688]">
-          All organizations are shown in plain text for factual project identification. No
-          government emblems or third-party logos are published without written permission.
-          Listing an organization indicates involvement on a shared project and does not
-          imply endorsement, partnership, or formal approval.
+          All organization trademarks and emblems belong to their respective owners and are
+          shown solely for factual project identification. Listing an organization indicates
+          involvement on a shared project and does not imply endorsement, sponsorship, or
+          formal approval.
         </p>
       </div>
     </section>

@@ -98,7 +98,7 @@ test('Phase 2 company facts remove unverified counts', () => {
   const combined = `${statsText} | ${pillarsText}`;
   assert.equal(/4,500\+|1,025\+|16\+|63 active/i.test(combined), false);
   assert.ok(COMPANY_STATS.some((s) => s.value === '2008'));
-  assert.ok(COMPANY_STATS.some((s) => s.value === String(PROJECT_REGISTER.length)));
+  assert.ok(COMPANY_STATS.some((s) => s.value === `${PROJECT_REGISTER.length}+`));
 });
 
 test('Permission gating matches assets-register.csv and compliance rules', () => {
@@ -113,12 +113,16 @@ test('Permission gating matches assets-register.csv and compliance rules', () =>
     assert.equal(banned.test(s.displayName), false, `Banned supplier found: ${s.displayName}`);
     assert.equal(banned.test(s.legalName), false, `Banned supplier legal name found: ${s.legalName}`);
     assert.equal(uncertifiedClaims.test(`${s.displayName} ${s.materials}`), false, `Uncertified claim found: ${s.id}`);
-    assert.equal(s.approvedToPublish, false, `Supplier logo must stay gated pending permission: ${s.id}`);
+    if (s.approvedToPublish) {
+      assert.ok(s.logo?.startsWith('/mrg/suppliers/'), `Published supplier must have local logo: ${s.id}`);
+    }
   }
 
   for (const group of ORGANIZATION_GROUPS) {
     for (const org of group.items) {
-      assert.equal(org.approvedToPublish, false, `Organization logo must stay gated: ${org.id}`);
+      if (org.approvedToPublish) {
+        assert.ok(org.logo?.startsWith('/mrg/clients/'), `Published org must have local logo: ${org.id}`);
+      }
       assert.equal(/private sector client|government.*client/i.test(org.alt), false);
     }
   }

@@ -374,9 +374,9 @@ export function CompanyStandardsSection() {
             </a>
           </div>
           <p className="mt-5 border-t border-[#E6ECE7] pt-4 text-xs leading-relaxed text-[#627688]">
-            Supplier logos remain hidden until written permission is recorded. Each
-            manufacturer is listed on the Materials &amp; Suppliers page with its material
-            scope and confirmed official website.
+            All supplier trademarks belong to their respective owners and are shown solely
+            to identify materials specified or installed on MRG Waterproofing &amp; Flooring
+            projects.
           </p>
         </div>
       </div>

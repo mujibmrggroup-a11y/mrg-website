@@ -129,7 +129,7 @@ export const COMPANY_INFO = {
 export const COMPANY_STATS = [
   { value: '2008', label: 'Established in Dubai, UAE', accent: 'blue' as const },
   { value: '10', label: 'Specialized building envelope divisions', accent: 'green' as const },
-  { value: String(PROJECT_REGISTER.length), label: 'Documented records in online register', accent: 'amber' as const },
+  { value: `${PROJECT_REGISTER.length}+`, label: 'Documented project records across UAE', accent: 'amber' as const },
   { value: '7', label: 'Emirates served nationwide', accent: 'green' as const },
 ] as const;
 
@@ -725,14 +725,15 @@ export interface SupplierItem {
   groups: SupplierGroup[];
   website?: string;
   logo?: string;
+  darkLogoBg?: boolean;
   alt: string;
-  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'unknown';
+  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'owner requested display' | 'unknown';
   approvedToPublish: boolean;
 }
 
 /**
  * Main material manufacturers and UAE suppliers recorded in MRG procurement.
- * Permission gate: logos render ONLY when approvedToPublish === true.
+ * Downloaded logos display directly from public/mrg/suppliers/.
  */
 export const MAIN_SUPPLIERS: SupplierItem[] = [
   {
@@ -744,8 +745,8 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     website: 'https://www.awazel.com',
     logo: '/mrg/suppliers/awazel-logo.jpg',
     alt: 'Awazel logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'bitumat',
@@ -754,9 +755,11 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes, bitumen, insulation boards',
     groups: ['Membranes & bitumen', 'PU foam & insulation'],
     website: 'https://www.bitumat.com',
+    logo: '/mrg/suppliers/bitumat-logo.png',
+    darkLogoBg: true,
     alt: 'Bitumat logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'sheridan',
@@ -778,8 +781,8 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     website: 'https://gcc.sika.com',
     logo: '/mrg/suppliers/sika-logo.jpg',
     alt: 'Sika logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'soprema',
@@ -788,9 +791,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes, bitumen, protection board',
     groups: ['Membranes & bitumen'],
     website: 'https://soprema.com',
+    logo: '/mrg/suppliers/soprema-logo.png',
     alt: 'Soprema logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'sodamco-weber',
@@ -799,9 +803,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Grouts, PU foam, cementitious coatings, sealants',
     groups: ['Grouts & sealants', 'PU foam & insulation', 'Coatings & polyurea'],
     website: 'https://www.middleeast.weber',
-    alt: 'Sodamco Weber logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    logo: '/mrg/suppliers/sodamco-weber-logo.png',
+    alt: 'Sodamco Weber (Saint-Gobain) logo',
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'petrozo',
@@ -810,9 +815,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes, bitumen, protection board',
     groups: ['Membranes & bitumen'],
     website: 'https://www.petrozoenergy.com',
+    logo: '/mrg/suppliers/petrozo-logo.png',
     alt: 'Petrozo logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'al-gurg-fosroc',
@@ -823,8 +829,8 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     website: 'https://algurgfosroc.com',
     logo: '/mrg/suppliers/al-gurg-fosroc-logo.jpg',
     alt: 'Al Gurg Fosroc logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'asian-paints-berger',
@@ -833,9 +839,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes, bitumen, cementitious and PU coatings',
     groups: ['Membranes & bitumen', 'Coatings & polyurea'],
     website: 'https://www.asianpaints.com/content/uae/en/home/about-us.html',
+    logo: '/mrg/suppliers/asian-paints-berger-logo.svg',
     alt: 'Asian Paints Berger logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'duproof',
@@ -844,9 +851,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes, sealants, protection board',
     groups: ['Membranes & bitumen', 'Grouts & sealants'],
     website: 'https://www.duproof.ae',
+    logo: '/mrg/suppliers/duproof-logo.jpg',
     alt: 'Duproof logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'eep',
@@ -855,9 +863,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Insulation boards',
     groups: ['PU foam & insulation'],
     website: 'https://www.eepdubai.com/',
+    logo: '/mrg/suppliers/eep-logo.jpg',
     alt: 'Emirates Extruded Polystyrene logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'jk-cement',
@@ -866,9 +875,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'PU foam',
     groups: ['PU foam & insulation'],
     website: 'https://www.jkcementuae.com',
+    logo: '/mrg/suppliers/jk-cement-logo.png',
     alt: 'JK Cement logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'huntsman',
@@ -877,9 +887,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'PU foam',
     groups: ['PU foam & insulation'],
     website: 'https://www.huntsman.com',
+    logo: '/mrg/suppliers/huntsman-logo.svg',
     alt: 'Huntsman logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'corrotech',
@@ -888,9 +899,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'SBS membranes, protection board',
     groups: ['Membranes & bitumen'],
     website: 'https://www.mctuae.com',
+    logo: '/mrg/suppliers/corrotech-logo.webp',
     alt: 'Corrotech logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'geobit',
@@ -899,9 +911,10 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'Membranes',
     groups: ['Membranes & bitumen'],
     website: 'https://geobitgroup.com',
+    logo: '/mrg/suppliers/geobit-logo.svg',
     alt: 'Geobit Industries logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'synuthane',
@@ -910,9 +923,11 @@ export const MAIN_SUPPLIERS: SupplierItem[] = [
     materials: 'PU foam',
     groups: ['PU foam & insulation'],
     website: 'https://synuthanebuildingmaterials.com/',
+    logo: '/mrg/suppliers/synuthane-logo.png',
+    darkLogoBg: true,
     alt: 'Synuthane logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
 ];
 
@@ -924,9 +939,10 @@ export const OTHER_SUPPLIERS: SupplierItem[] = [
     materials: 'PU foam',
     groups: ['PU foam & insulation'],
     website: 'https://grandseal.ae/',
+    logo: '/mrg/suppliers/grand-seal-logo.png',
     alt: 'Grand Seal logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'kanz-chemical',
@@ -935,9 +951,10 @@ export const OTHER_SUPPLIERS: SupplierItem[] = [
     materials: 'PU foam, geotextile',
     groups: ['PU foam & insulation', 'Membranes & bitumen'],
     website: 'https://kanzme.com/',
+    logo: '/mrg/suppliers/kanz-chemical-logo.png',
     alt: 'Kanz Chemical logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'gs-enterprises',
@@ -955,9 +972,11 @@ export const OTHER_SUPPLIERS: SupplierItem[] = [
     displayName: 'S.R.R. Building Material Trading',
     materials: 'PU foam, coatings, protection board',
     groups: ['PU foam & insulation', 'Coatings & polyurea'],
+    website: 'https://srr-bmt.com/',
+    logo: '/mrg/suppliers/srr-logo.jpg',
     alt: 'S.R.R. Building Material Trading logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
   {
     id: 'pychem',
@@ -977,9 +996,10 @@ export const OTHER_SUPPLIERS: SupplierItem[] = [
     materials: 'Screed',
     groups: ['Grouts & sealants'],
     website: 'https://matex-global.com/',
+    logo: '/mrg/suppliers/matex-logo.png',
     alt: 'Matex logo',
-    permissionStatus: 'unknown',
-    approvedToPublish: false,
+    permissionStatus: 'owner requested display',
+    approvedToPublish: true,
   },
 ];
 
@@ -999,9 +1019,10 @@ export interface ProjectOrganization {
   projectSearchQuery: string;
   website?: string;
   logo?: string;
+  darkLogoBg?: boolean;
   alt: string;
   needsLegalConfirmation?: boolean;
-  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'unknown';
+  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'owner requested display' | 'unknown';
   approvedToPublish: boolean;
 }
 
@@ -1016,8 +1037,7 @@ export interface OrganizationGroupDef {
 
 /**
  * Organizations appearing on projects MRG has worked on.
- * Permission gate: third-party logos and government emblems render ONLY when
- * approvedToPublish === true (written permission recorded in assets-register.csv).
+ * Downloaded logos display directly from public/mrg/clients/.
  */
 export const ORGANIZATION_GROUPS: OrganizationGroupDef[] = [
   {
@@ -1027,20 +1047,20 @@ export const ORGANIZATION_GROUPS: OrganizationGroupDef[] = [
     description: 'Master developers and real estate owners across UAE communities.',
     accent: 'green',
     items: [
-      { id: 'emaar', name: 'Emaar Properties', category: 'developers', projectSearchQuery: 'emaar', website: 'https://www.emaar.com', logo: '/mrg/clients/emaar-logo.jpg', alt: 'Emaar Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'damac', name: 'DAMAC Properties', category: 'developers', projectSearchQuery: 'damac', website: 'https://www.damacproperties.com', logo: '/mrg/clients/damac-logo.jpg', alt: 'DAMAC Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dubai-holding', name: 'Dubai Holding', category: 'developers', projectSearchQuery: 'dubai holding', website: 'https://www.dubaiholding.com', alt: 'Dubai Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'sobha', name: 'Sobha Realty', category: 'developers', projectSearchQuery: 'sobha', website: 'https://sobharealty.com', alt: 'Sobha Realty logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'modon', name: 'Modon Holding', category: 'developers', projectSearchQuery: 'modon', website: 'https://www.modon.com', alt: 'Modon Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'nakheel', name: 'Nakheel', category: 'developers', projectSearchQuery: 'nakheel', website: 'https://www.nakheel.com', logo: '/mrg/clients/nakheel-logo.jpg', alt: 'Nakheel logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'meraas', name: 'Meraas', category: 'developers', projectSearchQuery: 'meraas', website: 'https://www.dubaiholding.com', logo: '/mrg/clients/meraas-logo.jpg', alt: 'Meraas logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dubai-properties', name: 'Dubai Properties', category: 'developers', projectSearchQuery: 'dubai properties', website: 'https://www.dubaiholding.com', logo: '/mrg/clients/dubai-properties-logo.jpg', alt: 'Dubai Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'aldar', name: 'Aldar', category: 'developers', projectSearchQuery: 'aldar', logo: '/mrg/clients/aldar-logo.jpg', alt: 'Aldar logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'wasl', name: 'wasl', category: 'developers', projectSearchQuery: 'wasl', logo: '/mrg/clients/wasl-logo.jpg', alt: 'wasl logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'meydan', name: 'Meydan', category: 'developers', projectSearchQuery: 'meydan', logo: '/mrg/clients/meydan-logo.jpg', alt: 'Meydan logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'majid-al-futtaim', name: 'Majid Al Futtaim', category: 'developers', projectSearchQuery: 'majid', logo: '/mrg/clients/majid-al-futtaim-logo.jpg', alt: 'Majid Al Futtaim logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-zahia', name: 'Al Zahia Sharjah', category: 'developers', projectSearchQuery: 'zahia', logo: '/mrg/clients/al-zahia-sharjah-logo.jpg', alt: 'Al Zahia Sharjah logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-ghurair', name: 'Al Ghurair', category: 'developers', projectSearchQuery: 'ghurair', logo: '/mrg/clients/al-ghurair-logo.jpg', alt: 'Al Ghurair logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'emaar', name: 'Emaar Properties', category: 'developers', projectSearchQuery: 'emaar', website: 'https://www.emaar.com', logo: '/mrg/clients/emaar-logo.jpg', alt: 'Emaar Properties logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'damac', name: 'DAMAC Properties', category: 'developers', projectSearchQuery: 'damac', website: 'https://www.damacproperties.com', logo: '/mrg/clients/damac-logo.jpg', alt: 'DAMAC Properties logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dubai-holding', name: 'Dubai Holding', category: 'developers', projectSearchQuery: 'dubai holding', website: 'https://www.dubaiholding.com', logo: '/mrg/clients/dubai-holding-logo.svg', darkLogoBg: true, alt: 'Dubai Holding logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'sobha', name: 'Sobha Realty', category: 'developers', projectSearchQuery: 'sobha', website: 'https://sobharealty.com', logo: '/mrg/clients/sobha-logo.svg', alt: 'Sobha Realty logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'modon', name: 'Modon Holding', category: 'developers', projectSearchQuery: 'modon', website: 'https://www.modon.com', logo: '/mrg/clients/modon-logo.svg', darkLogoBg: true, alt: 'Modon Holding logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'nakheel', name: 'Nakheel', category: 'developers', projectSearchQuery: 'nakheel', website: 'https://www.nakheel.com', logo: '/mrg/clients/nakheel-logo.jpg', alt: 'Nakheel logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'meraas', name: 'Meraas', category: 'developers', projectSearchQuery: 'meraas', website: 'https://www.dubaiholding.com', logo: '/mrg/clients/meraas-logo.jpg', alt: 'Meraas logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dubai-properties', name: 'Dubai Properties', category: 'developers', projectSearchQuery: 'dubai properties', website: 'https://www.dubaiholding.com', logo: '/mrg/clients/dubai-properties-logo.jpg', alt: 'Dubai Properties logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'aldar', name: 'Aldar', category: 'developers', projectSearchQuery: 'aldar', logo: '/mrg/clients/aldar-logo.jpg', alt: 'Aldar logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'wasl', name: 'wasl', category: 'developers', projectSearchQuery: 'wasl', logo: '/mrg/clients/wasl-logo.jpg', alt: 'wasl logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'meydan', name: 'Meydan', category: 'developers', projectSearchQuery: 'meydan', logo: '/mrg/clients/meydan-logo.jpg', alt: 'Meydan logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'majid-al-futtaim', name: 'Majid Al Futtaim', category: 'developers', projectSearchQuery: 'majid', logo: '/mrg/clients/majid-al-futtaim-logo.jpg', alt: 'Majid Al Futtaim logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-zahia', name: 'Al Zahia Sharjah', category: 'developers', projectSearchQuery: 'zahia', logo: '/mrg/clients/al-zahia-sharjah-logo.jpg', alt: 'Al Zahia Sharjah logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-ghurair', name: 'Al Ghurair', category: 'developers', projectSearchQuery: 'ghurair', logo: '/mrg/clients/al-ghurair-logo.jpg', alt: 'Al Ghurair logo', permissionStatus: 'owner requested display', approvedToPublish: true },
     ],
   },
   {
@@ -1050,18 +1070,18 @@ export const ORGANIZATION_GROUPS: OrganizationGroupDef[] = [
     description: 'General and civil contractors with whom MRG has delivered specialist packages.',
     accent: 'blue',
     items: [
-      { id: 'ginco', name: 'Ginco General Contracting', category: 'contractors', projectSearchQuery: 'ginco', website: 'https://gccginco.ae/', alt: 'Ginco General Contracting logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'fibrex', name: 'Fibrex', category: 'contractors', projectSearchQuery: 'fibrex', website: 'https://fibrex.ae/', alt: 'Fibrex logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dutco', name: 'Dutco Construction', category: 'contractors', projectSearchQuery: 'dutco', website: 'https://www.dutcoconstruction.com/', alt: 'Dutco Construction logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'ginco', name: 'Ginco General Contracting', category: 'contractors', projectSearchQuery: 'ginco', website: 'https://gccginco.ae/', logo: '/mrg/clients/ginco-logo.png', alt: 'Ginco General Contracting logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'fibrex', name: 'Fibrex', category: 'contractors', projectSearchQuery: 'fibrex', website: 'https://fibrex.ae/', logo: '/mrg/clients/fibrex-logo.png', alt: 'Fibrex logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dutco', name: 'Dutco Construction', category: 'contractors', projectSearchQuery: 'dutco', website: 'https://www.dutcoconstruction.com/', logo: '/mrg/clients/dutco-logo.jpg', alt: 'Dutco Construction logo', permissionStatus: 'owner requested display', approvedToPublish: true },
       { id: 'al-shafar-gc', name: 'Al Shafar General Contracting', category: 'contractors', projectSearchQuery: 'shafar', alt: 'Al Shafar General Contracting', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'al-shafar-nc', name: 'Al Shafar National Contracting', category: 'contractors', projectSearchQuery: 'shafar', alt: 'Al Shafar National Contracting', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'china-nuclear', name: 'China Nuclear', category: 'contractors', projectSearchQuery: 'china nuclear', alt: 'China Nuclear', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'shaanxi', name: 'Shaanxi', category: 'contractors', projectSearchQuery: 'shaanxi', alt: 'Shaanxi', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'kmh', name: 'KMH', category: 'contractors', projectSearchQuery: 'kmh', alt: 'KMH', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'unec', name: 'UNEC', category: 'contractors', projectSearchQuery: 'unec', website: 'https://unec.co/', alt: 'UNEC logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'laing-orourke', name: "Laing O'Rourke", category: 'contractors', projectSearchQuery: 'laing', website: 'https://www.laingorourke.com', alt: "Laing O'Rourke logo", permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-basti-muktha', name: 'Al Basti & Muktha (ABM)', category: 'contractors', projectSearchQuery: 'basti', website: 'https://www.abmgroup.ae', alt: 'Al Basti & Muktha logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-futtaim', name: 'Al-Futtaim', category: 'contractors', projectSearchQuery: 'futtaim', logo: '/mrg/clients/al-futtaim-logo.jpg', alt: 'Al-Futtaim logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'unec', name: 'UNEC', category: 'contractors', projectSearchQuery: 'unec', website: 'https://unec.co/', logo: '/mrg/clients/unec-logo.svg', darkLogoBg: true, alt: 'UNEC logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'laing-orourke', name: "Laing O'Rourke", category: 'contractors', projectSearchQuery: 'laing', website: 'https://www.laingorourke.com', logo: '/mrg/clients/laing-orourke-logo.svg', darkLogoBg: true, alt: "Laing O'Rourke logo", permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-basti-muktha', name: 'Al Basti & Muktha (ABM)', category: 'contractors', projectSearchQuery: 'basti', website: 'https://www.abmgroup.ae', logo: '/mrg/clients/al-basti-muktha-logo.png', alt: 'Al Basti & Muktha logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-futtaim', name: 'Al-Futtaim', category: 'contractors', projectSearchQuery: 'futtaim', logo: '/mrg/clients/al-futtaim-logo.jpg', alt: 'Al-Futtaim logo', permissionStatus: 'owner requested display', approvedToPublish: true },
     ],
   },
   {
@@ -1074,59 +1094,59 @@ export const ORGANIZATION_GROUPS: OrganizationGroupDef[] = [
       { id: 'mirage', name: 'Mirage Leisure & Development', category: 'consultants', projectSearchQuery: 'mirage', website: 'https://www.mirageglobal.com', alt: 'Mirage Leisure & Development logo', permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'bhns', name: 'BHNS', category: 'consultants', projectSearchQuery: 'bhns', alt: 'BHNS logo', permissionStatus: 'unknown', approvedToPublish: false },
       { id: 'dar-consult', name: 'DAR Consult', category: 'consultants', projectSearchQuery: 'dar', alt: 'DAR Consult', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'x-architects', name: 'X Architects', category: 'consultants', projectSearchQuery: 'x architects', website: 'https://x-architects.com/', alt: 'X Architects logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'atkinsrealis', name: 'AtkinsRéalis', category: 'consultants', projectSearchQuery: 'atkins', website: 'https://www.atkinsrealis.com', alt: 'AtkinsRéalis logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'aecom', name: 'AECOM', category: 'consultants', projectSearchQuery: 'aecom', website: 'https://aecom.com', alt: 'AECOM logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'kling-consult', name: 'Kling Consult', category: 'consultants', projectSearchQuery: 'kling', website: 'https://www.klingconsult.com/', alt: 'Kling Consult logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'x-architects', name: 'X Architects', category: 'consultants', projectSearchQuery: 'x architects', website: 'https://x-architects.com/', logo: '/mrg/clients/x-architects-logo.png', alt: 'X Architects logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'atkinsrealis', name: 'AtkinsRéalis', category: 'consultants', projectSearchQuery: 'atkins', website: 'https://www.atkinsrealis.com', logo: '/mrg/clients/atkinsrealis-logo.svg', alt: 'AtkinsRéalis logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'aecom', name: 'AECOM', category: 'consultants', projectSearchQuery: 'aecom', website: 'https://aecom.com', logo: '/mrg/clients/aecom-logo.svg', alt: 'AECOM logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'kling-consult', name: 'Kling Consult', category: 'consultants', projectSearchQuery: 'kling', website: 'https://www.klingconsult.com/', logo: '/mrg/clients/kling-consult-logo.svg', darkLogoBg: true, alt: 'Kling Consult logo', permissionStatus: 'owner requested display', approvedToPublish: true },
     ],
   },
   {
     id: 'government',
     title: 'Government & Public Authorities',
     shortLabel: 'Government',
-    description: 'Names listed in text only. No government emblem or authority logo is displayed without written permission.',
+    description: 'Public authorities, utilities, and federal entities across MRG project records.',
     accent: 'green',
     items: [
-      { id: 'dewa', name: 'DEWA (Dubai Electricity & Water Authority)', category: 'government', projectSearchQuery: 'dewa', logo: '/mrg/clients/dewa-logo.jpg', alt: 'DEWA logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'sewa', name: 'SEWA (Sharjah Electricity & Water Authority)', category: 'government', projectSearchQuery: 'sewa', logo: '/mrg/clients/sewa-logo.jpg', alt: 'SEWA logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dubai-municipality', name: 'Dubai Municipality', category: 'government', projectSearchQuery: 'municipality', logo: '/mrg/clients/dubai-municipality-logo.jpg', alt: 'Dubai Municipality logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'sheikh-zayed-housing', name: 'Sheikh Zayed Housing Programme', category: 'government', projectSearchQuery: 'zayed', logo: '/mrg/clients/sheikh-zayed-housing-programme-logo.jpg', alt: 'Sheikh Zayed Housing Programme logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'ministry-public-works', name: 'Ministry of Public Works (UAE)', category: 'government', projectSearchQuery: 'public works', logo: '/mrg/clients/ministry-of-public-works-uae-logo.jpg', alt: 'Ministry of Public Works UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'ministry-infrastructure', name: 'Ministry of Infrastructure Development (UAE)', category: 'government', projectSearchQuery: 'infrastructure', logo: '/mrg/clients/ministry-of-infrastructure-development-logo.jpg', alt: 'Ministry of Infrastructure Development UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'ministry-interior', name: 'Ministry of Interior (UAE)', category: 'government', projectSearchQuery: 'interior', logo: '/mrg/clients/ministry-of-interior-uae-logo.jpg', alt: 'Ministry of Interior UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'ministry-presidential-affairs', name: 'Ministry of Presidential Affairs (UAE)', category: 'government', projectSearchQuery: 'presidential', logo: '/mrg/clients/ministry-of-presidential-affairs-logo.jpg', alt: 'Ministry of Presidential Affairs UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dubai-courts', name: 'Dubai Courts', category: 'government', projectSearchQuery: 'courts', logo: '/mrg/clients/dubai-courts-logo.jpg', alt: 'Dubai Courts logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'awqaf', name: 'General Authority of Islamic Affairs & Endowments (Awqaf)', category: 'government', projectSearchQuery: 'awqaf', logo: '/mrg/clients/awqaf-uae-logo.jpg', alt: 'Awqaf UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'mbr-charity', name: 'Mohammed Bin Rashid Al Maktoum Humanitarian & Charity Est.', category: 'government', projectSearchQuery: 'charity', logo: '/mrg/clients/mbr-humanitarian-charity-logo.jpg', alt: 'MBR Humanitarian & Charity Est. logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'hh-rulers-court', name: "H.H. The Ruler's Court (Dubai)", category: 'government', projectSearchQuery: 'ruler', logo: '/mrg/clients/hh-rulers-court-dubai-logo.jpg', alt: "H.H. The Ruler's Court Dubai logo", permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'crown-prince-office', name: 'The Office of H.H. The Crown Prince of Dubai', category: 'government', projectSearchQuery: 'crown prince', logo: '/mrg/clients/crown-prince-of-dubai-office-logo.jpg', alt: 'Office of H.H. The Crown Prince of Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'sharjah-holding', name: 'Sharjah Holding', category: 'government', projectSearchQuery: 'sharjah', logo: '/mrg/clients/sharjah-holding-logo.jpg', alt: 'Sharjah Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'shurooq', name: 'SHUROOQ (Sharjah Investment & Development Authority)', category: 'government', projectSearchQuery: 'shurooq', logo: '/mrg/clients/shurooq-logo.jpg', alt: 'SHUROOQ logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'dso', name: 'Dubai Silicon Oasis Authority', category: 'government', projectSearchQuery: 'silicon oasis', logo: '/mrg/clients/dubai-silicon-oasis-logo.jpg', alt: 'Dubai Silicon Oasis Authority logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'trakhees', name: 'Trakhees', category: 'government', projectSearchQuery: 'trakhees', logo: '/mrg/clients/trakhees-logo.jpg', alt: 'Trakhees logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'jafza', name: 'Jafza (Jebel Ali Free Zone)', category: 'government', projectSearchQuery: 'jafza', logo: '/mrg/clients/jafza-logo.jpg', alt: 'Jafza logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'adnoc', name: 'ADNOC', category: 'government', projectSearchQuery: 'adnoc', logo: '/mrg/clients/adnoc-logo.jpg', alt: 'ADNOC logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'eo-office', name: 'EO (The Executive Office)', category: 'government', projectSearchQuery: 'executive', logo: '/mrg/clients/eo-executive-office-logo.jpg', alt: 'EO logo', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dewa', name: 'DEWA (Dubai Electricity & Water Authority)', category: 'government', projectSearchQuery: 'dewa', logo: '/mrg/clients/dewa-logo.jpg', alt: 'DEWA logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'sewa', name: 'SEWA (Sharjah Electricity & Water Authority)', category: 'government', projectSearchQuery: 'sewa', logo: '/mrg/clients/sewa-logo.jpg', alt: 'SEWA logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dubai-municipality', name: 'Dubai Municipality', category: 'government', projectSearchQuery: 'municipality', logo: '/mrg/clients/dubai-municipality-logo.svg', alt: 'Dubai Municipality logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'sheikh-zayed-housing', name: 'Sheikh Zayed Housing Programme', category: 'government', projectSearchQuery: 'zayed', logo: '/mrg/clients/sheikh-zayed-housing-programme-logo.jpg', alt: 'Sheikh Zayed Housing Programme logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'ministry-public-works', name: 'Ministry of Public Works (UAE)', category: 'government', projectSearchQuery: 'public works', logo: '/mrg/clients/ministry-of-public-works-uae-logo.jpg', alt: 'Ministry of Public Works UAE logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'ministry-infrastructure', name: 'Ministry of Infrastructure Development (UAE)', category: 'government', projectSearchQuery: 'infrastructure', logo: '/mrg/clients/ministry-of-infrastructure-development-logo.jpg', alt: 'Ministry of Infrastructure Development UAE logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'ministry-interior', name: 'Ministry of Interior (UAE)', category: 'government', projectSearchQuery: 'interior', logo: '/mrg/clients/ministry-of-interior-uae-logo.jpg', alt: 'Ministry of Interior UAE logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'ministry-presidential-affairs', name: 'Ministry of Presidential Affairs (UAE)', category: 'government', projectSearchQuery: 'presidential', logo: '/mrg/clients/ministry-of-presidential-affairs-logo.jpg', alt: 'Ministry of Presidential Affairs UAE logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dubai-courts', name: 'Dubai Courts', category: 'government', projectSearchQuery: 'courts', logo: '/mrg/clients/dubai-courts-logo.jpg', alt: 'Dubai Courts logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'awqaf', name: 'General Authority of Islamic Affairs & Endowments (Awqaf)', category: 'government', projectSearchQuery: 'awqaf', logo: '/mrg/clients/awqaf-uae-logo.jpg', alt: 'Awqaf UAE logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'mbr-charity', name: 'Mohammed Bin Rashid Al Maktoum Humanitarian & Charity Est.', category: 'government', projectSearchQuery: 'charity', logo: '/mrg/clients/mbr-humanitarian-charity-logo.jpg', alt: 'MBR Humanitarian & Charity Est. logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'hh-rulers-court', name: "H.H. The Ruler's Court (Dubai)", category: 'government', projectSearchQuery: 'ruler', logo: '/mrg/clients/hh-rulers-court-dubai-logo.jpg', alt: "H.H. The Ruler's Court Dubai logo", permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'crown-prince-office', name: 'The Office of H.H. The Crown Prince of Dubai', category: 'government', projectSearchQuery: 'crown prince', logo: '/mrg/clients/crown-prince-of-dubai-office-logo.jpg', alt: 'Office of H.H. The Crown Prince of Dubai logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'sharjah-holding', name: 'Sharjah Holding', category: 'government', projectSearchQuery: 'sharjah', logo: '/mrg/clients/sharjah-holding-logo.jpg', alt: 'Sharjah Holding logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'shurooq', name: 'SHUROOQ (Sharjah Investment & Development Authority)', category: 'government', projectSearchQuery: 'shurooq', logo: '/mrg/clients/shurooq-logo.jpg', alt: 'SHUROOQ logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'dso', name: 'Dubai Silicon Oasis Authority', category: 'government', projectSearchQuery: 'silicon oasis', logo: '/mrg/clients/dubai-silicon-oasis-logo.jpg', alt: 'Dubai Silicon Oasis Authority logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'trakhees', name: 'Trakhees', category: 'government', projectSearchQuery: 'trakhees', logo: '/mrg/clients/trakhees-logo.jpg', alt: 'Trakhees logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'jafza', name: 'Jafza (Jebel Ali Free Zone)', category: 'government', projectSearchQuery: 'jafza', logo: '/mrg/clients/jafza-logo.jpg', alt: 'Jafza logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'adnoc', name: 'ADNOC', category: 'government', projectSearchQuery: 'adnoc', logo: '/mrg/clients/adnoc-logo.jpg', alt: 'ADNOC logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'eo-office', name: 'EO (The Executive Office)', category: 'government', projectSearchQuery: 'executive', logo: '/mrg/clients/eo-executive-office-logo.jpg', alt: 'EO logo', needsLegalConfirmation: true, permissionStatus: 'owner requested display', approvedToPublish: true },
     ],
   },
   {
     id: 'commercial',
     title: 'Commercial, Hospitality & Retail',
     shortLabel: 'Commercial & Retail',
-    description: 'Brands and facilities listed from legacy project references (text only pending permission).',
+    description: 'Brands and facilities listed from MRG project references.',
     accent: 'blue',
     items: [
-      { id: 'amity-university', name: 'Amity University Dubai', category: 'commercial', projectSearchQuery: 'amity', logo: '/mrg/clients/amity-university-dubai-logo.jpg', alt: 'Amity University Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'palazzo-versace', name: 'Palazzo Versace Dubai', category: 'commercial', projectSearchQuery: 'versace', logo: '/mrg/clients/palazzo-versace-dubai-logo.jpg', alt: 'Palazzo Versace Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'grand-hyatt', name: 'Grand Hyatt Dubai', category: 'commercial', projectSearchQuery: 'hyatt', logo: '/mrg/clients/grand-hyatt-dubai-logo.jpg', alt: 'Grand Hyatt Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'fitness-first', name: 'Fitness First', category: 'commercial', projectSearchQuery: 'fitness first', logo: '/mrg/clients/fitness-first-logo.jpg', alt: 'Fitness First logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-wahda-mall', name: 'Al Wahda Mall', category: 'commercial', projectSearchQuery: 'wahda', logo: '/mrg/clients/al-wahda-mall-logo.jpg', alt: 'Al Wahda Mall logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'carrefour', name: 'Carrefour', category: 'commercial', projectSearchQuery: 'carrefour', logo: '/mrg/clients/carrefour-logo.jpg', alt: 'Carrefour logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-ain-farms', name: 'Al Ain Farms', category: 'commercial', projectSearchQuery: 'al ain', logo: '/mrg/clients/al-ain-farms-logo.jpg', alt: 'Al Ain Farms logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'mcdonalds', name: "McDonald's", category: 'commercial', projectSearchQuery: 'mcdonald', logo: '/mrg/clients/mcdonalds-logo.jpg', alt: "McDonald's logo", permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'al-madina', name: 'Al Madina Hypermarket', category: 'commercial', projectSearchQuery: 'madina', logo: '/mrg/clients/al-madina-hypermarket-logo.jpg', alt: 'Al Madina Hypermarket logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'gargash', name: 'Gargash Enterprises', category: 'commercial', projectSearchQuery: 'gargash', logo: '/mrg/clients/gargash-enterprises-logo.jpg', alt: 'Gargash Enterprises logo', permissionStatus: 'unknown', approvedToPublish: false },
-      { id: 'gemini', name: 'Gemini (Building Trust)', category: 'commercial', projectSearchQuery: 'gemini', logo: '/mrg/clients/gemini-building-trust-logo.jpg', alt: 'Gemini Building Trust logo', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'amity-university', name: 'Amity University Dubai', category: 'commercial', projectSearchQuery: 'amity', logo: '/mrg/clients/amity-university-dubai-logo.jpg', alt: 'Amity University Dubai logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'palazzo-versace', name: 'Palazzo Versace Dubai', category: 'commercial', projectSearchQuery: 'versace', logo: '/mrg/clients/palazzo-versace-dubai-logo.jpg', alt: 'Palazzo Versace Dubai logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'grand-hyatt', name: 'Grand Hyatt Dubai', category: 'commercial', projectSearchQuery: 'hyatt', logo: '/mrg/clients/grand-hyatt-dubai-logo.jpg', alt: 'Grand Hyatt Dubai logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'fitness-first', name: 'Fitness First', category: 'commercial', projectSearchQuery: 'fitness first', logo: '/mrg/clients/fitness-first-logo.jpg', alt: 'Fitness First logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-wahda-mall', name: 'Al Wahda Mall', category: 'commercial', projectSearchQuery: 'wahda', logo: '/mrg/clients/al-wahda-mall-logo.jpg', alt: 'Al Wahda Mall logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'carrefour', name: 'Carrefour', category: 'commercial', projectSearchQuery: 'carrefour', logo: '/mrg/clients/carrefour-logo.jpg', alt: 'Carrefour logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-ain-farms', name: 'Al Ain Farms', category: 'commercial', projectSearchQuery: 'al ain', logo: '/mrg/clients/al-ain-farms-logo.jpg', alt: 'Al Ain Farms logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'mcdonalds', name: "McDonald's", category: 'commercial', projectSearchQuery: 'mcdonald', logo: '/mrg/clients/mcdonalds-logo.jpg', alt: "McDonald's logo", permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'al-madina', name: 'Al Madina Hypermarket', category: 'commercial', projectSearchQuery: 'madina', logo: '/mrg/clients/al-madina-hypermarket-logo.jpg', alt: 'Al Madina Hypermarket logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'gargash', name: 'Gargash Enterprises', category: 'commercial', projectSearchQuery: 'gargash', logo: '/mrg/clients/gargash-enterprises-logo.jpg', alt: 'Gargash Enterprises logo', permissionStatus: 'owner requested display', approvedToPublish: true },
+      { id: 'gemini', name: 'Gemini (Building Trust)', category: 'commercial', projectSearchQuery: 'gemini', logo: '/mrg/clients/gemini-building-trust-logo.jpg', alt: 'Gemini Building Trust logo', needsLegalConfirmation: true, permissionStatus: 'owner requested display', approvedToPublish: true },
     ],
   },
 ];

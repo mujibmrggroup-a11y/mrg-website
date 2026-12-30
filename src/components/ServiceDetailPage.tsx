@@ -1,7 +1,8 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ALL_SUPPLIERS, SERVICES, type ServiceItem } from '../data/mrgData';
 import { getRoutePath, type PageRoute } from '../routes';
 import { ResilientImage } from './ResilientImage';
+import { SupplierCard } from './SupplierCard';
 
 interface ServiceDetailPageProps {
   service: ServiceItem;
@@ -123,32 +124,11 @@ export function ServiceDetailPage({
                   Materials &amp; suppliers used for this system
                 </h2>
                 <p className="mt-1 text-xs text-[#627688]">
-                  Selected to match the project specification. Third-party logos remain hidden until written permission is recorded.
+                  Selected to match the project specification.
                 </p>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   {matchingSuppliers.map((supplier) => (
-                    <div
-                      key={supplier.id}
-                      className="rounded-xl border border-[#E6ECE7] bg-[#F8FAF8] p-3.5"
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-semibold text-[#132230]">
-                          {supplier.displayName}
-                        </p>
-                        {supplier.website && (
-                          <a
-                            href={supplier.website}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
-                          >
-                            <span>Official site</span>
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
-                      <p className="mt-1 text-xs text-[#4A5E70]">{supplier.materials}</p>
-                    </div>
+                    <SupplierCard key={supplier.id} supplier={supplier} />
                   ))}
                 </div>
               </div>
