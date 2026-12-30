@@ -115,7 +115,7 @@ export function ClientsSection({ onFilterProjects }: ClientsSectionProps) {
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#4A5E70] sm:text-base">
               Developers, main contractors, engineers, consultants, and public authorities
-              associated with projects across MRG Group’s UAE portfolio. Select any
+              associated with projects across MRG Waterproofing &amp; Flooring’s UAE portfolio. Select any
               organization to filter matching entries in the project register above.
             </p>
           </div>

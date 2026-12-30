@@ -31,7 +31,7 @@ export function Footer({ onNavigate }: FooterProps) {
             >
               <img
                 src={MEDIA_ASSETS.logoTransparent}
-                alt="MRG Group"
+                alt={COMPANY_INFO.brandName}
                 className="h-11 w-auto object-contain brightness-110 sm:h-12"
               />
             </a>
@@ -89,13 +89,11 @@ export function Footer({ onNavigate }: FooterProps) {
             </h3>
             <div className="mt-4 space-y-2.5 text-sm text-slate-300/85">
               <p>
-                {COMPANY_INFO.addressCompound}
+                {COMPANY_INFO.addressLine1}, {COMPANY_INFO.addressCompound}
                 <br />
-                {COMPANY_INFO.addressLine1}
+                13C Street, {COMPANY_INFO.addressLine2}
                 <br />
-                {COMPANY_INFO.addressLine2}
-                <br />
-                Dubai, UAE
+                {COMPANY_INFO.poBox}
               </p>
               <p>
                 <a href={COMPANY_INFO.phoneHref} className="font-mono text-xs hover:text-white tabular-nums">
@@ -117,6 +115,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <a href={getRoutePath('systems')} onClick={(e) => handleLink(e, 'systems')} className="hover:text-white transition-colors">Systems</a>
+            <a href={getRoutePath('suppliers')} onClick={(e) => handleLink(e, 'suppliers')} className="hover:text-white transition-colors">Suppliers</a>
             <a href={getRoutePath('about')} onClick={(e) => handleLink(e, 'about')} className="hover:text-white transition-colors">About</a>
             <a href={getRoutePath('projects')} onClick={(e) => handleLink(e, 'projects')} className="hover:text-white transition-colors">Projects</a>
             <a href={getRoutePath('organizations')} onClick={(e) => handleLink(e, 'organizations')} className="hover:text-white transition-colors">Organizations</a>

@@ -12,6 +12,7 @@ interface HeaderProps {
 const NAV_LINKS: Array<{ label: string; route: PageRoute }> = [
   { label: 'Home', route: 'home' },
   { label: 'Systems', route: 'systems' },
+  { label: 'Suppliers', route: 'suppliers' },
   { label: 'About', route: 'about' },
   { label: 'Projects', route: 'projects' },
   { label: 'Organizations', route: 'organizations' },
@@ -54,7 +55,7 @@ export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps)
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-10">
-        {/* Zone 1: Official MRG Group Logo */}
+        {/* Zone 1: Official MRG Waterproofing & Flooring Logo */}
         <a
           href={getRoutePath('home')}
           onClick={(e) => handleLinkClick(e, 'home')}
@@ -63,7 +64,7 @@ export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps)
         >
           <img
             src={MEDIA_ASSETS.logo}
-            alt="MRG Group"
+            alt={COMPANY_INFO.brandName}
             className="h-9 w-auto object-contain sm:h-10"
           />
         </a>
@@ -71,7 +72,7 @@ export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps)
         {/* Zone 2: Real <a href> navigation links for HTTP 200 crawlable pages */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#334657]"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#334657]"
         >
           {NAV_LINKS.map((link) => {
             const active = isNavActive(link.route);
@@ -113,7 +114,7 @@ export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps)
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE3DE] bg-white text-[#132230] shadow-arch-sm transition-colors hover:bg-[#F5F7F4] md:hidden cursor-pointer"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[#DCE3DE] bg-white text-[#132230] shadow-arch-sm transition-colors hover:bg-[#F5F7F4] lg:hidden cursor-pointer"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -131,7 +132,7 @@ export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps)
         <nav
           id="mobile-navigation"
           aria-label="Mobile navigation"
-          className="border-t border-[#DCE3DE] bg-gradient-to-b from-white to-[#F5F7F4] px-5 py-4 shadow-arch md:hidden"
+          className="border-t border-[#DCE3DE] bg-gradient-to-b from-white to-[#F5F7F4] px-5 py-4 shadow-arch lg:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {

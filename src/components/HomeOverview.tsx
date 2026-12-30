@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react';
-import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   COMPLETED_PROJECTS,
   FEATURED_PROJECTS,
@@ -10,6 +10,7 @@ import {
 import { getRoutePath, type PageRoute } from '../routes';
 import { HeroSection } from './HeroSection';
 import { ResilientImage } from './ResilientImage';
+import { SupplierCard } from './SupplierCard';
 import { TiltCard } from './TiltCard';
 
 interface HomeOverviewProps {
@@ -176,80 +177,38 @@ export function HomeOverview({ onNavigate, onRequestQuote }: HomeOverviewProps) 
         </div>
       </section>
 
-      {/* Materials and systems we use — each supplier shown once on Home, text-only until written permission */}
+      {/* Materials and systems we use — all 16 main suppliers with fixed logo slots */}
       <section className="border-b border-[#DCE3DE] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
-                Procurement &amp; Specifications
+                Materials &amp; Suppliers
               </p>
               <h2 className="mt-1.5 font-display text-[clamp(1.5rem,2.5vw,2rem)] font-bold text-[#132230]">
                 Materials and systems we use
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#4A5E70]">
-                MRG installs waterproofing, insulation and coating materials from established
-                manufacturers and UAE suppliers, selected to match the project specification.
+                We install waterproofing, insulation, PU foam, membrane, coating, and grout
+                materials from established manufacturers and UAE suppliers, selected to match
+                the project specification.
               </p>
             </div>
             <a
-              href={getRoutePath('about')}
-              onClick={(e) => handleLink(e, 'about')}
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-[#111E2B] hover:text-[#285C96] whitespace-nowrap shrink-0"
+              href={getRoutePath('suppliers')}
+              onClick={(e) => handleLink(e, 'suppliers')}
+              className="inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full bg-[#111E2B] px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#22394E] whitespace-nowrap shrink-0"
             >
-              <span>View grouped materials</span>
+              <span>View all suppliers</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {MAIN_SUPPLIERS.map((supplier) => {
-              const showLogo = Boolean(supplier.approvedToPublish && supplier.logo);
-              return (
-                <div
-                  key={supplier.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#DCE3DE] bg-[#FAFBFA] p-5"
-                >
-                  <div>
-                    {showLogo && supplier.logo && (
-                      <div className="mb-3 flex h-14 items-center">
-                        <ResilientImage
-                          src={supplier.logo}
-                          alt={supplier.alt}
-                          className="max-h-full max-w-[140px] object-contain mix-blend-multiply"
-                          containerClassName="flex h-full items-center"
-                          fallbackTitle={supplier.displayName}
-                        />
-                      </div>
-                    )}
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-display text-base font-bold text-[#132230]">
-                        {supplier.displayName}
-                      </h3>
-                      {supplier.website && (
-                        <a
-                          href={supplier.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
-                        >
-                          <span>Official site</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#4A5E70]">
-                      {supplier.materials}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {MAIN_SUPPLIERS.map((supplier) => (
+              <SupplierCard key={supplier.id} supplier={supplier} />
+            ))}
           </div>
-          <p className="mt-5 text-xs text-[#627688]">
-            Supplier names are shown as text pending written logo permission. Manufacturer
-            “Approved applicator” labels appear only after current certificates are supplied.
-          </p>
         </div>
       </section>
 

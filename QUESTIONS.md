@@ -1,4 +1,4 @@
-# Questions & Confirmations Needed from MRG Group
+# Questions & Confirmations Needed from MRG Waterproofing & Flooring
 
 To keep every logo, project photo, approval label, and legal entity name 100% accurate and properly permitted, please confirm the items below. Until confirmed, all unverified or unpermitted third-party logos and developer renders are hidden and shown cleanly as **text only** (or clean text project cards).
 
@@ -9,8 +9,8 @@ To keep every logo, project photo, approval label, and legal entity name 100% ac
 1. **Removed legacy suppliers:** BASF, Pidilite, Falcon, and Styro appeared on the old website (`mrggroup.ae`) but are not in MRG's active ERP PO list. Confirm whether they should remain **removed** or supply current invoices/approvals if you want them restored.
 2. **"Approved applicator" certificates:** The company presentation lists approvals for **Weber**, **Asian Paints Berger**, **Bitumat**, **Awazel**, **JK Cement**, **Royal Industries**, **Duproof**, and **Petrozo**. Please send the current PDF certificate for each manufacturer before any "Approved applicator" badge is shown publicly.
 3. **Royal Industries:** Listed in the presentation's approvals list, but not in the main ERP PO table. Please confirm the exact legal name, official website, and current certificate.
-4. **S.R.R. Building Material Trading LLC & GS Enterprises FZ LLC:** Official company websites could not be confirmed reliably via search. Please share their official website URLs (if any).
-5. **Logo files & written permission:** Please send official SVG/transparent PNG logo files plus written permission (see `PERMISSION-EMAILS.md`) for all 12 main suppliers and any other supplier you wish to display with a logo.
+4. **S.R.R. Building Material Trading LLC & GS Enterprises FZ LLC:** Official company websites could not be confirmed reliably via search. Please share their official website URLs (if any). *(Confirmed official websites: Huntsman `https://www.huntsman.com`, Corrotech `https://www.mctuae.com`, Geobit Industries `https://geobitgroup.com`, Pychem `https://www.pychem-cc.com`.)*
+5. **Logo files & written permission:** Please send official SVG/transparent PNG logo files plus written permission (see `PERMISSION-EMAILS.md`) for all 16 main suppliers and any other supplier you wish to display with a logo.
 
 ---
 

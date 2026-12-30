@@ -24,11 +24,11 @@ export function HeroSection({ onRequestQuote, onExploreProjects }: HeroSectionPr
       <div className="relative min-h-[520px] sm:min-h-[560px] lg:min-h-[620px] flex items-end lg:items-center overflow-hidden bg-[#0E1821] text-white">
         <ResilientImage
           src={MEDIA_ASSETS.hero}
-          alt="Downtown Dubai skyline at twilight from MRG Group"
+          alt="Downtown Dubai skyline at twilight — MRG Waterproofing & Flooring"
           loading="eager"
           className="absolute inset-0 h-full w-full object-cover object-center"
           containerClassName="absolute inset-0 h-full w-full"
-          fallbackTitle="MRG Group Dubai"
+          fallbackTitle="MRG Waterproofing & Flooring"
         />
 
         {/* Atmospheric MRG-harmonized contrast scrim */}

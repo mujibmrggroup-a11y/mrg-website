@@ -3,6 +3,7 @@ import { Header } from './components/Header';
 import { HomeOverview } from './components/HomeOverview';
 import { ServicesSection } from './components/ServicesSection';
 import { ServiceDetailPage } from './components/ServiceDetailPage';
+import { SuppliersPage } from './components/SuppliersPage';
 import { CompanyStandardsSection } from './components/CompanyStandardsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ClientsSection } from './components/ClientsSection';
@@ -188,6 +189,7 @@ export default function App({ initialPath, initialSearch }: AppProps = {}) {
             onEnquireService={goToContact}
           />
         )}
+        {routeMatch.route === 'suppliers' && <SuppliersPage />}
         {routeMatch.route === 'about' && <CompanyStandardsSection />}
         {routeMatch.route === 'projects' && (
           <ProjectsSection externalSearchQuery={externalProjectSearch} />

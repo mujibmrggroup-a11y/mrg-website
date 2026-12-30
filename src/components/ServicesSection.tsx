@@ -123,7 +123,7 @@ export function ServicesSection({
               Ten specialized building envelope divisions
             </h2>
             <p className="mt-3 text-[15px] leading-relaxed text-[#4A5E70] sm:text-base">
-              Real 3D system cutaways and site photography straight from MRG Group’s
+              Real 3D system cutaways and site photography straight from MRG Waterproofing &amp; Flooring’s
               ten waterproofing, insulation, and coating divisions across the UAE.
             </p>
           </div>

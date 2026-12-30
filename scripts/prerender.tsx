@@ -55,7 +55,7 @@ function buildJsonLd(route: RouteMeta): string {
     email: COMPANY_INFO.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: `${COMPANY_INFO.addressCompound}, ${COMPANY_INFO.addressLine1}, ${COMPANY_INFO.addressLine2}`,
+      streetAddress: `${COMPANY_INFO.addressLine1}, ${COMPANY_INFO.addressCompound}, 13C Street, ${COMPANY_INFO.addressLine2}`,
       postOfficeBoxNumber: '234675',
       addressLocality: 'Dubai',
       addressCountry: 'AE',

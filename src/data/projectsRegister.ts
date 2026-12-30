@@ -2718,7 +2718,7 @@ export const COMPLETED_PROJECTS: ProjectRecord[] = [
     "id": "CMP-225",
     "name": "Al Garhoud Novo Cinemas Building Dubai",
     "client": "Grand Hyatt Hotel",
-    "consultant": "Mohd Rashid Ghalban Insulation Works LLC",
+    "consultant": "M R G Insulation Works L.L.C",
     "location": "Dubai",
     "scope": "V. Waterproofing for Cineflex Roof Top",
     "scopeGroup": "Substructure",

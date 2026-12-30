@@ -196,7 +196,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                 <div className="relative z-20">
                   <p className="text-xs font-semibold text-[#4B6E13]">Headquarters</p>
                   <p className="mt-1 text-sm font-medium text-[#132230]">
-                    {COMPANY_INFO.addressCompound}, {COMPANY_INFO.addressLine1}, {COMPANY_INFO.addressLine2}
+                    {COMPANY_INFO.addressLine1}, {COMPANY_INFO.addressCompound}, 13C Street, {COMPANY_INFO.addressLine2}
                     <br />
                     {COMPANY_INFO.poBox}
                   </p>

@@ -9,6 +9,7 @@ import {
 } from './mrgFilters';
 import {
   ALL_SUPPLIERS,
+  COMPANY_INFO,
   COMPANY_STATS,
   CORE_PILLARS,
   DEVELOPER_PROJECTS,
@@ -101,14 +102,17 @@ test('Phase 2 company facts remove unverified counts', () => {
 });
 
 test('Permission gating matches assets-register.csv and compliance rules', () => {
-  assert.equal(MAIN_SUPPLIERS.length, 12);
+  assert.equal(MAIN_SUPPLIERS.length, 16);
   assert.equal(OTHER_SUPPLIERS.length, 6);
+  assert.equal(ALL_SUPPLIERS.length, 22);
   assert.equal(DEVELOPER_PROJECTS.length, 18);
 
   const banned = /\b(basf|pidilite|falcon|styro)\b/i;
+  const uncertifiedClaims = /\b(partner|approved applicator)\b/i;
   for (const s of ALL_SUPPLIERS) {
     assert.equal(banned.test(s.displayName), false, `Banned supplier found: ${s.displayName}`);
     assert.equal(banned.test(s.legalName), false, `Banned supplier legal name found: ${s.legalName}`);
+    assert.equal(uncertifiedClaims.test(`${s.displayName} ${s.materials}`), false, `Uncertified claim found: ${s.id}`);
     assert.equal(s.approvedToPublish, false, `Supplier logo must stay gated pending permission: ${s.id}`);
   }
 
@@ -124,10 +128,19 @@ test('Permission gating matches assets-register.csv and compliance rules', () =>
   assert.deepEqual(visibleProjectPhotos, ['dewa-szr', 'amity-school-dubai']);
 });
 
-test('All 16 static routes are defined and parse cleanly', () => {
-  assert.equal(ALL_ROUTES.length, 16);
+test('Confirmed company details replace legacy name and unit', () => {
+  assert.equal(COMPANY_INFO.legalName, 'M R G Insulation Works L.L.C');
+  assert.equal(COMPANY_INFO.brandName, 'MRG Waterproofing & Flooring');
+  assert.equal(COMPANY_INFO.addressLine1, 'Warehouse 10');
+  const serialized = JSON.stringify(COMPANY_INFO);
+  assert.equal(/Mohd Rashid Ghalban|Unit 16/i.test(serialized), false);
+});
+
+test('All 17 static routes are defined and parse cleanly', () => {
+  assert.equal(ALL_ROUTES.length, 17);
   assert.deepEqual(parsePathname('/'), { route: 'home' });
   assert.deepEqual(parsePathname('/systems/'), { route: 'systems' });
+  assert.deepEqual(parsePathname('/suppliers/'), { route: 'suppliers' });
   assert.deepEqual(parsePathname('/projects/'), { route: 'projects' });
   assert.deepEqual(parsePathname('/about/'), { route: 'about' });
   assert.deepEqual(parsePathname('/organizations/'), { route: 'organizations' });

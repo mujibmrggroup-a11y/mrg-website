@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   AUTHORITY_APPROVALS,
   COMPANY_INFO,
@@ -8,8 +8,8 @@ import {
   ORGANIZATION_STRUCTURE,
   OTHER_SUPPLIERS,
   SECTORS_WE_SERVE,
-  SUPPLIER_GROUPS,
 } from '../data/mrgData';
+import { getRoutePath } from '../routes';
 import { useReveal } from '../hooks/useReveal';
 import { ResilientImage } from './ResilientImage';
 import { TiltCard } from './TiltCard';
@@ -38,7 +38,7 @@ export function CompanyStandardsSection() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-wide text-[#285C96]">
-              About MRG Group
+              About {COMPANY_INFO.brandName}
             </p>
             <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#132230]">
               Established in Dubai in 2008 to solve complex building protection
@@ -345,119 +345,38 @@ export function CompanyStandardsSection() {
           </div>
         </div>
 
-        {/* Materials and systems we use — grouped by buyer category, logos hidden until permission is recorded */}
+        {/* Materials and systems we use — summary link to dedicated /suppliers/ directory */}
         <div
           id="materials"
-          className="mt-12 scroll-mt-24 rounded-2xl border border-[#DCE3DE] bg-gradient-to-b from-white via-[#F9FBF9] to-white p-6 shadow-arch sm:p-8"
+          className="mt-12 scroll-mt-24 rounded-2xl border border-[#DCE3DE] bg-gradient-to-br from-white via-[#F9FBF9] to-[#F1F6FB] p-6 shadow-arch sm:p-8"
         >
-          <div className="border-b border-[#E6ECE7] pb-5">
-            <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
-              Procurement &amp; Specifications
-            </p>
-            <h3 className="mt-1.5 font-display text-xl font-bold text-[#132230] sm:text-2xl">
-              Materials and systems we use
-            </h3>
-            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5E70]">
-              MRG installs waterproofing, insulation and coating materials from established
-              manufacturers and UAE suppliers, selected to match the project specification.
-            </p>
-          </div>
-
-          <div className="mt-8 space-y-8">
-            {SUPPLIER_GROUPS.map((group) => {
-              const items = MAIN_SUPPLIERS.filter((s) => s.groups.includes(group));
-              return (
-                <div key={group}>
-                  <h4 className="mb-3 font-display text-sm font-bold text-[#132230]">
-                    {group}
-                  </h4>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((supplier) => {
-                      const showLogo = Boolean(supplier.approvedToPublish && supplier.logo);
-                      return (
-                        <div
-                          key={`${group}-${supplier.id}`}
-                          className="flex flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white p-4 shadow-arch-sm"
-                        >
-                          <div>
-                            {showLogo && supplier.logo && (
-                              <div className="mb-3 flex h-12 items-center">
-                                <ResilientImage
-                                  src={supplier.logo}
-                                  alt={supplier.alt}
-                                  className="max-h-full max-w-[140px] object-contain mix-blend-multiply"
-                                  containerClassName="flex h-full items-center"
-                                  fallbackTitle={supplier.displayName}
-                                />
-                              </div>
-                            )}
-                            <div className="flex items-start justify-between gap-2">
-                              <p className="font-display text-sm font-bold text-[#132230]">
-                                {supplier.displayName}
-                              </p>
-                              {supplier.website && (
-                                <a
-                                  href={supplier.website}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
-                                >
-                                  <span>Official site</span>
-                                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                                </a>
-                              )}
-                            </div>
-                            <p className="mt-0.5 text-[11px] text-[#627688]">
-                              {supplier.legalName}
-                            </p>
-                            <p className="mt-2 text-xs leading-relaxed text-[#4A5E70]">
-                              {supplier.materials}
-                            </p>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-
-            <div className="border-t border-[#E6ECE7] pt-6">
-              <h4 className="mb-3 font-display text-sm font-bold text-[#132230]">
-                Other material suppliers
-              </h4>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {OTHER_SUPPLIERS.map((supplier) => (
-                  <div
-                    key={supplier.id}
-                    className="rounded-xl border border-[#E6ECE7] bg-[#F8FAF8] p-4"
-                  >
-                    <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-semibold text-[#132230]">
-                        {supplier.displayName}
-                      </p>
-                      {supplier.website && (
-                        <a
-                          href={supplier.website}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
-                        >
-                          <span>Site</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                    <p className="mt-1 text-xs text-[#4A5E70]">{supplier.materials}</p>
-                  </div>
-                ))}
-              </div>
+          <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
+                Procurement &amp; Specifications
+              </p>
+              <h3 className="mt-1.5 font-display text-xl font-bold text-[#132230] sm:text-2xl">
+                Materials and systems we use
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-[#4A5E70]">
+                {COMPANY_INFO.brandName} installs waterproofing, thermal insulation,
+                coatings, grouts, and screed materials from {MAIN_SUPPLIERS.length} main
+                manufacturers and suppliers plus {OTHER_SUPPLIERS.length} additional
+                material suppliers selected to match project specifications.
+              </p>
             </div>
+            <a
+              href={getRoutePath('suppliers')}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#111E2B] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#22394E] hover:-translate-y-0.5 hover:shadow-arch"
+            >
+              <span>View all suppliers</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </a>
           </div>
-
-          <p className="mt-6 border-t border-[#E6ECE7] pt-4 text-xs leading-relaxed text-[#627688]">
-            Third-party manufacturer logos remain hidden until written permission is recorded.
-            An “Approved applicator” label is added only after the current manufacturer certificate is supplied.
+          <p className="mt-5 border-t border-[#E6ECE7] pt-4 text-xs leading-relaxed text-[#627688]">
+            Supplier logos remain hidden until written permission is recorded. Each
+            manufacturer is listed on the Materials &amp; Suppliers page with its material
+            scope and confirmed official website.
           </p>
         </div>
       </div>
