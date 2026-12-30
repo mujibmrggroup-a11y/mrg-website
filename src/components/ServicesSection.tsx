@@ -6,8 +6,11 @@ import { useReveal } from '../hooks/useReveal';
 import { ResilientImage } from './ResilientImage';
 import { TiltCard } from './TiltCard';
 
+import { getRoutePath } from '../routes';
+
 interface ServicesSectionProps {
   onEnquireService: (serviceName: string) => void;
+  onOpenServicePage?: (serviceId: string) => void;
 }
 
 const CATEGORY_TABS: Array<{ id: ServiceCategory; label: string }> = [
@@ -41,7 +44,10 @@ const ACCENT_STYLES = {
   },
 } as const;
 
-export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
+export function ServicesSection({
+  onEnquireService,
+  onOpenServicePage,
+}: ServicesSectionProps) {
   const [category, setCategory] = useState<ServiceCategory>('all');
   const [activeService, setActiveService] = useState<ServiceItem | null>(null);
   const [galleryIndex, setGalleryIndex] = useState(0);
@@ -203,9 +209,28 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
                       </p>
                     </div>
 
-                    <p className={`mt-5 text-xs font-semibold ${accent.link}`}>
-                      View 3D diagram &amp; specification
-                    </p>
+                    <a
+                      href={getRoutePath('service', service.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (
+                          !onOpenServicePage ||
+                          e.metaKey ||
+                          e.ctrlKey ||
+                          e.shiftKey ||
+                          e.altKey ||
+                          e.button !== 0
+                        ) {
+                          return;
+                        }
+                        e.preventDefault();
+                        onOpenServicePage(service.id);
+                      }}
+                      className={`mt-5 inline-flex w-fit items-center gap-1 text-xs font-semibold hover:underline ${accent.link}`}
+                    >
+                      <span>Open specification page</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
                   </div>
                 </TiltCard>
               );
@@ -261,9 +286,30 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
                     </p>
                   </div>
 
-                  <p className="mt-4 text-xs text-[#627688]">
+                  <div className="mt-4 flex items-center justify-between gap-2 text-xs text-[#627688]">
                     <span>{service.standards[0]}</span>
-                  </p>
+                    <a
+                      href={getRoutePath('service', service.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (
+                          !onOpenServicePage ||
+                          e.metaKey ||
+                          e.ctrlKey ||
+                          e.shiftKey ||
+                          e.altKey ||
+                          e.button !== 0
+                        ) {
+                          return;
+                        }
+                        e.preventDefault();
+                        onOpenServicePage(service.id);
+                      }}
+                      className={`font-semibold hover:underline shrink-0 ${accent.link}`}
+                    >
+                      Full page →
+                    </a>
+                  </div>
                 </div>
               </TiltCard>
             );
@@ -501,13 +547,28 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
               </div>
 
               <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setActiveService(null)}
-                  className="hidden sm:inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#DCE3DE] bg-white px-5 py-2 text-sm font-medium text-[#334657] transition-colors hover:border-[#111E2B] hover:text-[#111E2B] cursor-pointer"
+                <a
+                  href={getRoutePath('service', activeService.id)}
+                  onClick={(e) => {
+                    if (
+                      !onOpenServicePage ||
+                      e.metaKey ||
+                      e.ctrlKey ||
+                      e.shiftKey ||
+                      e.altKey ||
+                      e.button !== 0
+                    ) {
+                      return;
+                    }
+                    e.preventDefault();
+                    const id = activeService.id;
+                    setActiveService(null);
+                    onOpenServicePage(id);
+                  }}
+                  className="hidden sm:inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#DCE3DE] bg-white px-5 py-2 text-sm font-medium text-[#334657] transition-colors hover:border-[#111E2B] hover:text-[#111E2B]"
                 >
-                  Close
-                </button>
+                  Open full page
+                </a>
                 <button
                   type="button"
                   onClick={() => {

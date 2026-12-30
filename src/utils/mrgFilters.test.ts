@@ -9,6 +9,8 @@ import {
 } from './mrgFilters';
 import {
   ALL_SUPPLIERS,
+  COMPANY_STATS,
+  CORE_PILLARS,
   DEVELOPER_PROJECTS,
   FEATURED_PROJECTS,
   MAIN_SUPPLIERS,
@@ -17,6 +19,7 @@ import {
   PROJECT_REGISTER,
   SERVICES,
 } from '../data/mrgData';
+import { ALL_ROUTES, parsePathname } from '../routes';
 
 test('filterServices returns all services for "all" category', () => {
   const result = filterServices(SERVICES, 'all');
@@ -88,7 +91,16 @@ test('createEnquiryReference produces deterministic structured reference code', 
   assert.equal(ref, 'MRG-20260415-007');
 });
 
-test('supplier logo display, project images, and compliance rules are enforced', () => {
+test('Phase 2 company facts remove unverified counts', () => {
+  const statsText = COMPANY_STATS.map((s) => `${s.value} ${s.label}`).join(' | ');
+  const pillarsText = CORE_PILLARS.map((p) => `${p.title} ${p.description}`).join(' | ');
+  const combined = `${statsText} | ${pillarsText}`;
+  assert.equal(/4,500\+|1,025\+|16\+|63 active/i.test(combined), false);
+  assert.ok(COMPANY_STATS.some((s) => s.value === '2008'));
+  assert.ok(COMPANY_STATS.some((s) => s.value === String(PROJECT_REGISTER.length)));
+});
+
+test('Permission gating matches assets-register.csv and compliance rules', () => {
   assert.equal(MAIN_SUPPLIERS.length, 12);
   assert.equal(OTHER_SUPPLIERS.length, 6);
   assert.equal(DEVELOPER_PROJECTS.length, 18);
@@ -97,22 +109,31 @@ test('supplier logo display, project images, and compliance rules are enforced',
   for (const s of ALL_SUPPLIERS) {
     assert.equal(banned.test(s.displayName), false, `Banned supplier found: ${s.displayName}`);
     assert.equal(banned.test(s.legalName), false, `Banned supplier legal name found: ${s.legalName}`);
+    assert.equal(s.approvedToPublish, false, `Supplier logo must stay gated pending permission: ${s.id}`);
   }
-
-  const displayedSuppliers = ALL_SUPPLIERS.filter((s) => s.approvedToPublish && Boolean(s.logo));
-  assert.deepEqual(
-    displayedSuppliers.map((s) => s.id),
-    ['awazel', 'sika', 'al-gurg-fosroc']
-  );
-  assert.ok(displayedSuppliers.every((s) => !s.website));
 
   for (const group of ORGANIZATION_GROUPS) {
     for (const org of group.items) {
-      assert.equal(org.approvedToPublish, false, `Organization logo should remain gated: ${org.id}`);
+      assert.equal(org.approvedToPublish, false, `Organization logo must stay gated: ${org.id}`);
       assert.equal(/private sector client|government.*client/i.test(org.alt), false);
     }
   }
 
   assert.equal(FEATURED_PROJECTS.length, 10);
-  assert.ok(FEATURED_PROJECTS.every((p) => p.approvedToPublish === true));
+  const visibleProjectPhotos = FEATURED_PROJECTS.filter((p) => p.approvedToPublish).map((p) => p.id);
+  assert.deepEqual(visibleProjectPhotos, ['dewa-szr', 'amity-school-dubai']);
+});
+
+test('All 16 static routes are defined and parse cleanly', () => {
+  assert.equal(ALL_ROUTES.length, 16);
+  assert.deepEqual(parsePathname('/'), { route: 'home' });
+  assert.deepEqual(parsePathname('/systems/'), { route: 'systems' });
+  assert.deepEqual(parsePathname('/projects/'), { route: 'projects' });
+  assert.deepEqual(parsePathname('/about/'), { route: 'about' });
+  assert.deepEqual(parsePathname('/organizations/'), { route: 'organizations' });
+  assert.deepEqual(parsePathname('/contact/'), { route: 'contact' });
+  assert.deepEqual(parsePathname('/services/roof-waterproofing-grs/'), {
+    route: 'service',
+    serviceId: 'roof-waterproofing-grs',
+  });
 });

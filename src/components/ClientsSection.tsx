@@ -42,11 +42,17 @@ function OrganizationCard({
     org.approvedToPublish && org.logo && org.category !== 'government'
   );
 
+  const href = `/projects/?q=${encodeURIComponent(org.projectSearchQuery)}`;
+
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(org.projectSearchQuery)}
-      className="group flex h-full w-full flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white px-4 py-3.5 text-left shadow-arch-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#111E2B]/40 hover:shadow-arch cursor-pointer"
+    <a
+      href={href}
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        onSelect(org.projectSearchQuery);
+      }}
+      className="group flex h-full w-full flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white px-4 py-3.5 text-left shadow-arch-sm transition-all duration-150 hover:-translate-y-0.5 hover:border-[#111E2B]/40 hover:shadow-arch"
     >
       <div>
         {showLogo && org.logo && (
@@ -74,7 +80,7 @@ function OrganizationCard({
         <span>View matching projects</span>
         <ArrowUpRight className="h-3 w-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
       </span>
-    </button>
+    </a>
   );
 }
 

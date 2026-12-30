@@ -60,22 +60,31 @@ export function HeroSection({ onRequestQuote, onExploreProjects }: HeroSectionPr
             </p>
 
             <div className="hero-enter-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-              <button
-                type="button"
-                onClick={onRequestQuote}
-                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#111E2B] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-[#F1F5F8] hover:-translate-y-0.5 active:translate-y-0 sm:w-auto whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href="/contact/"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onRequestQuote();
+                }}
+                className="group inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#111E2B] shadow-[0_12px_28px_-10px_rgba(0,0,0,0.45)] transition-all duration-200 hover:bg-[#F1F5F8] hover:-translate-y-0.5 active:translate-y-0 sm:w-auto whitespace-nowrap shrink-0"
               >
                 <span>Request Engineering Quote</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={onExploreProjects}
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white/70 hover:bg-white/20 sm:w-auto whitespace-nowrap shrink-0 cursor-pointer"
+              <a
+                href="/projects/"
+                onClick={(e) => {
+                  if (!onExploreProjects) return;
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                  e.preventDefault();
+                  onExploreProjects();
+                }}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white/70 hover:bg-white/20 sm:w-auto whitespace-nowrap shrink-0"
               >
                 Explore Project Register
-              </button>
+              </a>
             </div>
           </div>
         </div>

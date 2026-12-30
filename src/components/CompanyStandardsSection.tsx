@@ -1,11 +1,14 @@
+import { ExternalLink } from 'lucide-react';
 import {
-  ALL_SUPPLIERS,
   AUTHORITY_APPROVALS,
   COMPANY_INFO,
   CORE_PILLARS,
+  MAIN_SUPPLIERS,
   MISSION_VISION,
   ORGANIZATION_STRUCTURE,
+  OTHER_SUPPLIERS,
   SECTORS_WE_SERVE,
+  SUPPLIER_GROUPS,
 } from '../data/mrgData';
 import { useReveal } from '../hooks/useReveal';
 import { ResilientImage } from './ResilientImage';
@@ -16,10 +19,6 @@ const PILLAR_ACCENT = {
   blue: { num: 'text-[#285C96]', border: 'hover:border-[#64A1E0]', bar: 'bg-[#4382C7]' },
   amber: { num: 'text-[#9B540E]', border: 'hover:border-[#DE8D2E]', bar: 'bg-[#C2701A]' },
 } as const;
-
-const DISPLAYED_SUPPLIERS = ALL_SUPPLIERS.filter(
-  (supplier) => supplier.approvedToPublish && Boolean(supplier.logo)
-);
 
 export function CompanyStandardsSection() {
   const reveal = useReveal<HTMLDivElement>();
@@ -346,7 +345,7 @@ export function CompanyStandardsSection() {
           </div>
         </div>
 
-        {/* Materials and systems we use — logo + details only (no outbound links) */}
+        {/* Materials and systems we use — grouped by buyer category, logos hidden until permission is recorded */}
         <div
           id="materials"
           className="mt-12 scroll-mt-24 rounded-2xl border border-[#DCE3DE] bg-gradient-to-b from-white via-[#F9FBF9] to-white p-6 shadow-arch sm:p-8"
@@ -364,46 +363,102 @@ export function CompanyStandardsSection() {
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
-            {DISPLAYED_SUPPLIERS.map((supplier) => (
-              <div
-                key={supplier.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#DCE3DE] bg-white p-6 shadow-arch-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD6CE] hover:shadow-arch"
-              >
-                <div>
-                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-[#EDF1EE] bg-white p-4">
-                    <ResilientImage
-                      src={supplier.logo!}
-                      alt={supplier.alt}
-                      className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.04]"
-                      containerClassName="flex h-full w-full items-center justify-center"
-                      fallbackTitle={supplier.displayName}
-                    />
-                  </div>
-                  <h4 className="mt-4 font-display text-base font-bold text-[#132230]">
-                    {supplier.displayName}
+          <div className="mt-8 space-y-8">
+            {SUPPLIER_GROUPS.map((group) => {
+              const items = MAIN_SUPPLIERS.filter((s) => s.groups.includes(group));
+              return (
+                <div key={group}>
+                  <h4 className="mb-3 font-display text-sm font-bold text-[#132230]">
+                    {group}
                   </h4>
-                  <p className="mt-0.5 text-[11px] font-medium text-[#627688]">
-                    {supplier.legalName}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4A5E70]">
-                    {supplier.materials}
-                  </p>
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    {items.map((supplier) => {
+                      const showLogo = Boolean(supplier.approvedToPublish && supplier.logo);
+                      return (
+                        <div
+                          key={`${group}-${supplier.id}`}
+                          className="flex flex-col justify-between rounded-xl border border-[#DCE3DE] bg-white p-4 shadow-arch-sm"
+                        >
+                          <div>
+                            {showLogo && supplier.logo && (
+                              <div className="mb-3 flex h-12 items-center">
+                                <ResilientImage
+                                  src={supplier.logo}
+                                  alt={supplier.alt}
+                                  className="max-h-full max-w-[140px] object-contain mix-blend-multiply"
+                                  containerClassName="flex h-full items-center"
+                                  fallbackTitle={supplier.displayName}
+                                />
+                              </div>
+                            )}
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="font-display text-sm font-bold text-[#132230]">
+                                {supplier.displayName}
+                              </p>
+                              {supplier.website && (
+                                <a
+                                  href={supplier.website}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
+                                >
+                                  <span>Official site</span>
+                                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                                </a>
+                              )}
+                            </div>
+                            <p className="mt-0.5 text-[11px] text-[#627688]">
+                              {supplier.legalName}
+                            </p>
+                            <p className="mt-2 text-xs leading-relaxed text-[#4A5E70]">
+                              {supplier.materials}
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
+              );
+            })}
 
-                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EDF1EE] pt-3.5">
-                  {supplier.groups.map((group) => (
-                    <span
-                      key={group}
-                      className="rounded-md bg-[#F3F7F4] px-2.5 py-1 text-[11px] font-medium text-[#334657]"
-                    >
-                      {group}
-                    </span>
-                  ))}
-                </div>
+            <div className="border-t border-[#E6ECE7] pt-6">
+              <h4 className="mb-3 font-display text-sm font-bold text-[#132230]">
+                Other material suppliers
+              </h4>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {OTHER_SUPPLIERS.map((supplier) => (
+                  <div
+                    key={supplier.id}
+                    className="rounded-xl border border-[#E6ECE7] bg-[#F8FAF8] p-4"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className="text-sm font-semibold text-[#132230]">
+                        {supplier.displayName}
+                      </p>
+                      {supplier.website && (
+                        <a
+                          href={supplier.website}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[#285C96] hover:underline"
+                        >
+                          <span>Site</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="mt-1 text-xs text-[#4A5E70]">{supplier.materials}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
+
+          <p className="mt-6 border-t border-[#E6ECE7] pt-4 text-xs leading-relaxed text-[#627688]">
+            Third-party manufacturer logos remain hidden until written permission is recorded.
+            An “Approved applicator” label is added only after the current manufacturer certificate is supplied.
+          </p>
         </div>
       </div>
     </section>

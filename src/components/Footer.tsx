@@ -1,30 +1,40 @@
+import type { MouseEvent } from 'react';
 import { COMPANY_INFO, MEDIA_ASSETS, SERVICES } from '../data/mrgData';
-import type { PageRoute } from '../App';
+import { getRoutePath, type PageRoute } from '../routes';
 
 interface FooterProps {
-  onNavigate: (route: PageRoute) => void;
-  onSelectService: (serviceName: string) => void;
+  onNavigate: (route: PageRoute, serviceId?: string) => void;
 }
 
-export function Footer({ onNavigate, onSelectService }: FooterProps) {
+export function Footer({ onNavigate }: FooterProps) {
+  const handleLink = (
+    e: MouseEvent<HTMLAnchorElement>,
+    route: PageRoute,
+    serviceId?: string
+  ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    onNavigate(route, serviceId);
+  };
+
   return (
     <footer className="bg-gradient-to-br from-[#0E1821] via-[#132433] to-[#1D3219] text-slate-300">
       <div aria-hidden="true" className="h-1 w-full bg-mrg-tricolor" />
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="sm:col-span-2 lg:col-span-4">
-            <button
-              type="button"
-              onClick={() => onNavigate('home')}
+            <a
+              href={getRoutePath('home')}
+              onClick={(e) => handleLink(e, 'home')}
               aria-label={COMPANY_INFO.brandName}
-              className="inline-flex items-center transition-opacity duration-150 hover:opacity-90 cursor-pointer"
+              className="inline-flex items-center transition-opacity duration-150 hover:opacity-90"
             >
               <img
                 src={MEDIA_ASSETS.logoTransparent}
                 alt="MRG Group"
                 className="h-11 w-auto object-contain brightness-110 sm:h-12"
               />
-            </button>
+            </a>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {COMPANY_INFO.legalName} Specialist waterproofing, thermal insulation,
               GRP tank lining, and industrial flooring contractor serving the UAE since{' '}
@@ -42,13 +52,13 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.slice(0, 5).map((service) => (
                 <li key={service.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.name)}
-                    className="text-left text-slate-300/85 transition-colors hover:text-white cursor-pointer"
+                  <a
+                    href={getRoutePath('service', service.id)}
+                    onClick={(e) => handleLink(e, 'service', service.id)}
+                    className="text-left text-slate-300/85 transition-colors hover:text-white"
                   >
                     {service.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -61,13 +71,13 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {SERVICES.slice(5).map((service) => (
                 <li key={service.id}>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.name)}
-                    className="text-left text-slate-300/85 transition-colors hover:text-white cursor-pointer"
+                  <a
+                    href={getRoutePath('service', service.id)}
+                    onClick={(e) => handleLink(e, 'service', service.id)}
+                    className="text-left text-slate-300/85 transition-colors hover:text-white"
                   >
                     {service.name}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>
@@ -103,14 +113,14 @@ export function Footer({ onNavigate, onSelectService }: FooterProps) {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/12 pt-8 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {new Date().getFullYear()} {COMPANY_INFO.legalName} All rights reserved.
+            © 2026 {COMPANY_INFO.legalName} All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <button type="button" onClick={() => onNavigate('systems')} className="hover:text-white transition-colors cursor-pointer">Systems</button>
-            <button type="button" onClick={() => onNavigate('about')} className="hover:text-white transition-colors cursor-pointer">About</button>
-            <button type="button" onClick={() => onNavigate('projects')} className="hover:text-white transition-colors cursor-pointer">Projects</button>
-            <button type="button" onClick={() => onNavigate('organizations')} className="hover:text-white transition-colors cursor-pointer">Organizations</button>
-            <button type="button" onClick={() => onNavigate('contact')} className="hover:text-white transition-colors cursor-pointer">Contact</button>
+            <a href={getRoutePath('systems')} onClick={(e) => handleLink(e, 'systems')} className="hover:text-white transition-colors">Systems</a>
+            <a href={getRoutePath('about')} onClick={(e) => handleLink(e, 'about')} className="hover:text-white transition-colors">About</a>
+            <a href={getRoutePath('projects')} onClick={(e) => handleLink(e, 'projects')} className="hover:text-white transition-colors">Projects</a>
+            <a href={getRoutePath('organizations')} onClick={(e) => handleLink(e, 'organizations')} className="hover:text-white transition-colors">Organizations</a>
+            <a href={getRoutePath('contact')} onClick={(e) => handleLink(e, 'contact')} className="hover:text-white transition-colors">Contact</a>
           </div>
         </div>
       </div>

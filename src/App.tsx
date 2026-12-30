@@ -2,82 +2,145 @@ import { useCallback, useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { HomeOverview } from './components/HomeOverview';
 import { ServicesSection } from './components/ServicesSection';
+import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { CompanyStandardsSection } from './components/CompanyStandardsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ClientsSection } from './components/ClientsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { SERVICES } from './data/mrgData';
+import {
+  ALL_ROUTES,
+  getRoutePath,
+  parsePathname,
+  type PageRoute,
+  type RouteMatch,
+} from './routes';
 
-export type PageRoute =
-  | 'home'
-  | 'systems'
-  | 'about'
-  | 'projects'
-  | 'organizations'
-  | 'contact';
+export type { PageRoute };
 
-const VALID_ROUTES: readonly PageRoute[] = [
-  'home',
-  'systems',
-  'about',
-  'projects',
-  'organizations',
-  'contact',
-];
-
-function parseHashRoute(hash: string): PageRoute {
-  const cleaned = hash.replace(/^#\/?/, '').trim().toLowerCase();
-  if (cleaned === '' || cleaned === 'top') return 'home';
-  if (VALID_ROUTES.includes(cleaned as PageRoute)) {
-    return cleaned as PageRoute;
-  }
-  return 'home';
+interface AppProps {
+  initialPath?: string;
+  initialSearch?: string;
 }
 
-export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(() =>
-    typeof window === 'undefined' ? 'home' : parseHashRoute(window.location.hash)
-  );
-  const [selectedService, setSelectedService] = useState<string>(SERVICES[0].name);
+function getInitialSearchTerm(search: string): string {
+  try {
+    const params = new URLSearchParams(search);
+    return params.get('q')?.trim() || '';
+  } catch {
+    return '';
+  }
+}
+
+function getInitialServiceName(search: string): string {
+  try {
+    const params = new URLSearchParams(search);
+    const param = params.get('service')?.trim();
+    if (param && SERVICES.some((s) => s.name === param)) {
+      return param;
+    }
+  } catch {
+    // ignore malformed query string
+  }
+  return SERVICES[0].name;
+}
+
+export default function App({ initialPath, initialSearch }: AppProps = {}) {
+  const [routeMatch, setRouteMatch] = useState<RouteMatch>(() => {
+    if (initialPath !== undefined) return parsePathname(initialPath);
+    if (typeof window === 'undefined') return { route: 'home' };
+    return parsePathname(window.location.pathname);
+  });
+
+  const [selectedService, setSelectedService] = useState<string>(() => {
+    const search =
+      initialSearch !== undefined
+        ? initialSearch
+        : typeof window === 'undefined'
+        ? ''
+        : window.location.search;
+    return getInitialServiceName(search);
+  });
+
   const [externalProjectSearch, setExternalProjectSearch] = useState<{
     term: string;
     nonce: number;
-  } | null>(null);
+  } | null>(() => {
+    const search =
+      initialSearch !== undefined
+        ? initialSearch
+        : typeof window === 'undefined'
+        ? ''
+        : window.location.search;
+    const term = getInitialSearchTerm(search);
+    return term ? { term, nonce: 1 } : null;
+  });
+
+  // Keep document.title synchronized on client-side SPA transitions
+  useEffect(() => {
+    const path = getRoutePath(routeMatch.route, routeMatch.serviceId);
+    const meta = ALL_ROUTES.find((r) => r.path === path);
+    if (meta && typeof document !== 'undefined') {
+      document.title = meta.title;
+    }
+  }, [routeMatch]);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setCurrentPage(parseHashRoute(window.location.hash));
+    const onPopState = () => {
+      setRouteMatch(parsePathname(window.location.pathname));
+      const term = getInitialSearchTerm(window.location.search);
+      if (term) {
+        setExternalProjectSearch({ term, nonce: Date.now() });
+      }
+      const svc = getInitialServiceName(window.location.search);
+      setSelectedService(svc);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigate = useCallback((route: PageRoute, scrollTargetId?: string) => {
-    const targetHash = route === 'home' ? '#/' : `#/${route}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    }
-    setCurrentPage(route);
+  const navigate = useCallback(
+    (
+      route: PageRoute,
+      options?: { serviceId?: string; scrollTargetId?: string; search?: string }
+    ) => {
+      const targetPath = getRoutePath(route, options?.serviceId);
+      const targetUrl = `${targetPath}${options?.search ?? ''}`;
 
-    if (scrollTargetId) {
-      window.setTimeout(() => {
-        const el = document.getElementById(scrollTargetId);
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
-  }, []);
+      if (
+        typeof window !== 'undefined' &&
+        `${window.location.pathname}${window.location.search}` !== targetUrl
+      ) {
+        window.history.pushState({}, '', targetUrl);
+      }
+
+      setRouteMatch({ route, serviceId: options?.serviceId });
+
+      if (options?.scrollTargetId) {
+        window.setTimeout(() => {
+          const el = document.getElementById(options.scrollTargetId!);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 60);
+      } else if (typeof window !== 'undefined') {
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+      }
+    },
+    []
+  );
 
   const goToContact = useCallback(
     (serviceName?: string) => {
       if (serviceName) {
         setSelectedService(serviceName);
+        navigate('contact', {
+          search: `?service=${encodeURIComponent(serviceName)}`,
+        });
+      } else {
+        navigate('contact');
       }
-      navigate('contact');
     },
     [navigate]
   );
@@ -85,42 +148,59 @@ export default function App() {
   const handleFilterProjects = useCallback(
     (term: string) => {
       setExternalProjectSearch({ term, nonce: Date.now() });
-      navigate('projects', 'project-register');
+      navigate('projects', {
+        search: `?q=${encodeURIComponent(term)}`,
+        scrollTargetId: 'project-register',
+      });
     },
     [navigate]
   );
 
+  const activeService =
+    routeMatch.route === 'service'
+      ? SERVICES.find((s) => s.id === routeMatch.serviceId) ?? SERVICES[0]
+      : null;
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F8F9FA] text-[#0F172A]">
       <Header
-        currentPage={currentPage}
+        currentPage={routeMatch.route}
         onNavigate={(route) => navigate(route)}
         onRequestQuote={() => goToContact()}
       />
       <main className="flex-1">
-        {currentPage === 'home' && (
+        {routeMatch.route === 'home' && (
           <HomeOverview
-            onNavigate={(route) => navigate(route)}
+            onNavigate={(route, serviceId) => navigate(route, { serviceId })}
             onRequestQuote={() => goToContact()}
           />
         )}
-        {currentPage === 'systems' && (
-          <ServicesSection onEnquireService={goToContact} />
+        {routeMatch.route === 'systems' && (
+          <ServicesSection
+            onOpenServicePage={(serviceId) => navigate('service', { serviceId })}
+            onEnquireService={goToContact}
+          />
         )}
-        {currentPage === 'about' && <CompanyStandardsSection />}
-        {currentPage === 'projects' && (
+        {routeMatch.route === 'service' && activeService && (
+          <ServiceDetailPage
+            service={activeService}
+            onNavigate={(route, serviceId) => navigate(route, { serviceId })}
+            onEnquireService={goToContact}
+          />
+        )}
+        {routeMatch.route === 'about' && <CompanyStandardsSection />}
+        {routeMatch.route === 'projects' && (
           <ProjectsSection externalSearchQuery={externalProjectSearch} />
         )}
-        {currentPage === 'organizations' && (
+        {routeMatch.route === 'organizations' && (
           <ClientsSection onFilterProjects={handleFilterProjects} />
         )}
-        {currentPage === 'contact' && (
+        {routeMatch.route === 'contact' && (
           <ContactSection selectedService={selectedService} />
         )}
       </main>
       <Footer
-        onNavigate={(route) => navigate(route)}
-        onSelectService={goToContact}
+        onNavigate={(route, serviceId) => navigate(route, { serviceId })}
       />
     </div>
   );

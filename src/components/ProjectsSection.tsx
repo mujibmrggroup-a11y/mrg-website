@@ -97,13 +97,14 @@ export function ProjectsSection({ externalSearchQuery }: ProjectsSectionProps) {
             Full UAE project portfolio &amp; register
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-[#4A5E70] sm:text-base">
-            Explore all 10 featured portfolio builds plus the complete register of{' '}
+            Explore verified MRG project case studies, clean project cards pending photo
+            permission, 18 major developer developments, and the complete register of{' '}
             {COMPLETED_PROJECTS.length} completed and {ONGOING_PROJECTS.length} ongoing
             projects documented across Dubai, Sharjah, Abu Dhabi, Ajman, Fujairah, and UAQ.
           </p>
         </div>
 
-        {/* 2 Elevated 3D Landmark Cards */}
+        {/* 2 Elevated Landmark Cards (verified owned photos per assets-register.csv) */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {primaryProjects.map((item, idx) => {
             const orgColor = idx === 0 ? 'text-[#285C96]' : 'text-[#4B6E13]';
@@ -115,19 +116,21 @@ export function ProjectsSection({ externalSearchQuery }: ProjectsSectionProps) {
                 maxTilt={3.2}
                 className={`group flex flex-col rounded-2xl border border-[#DCE3DE] bg-gradient-to-b from-white to-[#F7FAF7] p-3 shadow-arch shadow-arch-hover ${hoverBorder}`}
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#132230]">
-                  <ResilientImage
-                    src={item.image}
-                    alt={item.imageAlt}
-                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                    containerClassName="h-full w-full"
-                    fallbackTitle={item.title}
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1821]/30 via-transparent to-transparent"
-                  />
-                </div>
+                {item.approvedToPublish && (
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-[#132230]">
+                    <ResilientImage
+                      src={item.image}
+                      alt={item.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                      containerClassName="h-full w-full"
+                      fallbackTitle={item.title}
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0E1821]/30 via-transparent to-transparent"
+                    />
+                  </div>
+                )}
                 <div className="relative z-20 flex flex-1 flex-col p-4 sm:p-5">
                   <p className="text-xs text-[#627688]">
                     <span>{item.location}</span>
@@ -151,33 +154,43 @@ export function ProjectsSection({ externalSearchQuery }: ProjectsSectionProps) {
           })}
         </div>
 
-        {/* Remaining 8 genuine portfolio images in balanced 2x4 symmetric grid */}
+        {/* Remaining 8 legacy portfolio entries — images gated pending written origin/permission confirmation */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {galleryProjects.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col overflow-hidden rounded-xl border border-[#DCE3DE] bg-white p-2.5 shadow-arch-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD6CE] hover:shadow-arch"
+              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#DCE3DE] bg-white p-4 shadow-arch-sm"
             >
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#132230]">
-                <ResilientImage
-                  src={item.image}
-                  alt={item.imageAlt}
-                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                  containerClassName="h-full w-full"
-                  fallbackTitle={item.title}
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-3">
+              {item.approvedToPublish && (
+                <div className="mb-3 aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#132230]">
+                  <ResilientImage
+                    src={item.image}
+                    alt={item.imageAlt}
+                    className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                    containerClassName="h-full w-full"
+                    fallbackTitle={item.title}
+                  />
+                </div>
+              )}
+              <div className="flex flex-1 flex-col">
                 <p className="text-[11px] font-medium text-[#627688]">
-                  {item.location} · {item.scope}
+                  {item.location} · {item.status}
                 </p>
-                <h3 className="mt-1 font-display text-sm font-bold leading-snug text-[#132230]">
+                <h3 className="mt-1.5 font-display text-sm font-bold leading-snug text-[#132230]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5E70]">
+                <p className="mt-1 text-[11px] font-semibold text-[#285C96]">
+                  {item.scope}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#4A5E70]">
                   {item.detail}
                 </p>
               </div>
+              {!item.approvedToPublish && (
+                <p className="mt-3 border-t border-[#EDF1EE] pt-2 text-[10px] text-[#8091A0]">
+                  Image hidden pending copyright confirmation
+                </p>
+              )}
             </article>
           ))}
         </div>
