@@ -1,4 +1,22 @@
+export {
+  COMPLETED_PROJECTS,
+  ONGOING_PROJECTS,
+  PROJECT_REGISTER,
+  type ProjectRecord,
+  type ProjectScopeGroup,
+  type ProjectStatus,
+} from './projectsRegister';
+
+import type { ProjectScopeGroup } from './projectsRegister';
+
 export type ServiceCategory = 'all' | 'waterproofing' | 'roofing' | 'coatings';
+
+export interface ServiceGalleryItem {
+  src: string;
+  alt: string;
+  caption: string;
+  fit?: 'cover' | 'contain';
+}
 
 export interface ServiceItem {
   id: string;
@@ -10,24 +28,16 @@ export interface ServiceItem {
   description: string;
   substrates: string[];
   standards: string[];
+  advantages: string[];
+  gallery: ServiceGalleryItem[];
+  warranty?: string;
+  approvals?: string[];
   image: string;
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
   featured?: boolean;
   code: string;
   accent: 'green' | 'blue' | 'amber';
-}
-
-export interface ProjectRecord {
-  id: string;
-  name: string;
-  client: string;
-  consultant: string;
-  location: string;
-  scope: string;
-  scopeGroup: 'SPRS' | 'GRS' | 'Substructure' | 'GRP Lining' | 'Wet Area' | 'Sealant' | 'Metal Roof';
-  sector: 'Government' | 'Commercial' | 'Hospitality' | 'Residential' | 'Education' | 'Industrial';
-  period: string;
 }
 
 export interface EnquirySubmission {
@@ -43,8 +53,8 @@ export interface EnquirySubmission {
 }
 
 /**
- * 100% genuine logo, 3D system cutaways, 3D architectural renders, and project
- * photography sourced directly from mrggroup.ae.
+ * Genuine logo, 3D system cutaways, 3D architectural renders, and site
+ * photography sourced directly from mrggroup.ae and served from public/mrg/.
  */
 export const MEDIA_ASSETS = {
   logo: './mrg/logo_mrg.png',
@@ -52,18 +62,44 @@ export const MEDIA_ASSETS = {
   hero: './mrg/b10.jpg',
   heroVilla: './mrg/b16.jpg',
   substructure: './mrg/srv_stw.jpg',
+  substructureSite: './mrg/services/ssw3.jpg',
   roofGrs3d: './mrg/srv_grs.jpg',
   roofDeck: './mrg/grs6.jpg',
+  roofDeckAlt: './mrg/grs7.jpg',
   flooring: './mrg/srv_fwp.jpg',
+  flooringEpoxy1: './mrg/services/epoxy.jpg',
+  flooringEpoxy2: './mrg/services/epoxy8.jpg',
   wetArea3d: './mrg/srv_wetarea.jpg',
+  wetAreaSite: './mrg/services/waw1.jpg',
+  wetAreaAlt: './mrg/waw3.jpg',
   grpLining: './mrg/grp1.jpg',
+  grpLiningAlt: './mrg/grp3.jpg',
   swimmingPool: './mrg/srv_wtsp.jpg',
+  swimmingPool1: './mrg/services/spw7.jpg',
+  swimmingPool2: './mrg/services/spw8.jpg',
   polyurea: './mrg/puc1.jpg',
+  polyureaAlt: './mrg/puc4.jpg',
   eifs: './mrg/eifs4.jpg',
+  eifsAlt: './mrg/services/eifs1.jpg',
   crackInjection3d: './mrg/srv_icr.jpg',
+  foamConcrete1: './mrg/services/fc.jpg',
+  foamConcrete2: './mrg/services/fc1.jpg',
+  metalRoof1: './mrg/services/mrw10.jpg',
+  metalRoof2: './mrg/services/mrw8z.jpg',
+  sectorCommercial: './mrg/sectors/commercial1.jpg',
+  sectorGovernment: './mrg/sectors/government1.jpg',
+  sectorTownhouses: './mrg/sectors/townhouses.jpg',
   projectMajaz: './mrg/proj_ak3.jpg',
   projectDewa: './mrg/proj_p7.jpg',
   projectHotel: './mrg/proj_p12.jpg',
+  projectAmity: './mrg/proj_p11.jpg',
+  projectPodium: './mrg/proj_ak2.jpg',
+  projectWaterfrontGolf: './mrg/projects/ak4.jpg',
+  projectTowers: './mrg/projects/p5.jpg',
+  projectLuxuryVilla: './mrg/projects/p9.jpg',
+  projectTownhouses: './mrg/projects/p17.jpg',
+  projectCampus: './mrg/projects/p18.jpg',
+  videoPoster: './mrg/video_pic1.jpg',
 } as const;
 
 export const COMPANY_INFO = {
@@ -96,6 +132,46 @@ export const COMPANY_STATS = [
   { value: '63', label: 'Active project sites in progress', accent: 'green' as const },
 ] as const;
 
+export const AUTHORITY_APPROVALS = [
+  { name: 'Dubai Central Laboratory', code: 'DCL #CL16020394' },
+  { name: 'Dubai Municipality', code: 'Green Building Regulations' },
+  { name: 'Sharjah Municipality', code: 'Approved GRS System' },
+  { name: 'SEWA', code: 'Sharjah Electricity & Water Authority' },
+] as const;
+
+export const SECTORS_WE_SERVE = [
+  {
+    id: 'commercial',
+    title: 'Commercial & Education',
+    subtitle: 'Schools, hotels, offices, retail & industrial sheds',
+    description:
+      'High-performance thermal roofing, industrial epoxy flooring, polyurea coatings, and wet area sealing engineered for continuous commercial occupancy.',
+    image: MEDIA_ASSETS.sectorCommercial,
+    imageAlt: 'Amity School Dubai commercial and educational facility completed by MRG Group',
+    accent: 'blue' as const,
+  },
+  {
+    id: 'government',
+    title: 'Government & Civic',
+    subtitle: 'Utilities, ministries, mosques, healthcare & housing',
+    description:
+      'Municipality- and DCL-certified waterproofing and insulation packages delivered for DEWA, DPW Sharjah, Ministry of Public Works, and Sheikh Zayed Housing Program.',
+    image: MEDIA_ASSETS.sectorGovernment,
+    imageAlt: 'Government of Dubai and DEWA utility headquarters facility from MRG Group portfolio',
+    accent: 'green' as const,
+  },
+  {
+    id: 'townhouses',
+    title: 'Villas & Townhouses',
+    subtitle: 'Private residences, compounds & master communities',
+    description:
+      'Complete villa envelope protection covering combo GRS roofs, wet area membranes, swimming pool tanking, and potable water tank GRP lining.',
+    image: MEDIA_ASSETS.sectorTownhouses,
+    imageAlt: 'Residential townhouse community featuring roof waterproofing and thermal insulation by MRG Group',
+    accent: 'amber' as const,
+  },
+] as const;
+
 export const SERVICES: ServiceItem[] = [
   {
     id: 'roof-waterproofing-grs',
@@ -105,11 +181,40 @@ export const SERVICES: ServiceItem[] = [
     category: 'roofing',
     code: 'TH-01',
     accent: 'green',
-    summary: 'Certified 3D multi-layer thermal insulation and Green Roofing Systems built for Gulf solar loads.',
+    summary: 'DCL-certified 3D multi-layer Green Roofing Systems with a 25-year leakage warranty.',
     description:
-      'Our DCL-certified in-situ spray rigid polyurethane (PUR/PIR) foam and combo Green Roofing Systems deliver continuous, self-flashing waterproofing paired with high compressive thermal insulation. Built to cut cooling energy losses and satisfy Dubai Municipality Green Building Regulations.',
+      'Green Roofing System (GRS) is a comprehensive waterproofing, thermal insulation, and finishing assembly fully bonded to the roof slab with zero joints. Our DCL-certified in-situ spray rigid polyurethane (PUR/PIR) foam meets the latest UAE thermal insulation regulations and is trusted by major developers, consultants, and contractors nationwide.',
     substrates: ['Flat RC commercial roofs', 'Villa & majlis roof decks', 'Terraces & podium gardens'],
     standards: ['BS EN 14315-1:2013', 'DCL Cert #CL16020394', 'Inverted & combo systems'],
+    warranty: '25-year warranty against leakage',
+    approvals: ['Dubai Municipality', 'Sharjah Municipality', 'SEWA', 'Dubai Central Laboratory'],
+    advantages: [
+      'Joint-free waterproofing and thermal insulation fully bonded to the roof slab',
+      '25-year system warranty against water leakage',
+      'Meets UAE Green Building thermal insulation standards',
+      'Approved by Dubai Municipality, Sharjah Municipality, and SEWA',
+      'Rapid, no-hassle spray application built for Gulf solar loads',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.roofGrs3d,
+        alt: '3D cutaway diagram of MRG Group Green Roofing System showing structural slab, polyurethane foam, rubberized coating, geotextile, and protective screed',
+        caption: '3D Green Roofing System multi-layer assembly',
+        fit: 'contain',
+      },
+      {
+        src: MEDIA_ASSETS.roofDeck,
+        alt: '3D Green Roofing System technical layer diagram from MRG Group',
+        caption: '3D GRS cross-section & slope detailing',
+        fit: 'contain',
+      },
+      {
+        src: MEDIA_ASSETS.roofDeckAlt,
+        alt: '3D roof waterproofing & insulation assembly diagram from MRG Group',
+        caption: '3D multi-layer thermal roof assembly',
+        fit: 'contain',
+      },
+    ],
     image: MEDIA_ASSETS.roofGrs3d,
     imageAlt: '3D cutaway diagram of MRG Group Green Roofing System showing structural slab, polyurethane foam, rubberized coating, geotextile, and protective screed',
     imageFit: 'contain',
@@ -123,11 +228,31 @@ export const SERVICES: ServiceItem[] = [
     category: 'waterproofing',
     code: 'WP-02',
     accent: 'blue',
-    summary: 'Below-ground tanking and torch-applied membrane barriers engineered to halt groundwater ingress.',
+    summary: 'Below-ground tanking and torch-applied membrane barriers halting hydrostatic groundwater ingress.',
     description:
-      'Designed to protect foundations, rafts, retaining walls, and lift pits from hydrostatic pressure and aggressive saline soils common across the UAE coast. We install multi-layer torch-applied bituminous membranes, self-adhesive sheets, and crystalline systems with full flood-test sign-off.',
+      'High-rise developments and deep basements carry the entire superstructure load, making substructure protection critical against high water pressure, aggressive soil contaminants, gases, settlement, and structural movement. We install multi-layer torch-applied bituminous membranes, self-adhesive sheets, and crystalline tanking barriers to prevent corrosion, mold, and moisture damage.',
     substrates: ['Raft footings & pile caps', 'Retaining walls & basements', 'Lift pits & podium slabs'],
     standards: ['BS 8102 Type A Barrier', 'Dubai Municipality Approved', 'Full seam-weld inspection'],
+    advantages: [
+      'Resists high hydrostatic groundwater pressure beneath deep basements',
+      'Shields concrete against aggressive saline soil contaminants and gases',
+      'Accommodates unequal static settlement and uplift forces',
+      'Prevents rebar corrosion, mold growth, and structural dampness',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.substructure,
+        alt: 'Torch-applied bituminous waterproofing membrane installation from MRG Group',
+        caption: 'Torch-applied bituminous membrane tanking',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.substructureSite,
+        alt: 'Below-ground foundation and retaining wall waterproofing site installation',
+        caption: 'Substructure foundation membrane detailing',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.substructure,
     imageAlt: 'Torch-applied bituminous waterproofing membrane installation from MRG Group',
     imageFit: 'cover',
@@ -143,9 +268,35 @@ export const SERVICES: ServiceItem[] = [
     accent: 'amber',
     summary: 'Seamless epoxy and polyurethane deck systems resistant to oils, chemicals, abrasion, and traffic.',
     description:
-      'High-build self-leveling epoxy, polyurethane screed, and anti-slip car park deck coatings engineered for warehouses, workshops, cold stores, parking structures, and food facilities. Surfaces resist petroleum products, cleansers, thermal shock, and forklift wear.',
+      'High-build self-leveling epoxy, polyurethane screed, and anti-slip car park deck coatings engineered for warehouses, workshops, cold stores, parking structures, and food facilities. Surfaces resist petroleum products, oils, transmission fluids, cleansers, thermal shock, and continuous forklift traffic.',
     substrates: ['Logistics warehouses & factories', 'Multi-storey car parks', 'Commercial kitchens & clinics'],
     standards: ['Chemical & oil resistant', 'Slip-rated deck textures', 'Fast-return cure schedules'],
+    advantages: [
+      'High durability and wide temperature tolerance for Gulf warehouses',
+      'Resistant to oils, fuels, chemicals, cleansers, and abrasion',
+      'Fast curing schedules with seamless, easy-to-clean finishes',
+      'Available in anti-slip multi-storey car park and decorative color systems',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.flooring,
+        alt: 'Multi-storey car park protective epoxy flooring coating in blue and green from MRG Group',
+        caption: 'Multi-storey car park deck coating',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.flooringEpoxy1,
+        alt: 'Seamless high-gloss industrial epoxy floor coating application',
+        caption: 'High-build self-leveling epoxy floor',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.flooringEpoxy2,
+        alt: 'Heavy-duty protective polyurethane and epoxy flooring finish',
+        caption: 'Abrasion-resistant industrial warehouse floor',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.flooring,
     imageAlt: 'Multi-storey car park protective epoxy flooring coating in blue and green from MRG Group',
     imageFit: 'cover',
@@ -159,11 +310,37 @@ export const SERVICES: ServiceItem[] = [
     category: 'waterproofing',
     code: 'WP-04',
     accent: 'green',
-    summary: 'Flexible cementitious and liquid membrane protection for high-moisture interior zones.',
+    summary: 'Impermeable cementitious and liquid membrane protection for high-moisture interior zones.',
     description:
-      'Continuous moisture sealing for bathrooms, showers, commercial kitchens, laundries, and external balconies prior to tiling. Every area undergoes water ponding testing to prevent damp staining, tile debonding, and slab corrosion.',
+      'Bathrooms, toilets, kitchens, laundries, and balconies face constant water exposure around weak wall joints, cisterns, and pipe penetrations. Without an impermeable barrier over concrete, moisture reaches embedded rebars and causes costly structural damage. Every area undergoes water ponding testing prior to tiling.',
     substrates: ['Bathrooms & shower enclosures', 'Commercial kitchens & gyms', 'Balconies & ablution areas'],
     standards: ['24–48 hr ponding test', 'Crack-bridging elastomeric coat', 'Approved primer & angle fillets'],
+    advantages: [
+      'Protects concrete slabs and embedded steel rebars from vital moisture damage',
+      'Eliminates leaks around wall joints, cisterns, and floor drains',
+      'Prevents damp staining, odor, and debonding beneath ceramic tiles',
+      'Verified with 24–48 hour water ponding tests before handover',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.wetArea3d,
+        alt: '3D cutaway diagram showing layered wet area bathroom waterproofing beneath tiles and wall drains',
+        caption: '3D wet area membrane cross-section',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.wetAreaSite,
+        alt: 'On-site wet area waterproofing membrane application before tiling',
+        caption: 'Liquid membrane application on wet area slab',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.wetAreaAlt,
+        alt: 'Completed wet area waterproofing ready for flood testing',
+        caption: 'Flood-test-ready interior moisture barrier',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.wetArea3d,
     imageAlt: '3D cutaway diagram showing layered wet area bathroom waterproofing beneath tiles and wall drains',
     imageFit: 'cover',
@@ -176,11 +353,37 @@ export const SERVICES: ServiceItem[] = [
     category: 'coatings',
     code: 'RP-05',
     accent: 'green',
-    summary: 'Lightweight slope-to-fall pours and high-pressure urethane injection to halt active concrete leaks.',
+    summary: 'Lightweight cellular foam concrete (>50% air content) and high-pressure urethane leak injection.',
     description:
-      'We cast lightweight cellular foam concrete for roof gradients and thermal fill, alongside high-pressure polyurethane and epoxy injection to permanently stop active groundwater leaks in basements, retaining walls, and expansion joints.',
-    substrates: ['Roof drainage slope screeds', 'Leaking basement cracks', 'Expansion & construction joints'],
+      'Foamed concrete blends foaming agent into truck-mixed mortar to produce a lightweight (>50% air content), free-flowing, low-permeability void filler and roof slope screed placed without compaction. Paired with high-pressure polyurethane and epoxy crack injection, we permanently shut off active groundwater leaks in basements, retaining walls, and expansion joints.',
+    substrates: ['Roof drainage slope screeds', 'Leaking basement cracks', 'Void filling & trench backfill'],
     standards: ['Active leak shutoff', 'Structural epoxy bonding', 'Density-controlled screed pours'],
+    advantages: [
+      'Lightweight (>50% air content) imposing minimal dead load on slabs',
+      'Low thermal conductivity and superior acoustic insulation properties',
+      'Free-flowing placement conforming to every subgrade contour without compaction',
+      'Pumpable over long distances with low permeability and rock-like durability',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.crackInjection3d,
+        alt: '3D cutaway diagram of high-pressure polyurethane crack injection repair into a concrete foundation wall',
+        caption: '3D crack injection pressure repair diagram',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.foamConcrete1,
+        alt: 'Lightweight foam concrete roof slope screed pouring on site',
+        caption: 'Foam concrete roof gradient pour',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.foamConcrete2,
+        alt: 'Completed cellular foam concrete surface before waterproofing layers',
+        caption: 'Levelled cellular foam concrete substrate',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.crackInjection3d,
     imageAlt: '3D cutaway diagram of high-pressure polyurethane crack injection repair into a concrete foundation wall',
     imageFit: 'cover',
@@ -193,11 +396,31 @@ export const SERVICES: ServiceItem[] = [
     category: 'waterproofing',
     code: 'WP-06',
     accent: 'blue',
-    summary: 'Potable-water-safe Glass Reinforced Plastic lining for concrete and steel storage tanks.',
+    summary: 'Multi-layer Glass Reinforced Plastic lining protecting concrete and steel storage tanks.',
     description:
-      'Non-toxic, corrosion-proof GRP resin and fiberglass lamination systems engineered for domestic, fire, and irrigation water tanks. Creates a smooth, hygienic interior barrier resistant to algae, chemicals, and constant hydraulic pressure.',
+      'GRP (Glass Reinforced Plastic) lining prevents leakage, corrosion, and contamination of potable, firefighting, and irrigation water tanks. Our process starts with thorough surface preparation and suitable primer application, followed by multiple hand-laid layers of resin and fiberglass reinforcement calibrated to tank size and hydraulic load.',
     substrates: ['Potable water concrete tanks', 'Firefighting & irrigation tanks', 'Drainage chambers & pits'],
     standards: ['Potable-water compliant resin', 'High chemical resistance', 'Holiday & adhesion tested'],
+    advantages: [
+      'Prevents water leakage, concrete corrosion, and stored-water contamination',
+      'Dedicated primer coat ensures lasting adhesion across cleaned substrates',
+      'Multi-layer resin and fiberglass lamination tailored to tank capacity',
+      'Smooth, hygienic finish resisting algae growth and hydrostatic pressure',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.grpLining,
+        alt: 'Completed potable water tank interior finished with white GRP fiberglass lining by MRG Group',
+        caption: 'Finished white potable-water GRP tank interior',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.grpLiningAlt,
+        alt: 'Multi-layer fiberglass and resin lamination inside concrete storage tank',
+        caption: 'Resin and fiberglass tank lamination works',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.grpLining,
     imageAlt: 'Completed potable water tank interior finished with white GRP fiberglass lining by MRG Group',
     imageFit: 'cover',
@@ -212,9 +435,35 @@ export const SERVICES: ServiceItem[] = [
     accent: 'blue',
     summary: 'Permanent positive and negative pressure waterproofing for pools, spas, and water features.',
     description:
-      'Pools and fountains endure continuous structural water load and chemical treatment. We apply multi-coat crystalline and elastomeric cementitious systems around pipe penetrations, lights, and balance tanks to guarantee leak-free tiling foundations.',
+      'Swimming pools, balance tanks, and infinity edges endure continuous structural water load and chemical treatment. We install specialized multi-coat crystalline and elastomeric cementitious barriers around pipe penetrations, lighting niches, and movement joints to protect structural integrity and guarantee leak-free tiling foundations.',
     substrates: ['Rooftop & villa swimming pools', 'Balance tanks & infinity edges', 'Fountains & reflecting basins'],
     standards: ['Chlorine & salt resistant', 'Pipe collar detailing', 'Continuous hydrostatic seal'],
+    advantages: [
+      'Maintains pool water hygiene, clarity, and cleanliness',
+      'Preserves structural concrete integrity against constant hydrostatic load',
+      'Prevents continuous water loss, leakage, and adjacent soil damage',
+      'Enhances long-term asset longevity and lowers maintenance cost',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.swimmingPool,
+        alt: 'MRG Group applicators spraying blue waterproof membrane coating inside a concrete swimming pool',
+        caption: 'Sprayed waterproof membrane inside pool shell',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.swimmingPool1,
+        alt: 'Swimming pool waterproofing preparation and wall coating application',
+        caption: 'Multi-coat elastomeric pool basin lining',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.swimmingPool2,
+        alt: 'Finished waterproofed concrete swimming pool ready for mosaic tiling',
+        caption: 'Completed leak-tested pool waterproof barrier',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.swimmingPool,
     imageAlt: 'MRG Group applicators spraying blue waterproof membrane coating inside a concrete swimming pool',
     imageFit: 'cover',
@@ -227,11 +476,31 @@ export const SERVICES: ServiceItem[] = [
     category: 'coatings',
     code: 'CT-08',
     accent: 'amber',
-    summary: 'Fast-cure, seamless elastomeric lining with high elongation and extreme impact durability.',
+    summary: 'Fast-cure, seamless elastomeric lining with high elongation and potable-water capability.',
     description:
-      'Hot-applied pure polyurea forms a monolithic membrane within seconds of application, bridging active substrate cracks and resisting abrasion, UV exposure, and harsh chemical environments on industrial roofs, bunds, and decks.',
+      'Hot-applied pure polyurea forms a monolithic, waterproof membrane within seconds of spraying — bridging active cracks while delivering high durability, temperature tolerance, and chemical resistance across industrial roofs, foundations, decks, secondary containment bunds, and potable water storage surfaces.',
     substrates: ['Industrial roofs & podiums', 'Secondary containment bunds', 'Water features & parking decks'],
     standards: ['Zero-VOC spray application', 'Rapid foot-traffic return', 'High tensile elongation'],
+    advantages: [
+      'High durability and extreme Gulf temperature tolerance',
+      'Strong yet highly flexible seamless membrane with zero joints',
+      'Fast curing time and vast choice of finishes and colors',
+      'High chemical resistance and suitable for potable water contact',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.polyurea,
+        alt: 'Two technicians spraying seamless grey polyurea waterproof coating onto a commercial flat roof',
+        caption: 'Hot-applied pure polyurea roof spray',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.polyureaAlt,
+        alt: 'Seamless elastomeric polyurea coating finish on industrial concrete surface',
+        caption: 'Monolithic fast-cure polyurea membrane',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.polyurea,
     imageAlt: 'Two technicians spraying seamless grey polyurea waterproof coating onto a commercial flat roof',
     imageFit: 'cover',
@@ -244,11 +513,31 @@ export const SERVICES: ServiceItem[] = [
     category: 'roofing',
     code: 'TH-09',
     accent: 'amber',
-    summary: 'Exterior Insulation and Finish Systems reducing building envelope thermal bridging.',
+    summary: 'Exterior Insulation and Finish Systems (including EIFS with Drainage) for building facades.',
     description:
-      'Multi-layered external facade insulation combining expanded/extruded polystyrene boards, fiberglass reinforcing mesh, adhesive base coats, and weather-resistant architectural finishes to cut HVAC demand across residential and commercial elevations.',
+      'Multi-layered continuous exterior wall cladding combining adhesively or mechanically fixed insulation boards, integrally reinforced fiberglass mesh base coats, and textured protective finishes — available with integrated drainage cavities to eliminate moisture before it enters the wall while renovating building aesthetics.',
     substrates: ['Blockwork & precast elevations', 'Commercial retail facades', 'Villa external envelopes'],
     standards: ['Thermal bridge mitigation', 'Weather & crack resistant', 'Dubai Green Building aligned'],
+    advantages: [
+      'Substantially reduces cooling & heating energy costs and GHG emissions',
+      'Enhances acoustic soundproofing and exterior impact resistance',
+      'Occupants can remain inside while retrofitting existing elevations',
+      'Reduces structural movement, cracking risk, and improves facade aesthetics',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.eifs,
+        alt: 'External facade fitted with pinned EPS thermal insulation boards during EIFS installation',
+        caption: 'Mechanically pinned EPS facade insulation boards',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.eifsAlt,
+        alt: 'Reinforced base coat and architectural finish applied to EIFS building elevation',
+        caption: 'Reinforced EIFS exterior cladding installation',
+        fit: 'cover',
+      },
+    ],
     image: MEDIA_ASSETS.eifs,
     imageAlt: 'External facade fitted with pinned EPS thermal insulation boards during EIFS installation',
     imageFit: 'cover',
@@ -261,13 +550,33 @@ export const SERVICES: ServiceItem[] = [
     category: 'roofing',
     code: 'TH-10',
     accent: 'green',
-    summary: 'Reflective elastomeric sealing and fastener encapsulation for corrugated warehouse roofs.',
+    summary: 'Reflective elastomeric sealing, rust treatment, and fastener encapsulation for steel roofs.',
     description:
-      'Long-term leak prevention for industrial sheds, cold stores, and steel-frame warehouses. We treat laps, ridge caps, skylights, and corroded fasteners before applying UV-reflective elastomeric coatings that also lower internal roof temperatures.',
+      'Commercial and industrial tin, steel, and aluminium corrugated roofs face intense temperature swings, rust, corrosion, and fastener leakage. We treat laps, ridge caps, skylights, and cracks with durable weather-resistant elastomeric coatings that protect interiors and boost solar energy efficiency with minimal downtime.',
     substrates: ['Corrugated steel warehouse roofs', 'Standing-seam industrial decks', 'Cold-store & factory roofs'],
     standards: ['UV solar reflectance', 'Corrosion barrier treatment', 'Minimal operational downtime'],
-    image: MEDIA_ASSETS.roofDeck,
-    imageAlt: 'White UV-reflective waterproof roof coating across a commercial facility rooftop',
+    advantages: [
+      'Extends durability and longevity of steel, tin, and aluminium roofs',
+      'Superior weather resistance stopping rust, corrosion, and lap leaks',
+      'Improves building energy efficiency via solar reflectance',
+      'Lightweight, low-maintenance protection available in varied finishes',
+    ],
+    gallery: [
+      {
+        src: MEDIA_ASSETS.metalRoof1,
+        alt: 'Corrugated industrial metal roof waterproofing coating installation',
+        caption: 'Corrugated warehouse roof sealing works',
+        fit: 'cover',
+      },
+      {
+        src: MEDIA_ASSETS.metalRoof2,
+        alt: 'Reflective elastomeric finish across industrial steel roof cladding',
+        caption: 'UV-reflective elastomeric metal roof barrier',
+        fit: 'cover',
+      },
+    ],
+    image: MEDIA_ASSETS.metalRoof1,
+    imageAlt: 'Corrugated industrial metal roof waterproofing coating installation',
     imageFit: 'cover',
   },
 ];
@@ -305,7 +614,7 @@ export const CORE_PILLARS = [
 
 export const MISSION_VISION = {
   mission:
-    'To establish and sustain leadership in waterproofing, thermal insulation, and flooring by continually advancing quality management, staff training, site coordination, and proven application technology.',
+    'To establish and sustain leadership in our business segment and continually improve our quality management system by investing in technology, staff training, innovative approaches, coordination, and teamwork.',
   visionPillars: [
     'Credibility',
     'Customer Service',
@@ -321,6 +630,58 @@ export const MISSION_VISION = {
     'Constant Improvement',
   ],
 } as const;
+
+export interface OrgDivision {
+  head: string;
+  accent: 'green' | 'blue' | 'amber';
+  roles: string[];
+  notes?: string[];
+}
+
+/**
+ * Exact organizational structure sourced from mrggroup.ae/ourteam.aspx.
+ */
+export const ORGANIZATION_STRUCTURE: {
+  topRole: string;
+  divisions: OrgDivision[];
+  siteChain: string[];
+  fieldCrew: string[];
+} = {
+  topRole: 'General Manager',
+  divisions: [
+    {
+      head: 'Head of Project & Sales',
+      accent: 'amber',
+      roles: ['Sales Manager', 'Purchase Manager'],
+      notes: ['Sales Executive', 'Store / Office'],
+    },
+    {
+      head: 'Operation Manager',
+      accent: 'blue',
+      roles: ['Planning Manager', 'QA / QC Engineer', 'Quantity Surveyor (QS)'],
+      notes: ['Project Coordinator', 'Site Planning'],
+    },
+    {
+      head: 'Manager Admin / HR',
+      accent: 'green',
+      roles: ['Logistics Officer', 'PRO', 'Camp Boss'],
+      notes: ['Fleet & Drivers'],
+    },
+    {
+      head: 'Accounts / Finance',
+      accent: 'amber',
+      roles: ['Billing & Receivables', 'Cost Control & Payroll'],
+      notes: ['Direct GM Reporting'],
+    },
+  ],
+  siteChain: ['General Foreman', 'Site Foreman'],
+  fieldCrew: [
+    'Skilled & Unskilled Crew',
+    'Machine Operators',
+    'Torchers & Sprayers',
+    'Specialized Coating Applicators',
+  ],
+};
 
 export interface ClientLogo {
   id: string;
@@ -395,230 +756,77 @@ export const FEATURED_PROJECTS = [
     image: MEDIA_ASSETS.projectHotel,
     imageAlt: '3D architectural render of modern twin-tower hotel complex at twilight from MRG Group',
   },
-] as const;
-
-export const PROJECT_REGISTER: ProjectRecord[] = [
   {
-    id: 'PRJ-040',
-    name: 'Al Majaz Waterfront (9 Buildings, 6 Kiosks & Civic Zones)',
-    client: 'Government of Sharjah / DPW',
-    consultant: 'Rashid Al Owais Engineering Consultant',
-    location: 'Sharjah',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Government',
-    period: '2017 – 2019',
+    id: 'amity-school-dubai',
+    title: 'Amity School Dubai',
+    client: 'Educational Facility Package',
+    scope: 'Roof Waterproofing & Insulation',
+    detail: 'Full institutional roof envelope and thermal protection system engineered for high-occupancy campus efficiency.',
+    location: 'Dubai, UAE',
+    image: MEDIA_ASSETS.projectAmity,
+    imageAlt: 'Amity School Dubai exterior entrance facade from MRG Group portfolio',
   },
   {
-    id: 'PRJ-041',
-    name: 'G+3 DEWA Building, Sheikh Zayed Road',
-    client: 'DEWA',
-    consultant: 'Arch Group Consultant',
-    location: 'Dubai',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Government',
-    period: '2017 – 2019',
+    id: 'waterfront-golf-community',
+    title: 'Waterfront & Golf Residences',
+    client: 'Master Community Development',
+    scope: 'GRS, Podium & Fountain Tanking',
+    detail: 'Coordinated podium deck waterproofing, rooftop thermal assemblies, and decorative water feature membranes.',
+    location: 'Dubai, UAE',
+    image: MEDIA_ASSETS.projectWaterfrontGolf,
+    imageAlt: '3D architectural render of waterfront residential buildings beside golf course and fountains',
   },
   {
-    id: 'PRJ-047',
-    name: 'Offices, Stores, Masjid & Accommodation, Al Ruwaiyah',
-    client: 'DEWA',
-    consultant: 'Archdome Consulting Engineer',
-    location: 'Dubai',
-    scope: 'V. Sealant Application',
-    scopeGroup: 'Sealant',
-    sector: 'Government',
-    period: '2017 – 2019',
+    id: 'damac-towers',
+    title: 'Multi-Storey Residential Towers',
+    client: 'Commercial High-Rise Package',
+    scope: 'Substructure & Roof Systems',
+    detail: 'Multi-layer below-ground tanking, podium insulation, and wet area sealing across twin high-rise residential towers.',
+    location: 'Dubai, UAE',
+    image: MEDIA_ASSETS.projectTowers,
+    imageAlt: '3D architectural render of twin modern residential towers with glass facades',
   },
   {
-    id: 'PRJ-049',
-    name: 'Multi-Storey Parking Building (P002 C393JA, G+2+Roof)',
-    client: 'DP World',
-    consultant: 'Winner Holistic Consultants',
-    location: 'DIP, Dubai',
-    scope: 'III. Membrane',
-    scopeGroup: 'Substructure',
-    sector: 'Industrial',
-    period: '2017 – 2019',
+    id: 'podium-apartments',
+    title: 'Twin-Block Podium Residences',
+    client: 'Residential Development',
+    scope: 'Podium, Pool & GRS Roofing',
+    detail: 'Integrated landscaped podium waterproofing, swimming pool tanking, and flat roof thermal insulation.',
+    location: 'Dubai, UAE',
+    image: MEDIA_ASSETS.projectPodium,
+    imageAlt: '3D render of twin contemporary residential blocks sharing a landscaped podium pool deck',
   },
   {
-    id: 'PRJ-068',
-    name: 'B+G+9 Hotel Building, Plot SC-B-014',
-    client: 'Vice Versa Facilities Management LLC',
-    consultant: 'EDMAC Engineering Consultants',
-    location: 'Studio City, Dubai',
-    scope: 'II. GRS',
-    scopeGroup: 'GRS',
-    sector: 'Hospitality',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-069',
-    name: 'B+G+9 Hotel Substructure & Foundation Tanking',
-    client: 'Vice Versa Facilities Management LLC',
-    consultant: 'EDMAC Engineering Consultants',
-    location: 'Studio City, Dubai',
-    scope: 'III. Substructure Waterproofing',
-    scopeGroup: 'Substructure',
-    sector: 'Hospitality',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-070',
-    name: 'B+G+9 Hotel Water Tank GRP Lining Package',
-    client: 'Vice Versa Facilities Management LLC',
-    consultant: 'EDMAC Engineering Consultants',
-    location: 'Studio City, Dubai',
-    scope: 'IV. GRP Lining Works',
-    scopeGroup: 'GRP Lining',
-    sector: 'Hospitality',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-037',
-    name: 'Ahlay Badar Mosque, Al Rashidiya',
-    client: 'AWQAF / Al Futtaim Engineering',
-    consultant: 'Al Futtaim Engineering Co. LLC',
-    location: 'Dubai',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Government',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-038',
-    name: 'Khalaf Atiq Al Hamari Mosque',
-    client: 'Government of Dubai',
-    consultant: 'Al Futtaim Engineering Co. LLC',
-    location: 'Dubai',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Government',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-054',
-    name: 'Fitness First Club — Ibn Battuta Mall',
-    client: 'Fitness First',
-    consultant: 'Fitness First Technical',
-    location: 'Dubai',
-    scope: 'VI. Wet Area Waterproofing',
-    scopeGroup: 'Wet Area',
-    sector: 'Commercial',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-055',
-    name: 'Fitness First Club — Marina Mall',
-    client: 'Fitness First',
-    consultant: 'Fitness First Technical',
-    location: 'Abu Dhabi',
-    scope: 'VI. Wet Area Waterproofing',
-    scopeGroup: 'Wet Area',
-    sector: 'Commercial',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-056',
-    name: 'Fitness First Club — Wahat Hili Mall',
-    client: 'Fitness First',
-    consultant: 'Fitness First Technical',
-    location: 'Al Ain',
-    scope: 'VI. Wet Area Waterproofing',
-    scopeGroup: 'Wet Area',
-    sector: 'Commercial',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-004',
-    name: 'Tim Hortons Café & Bakery, Buhairah Corniche',
-    client: 'Apparel Group',
-    consultant: 'SMD Consultants',
-    location: 'Sharjah',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Commercial',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-011',
-    name: 'Indoor Basketball Court & Swimming Pool',
-    client: 'Indian Academy School',
-    consultant: 'Winner Consultants Engineering',
-    location: 'Dubai',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Education',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-043',
-    name: 'Mughaider Boys School Expansion Works',
-    client: 'Directorate of Public Works, Sharjah',
-    consultant: 'Cab Consultant Office',
-    location: 'Sharjah',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Education',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-045',
-    name: 'Dar Al Baida Mosque',
-    client: 'UAQ Government',
-    consultant: 'International Engineering Consultants',
-    location: 'Umm Al Quwain',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Government',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-042',
-    name: 'Quarantine Facilities, Al Aweer Central Prison',
-    client: 'Government of Dubai',
-    consultant: 'United Precast Concrete Dubai',
-    location: 'Dubai',
-    scope: 'V. Sealant Application',
-    scopeGroup: 'Sealant',
-    sector: 'Government',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-061',
-    name: 'Industrial Warehouse B1179',
-    client: 'Cateriya Catering Services',
-    consultant: 'Direct Technical Package',
-    location: 'Al Quoz, Dubai',
-    scope: 'VII. Corrugated Waterproofing',
-    scopeGroup: 'Metal Roof',
-    sector: 'Industrial',
-    period: '2017 – 2019',
-  },
-  {
-    id: 'PRJ-010',
-    name: 'Private G+1 Residence, Plot 394-505',
-    client: 'Private Villa Owner',
-    consultant: 'Al Khaozma Engineering Consultant',
+    id: 'luxury-villa-pool',
+    title: 'Private Villa & Swimming Pool',
+    client: 'Private Residential Client',
+    scope: 'SPRS, Wet Area & Pool Sealing',
+    detail: 'Turnkey residence roof insulation, bathroom moisture protection, and positive-pressure pool tanking.',
     location: 'Emirates Hills, Dubai',
-    scope: 'I. SPRS',
-    scopeGroup: 'SPRS',
-    sector: 'Residential',
-    period: '2017 – 2019',
+    image: MEDIA_ASSETS.projectLuxuryVilla,
+    imageAlt: '3D render of contemporary luxury villa with private swimming pool and landscaped terrace',
   },
   {
-    id: 'PRJ-050',
-    name: 'B+G+1+R Villa & Driver Block, Plot 3320808',
-    client: 'Private Villa Owner',
-    consultant: 'Emarati Engineering Consultancy',
-    location: 'Jumeirah 1, Dubai',
-    scope: 'I. SPRS & VI. Wet Area',
-    scopeGroup: 'Wet Area',
-    sector: 'Residential',
-    period: '2017 – 2019',
+    id: 'townhouse-cluster',
+    title: 'Master-Planned Townhouse Community',
+    client: 'Residential Housing Program',
+    scope: 'SPRS & Wet Area Packages',
+    detail: 'Standardized, DCL-certified roof thermal insulation and wet area waterproofing across multi-unit townhouse clusters.',
+    location: 'UAE',
+    image: MEDIA_ASSETS.projectTownhouses,
+    imageAlt: '3D architectural render of desert-toned townhouse residential street lined with palms',
   },
-];
+  {
+    id: 'radial-campus',
+    title: 'Institutional Domed Campus',
+    client: 'Civic & Institutional Sector',
+    scope: 'Full Roof Envelope & Sealants',
+    detail: 'Complex curved-roof and radial slab waterproofing engineered for long-span civic and institutional buildings.',
+    location: 'UAE',
+    image: MEDIA_ASSETS.projectCampus,
+    imageAlt: 'Aerial 3D architectural model of radial domed institutional campus surrounded by parking and greenery',
+  },
+] as const;
 
 export const SECTORS = [
   'Commercial',
@@ -629,13 +837,15 @@ export const SECTORS = [
   'Education & Healthcare',
 ] as const;
 
-export const PROJECT_SCOPES: Array<'All' | ProjectRecord['scopeGroup']> = [
+export const PROJECT_SCOPES: Array<'All' | ProjectScopeGroup> = [
   'All',
   'SPRS',
   'GRS',
   'Substructure',
-  'GRP Lining',
   'Wet Area',
-  'Sealant',
+  'GRP Lining',
   'Metal Roof',
+  'Crack Injection',
+  'Coatings & Flooring',
+  'Sealant',
 ];

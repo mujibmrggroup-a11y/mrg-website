@@ -44,6 +44,7 @@ const ACCENT_STYLES = {
 export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   const [category, setCategory] = useState<ServiceCategory>('all');
   const [activeService, setActiveService] = useState<ServiceItem | null>(null);
+  const [galleryIndex, setGalleryIndex] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingReveal = useReveal<HTMLDivElement>();
@@ -66,8 +67,13 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
   const handleStepService = (direction: -1 | 1) => {
     if (activeIndex < 0) return;
     const nextIndex = (activeIndex + direction + SERVICES.length) % SERVICES.length;
+    setGalleryIndex(0);
     setActiveService(SERVICES[nextIndex]);
   };
+
+  useEffect(() => {
+    setGalleryIndex(0);
+  }, [activeService]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -323,29 +329,85 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
 
             {/* Fluid scrollable body: stacked on phones/tablets, spacious 2-column split on laptop/desktop */}
             <div className="flex min-h-0 flex-1 flex-col overflow-y-auto lg:flex-row lg:overflow-hidden">
-              {/* Visual panel */}
-              <div
-                className={`relative flex shrink-0 items-center justify-center lg:w-[50%] lg:min-h-0 ${
-                  isFullscreen ? 'lg:w-[55%]' : ''
-                } ${
-                  activeService.imageFit === 'contain'
-                    ? 'aspect-[16/10] bg-white p-4 border-b border-[#E6ECE7] sm:p-6 lg:aspect-auto lg:h-full lg:border-b-0 lg:border-r'
-                    : 'aspect-[16/10] bg-[#0E1821] lg:aspect-auto lg:h-full'
-                }`}
-              >
-                <ResilientImage
-                  src={activeService.image}
-                  alt={activeService.imageAlt}
-                  loading="eager"
-                  className={`h-full w-full ${
-                    activeService.imageFit === 'contain'
-                      ? 'object-contain mix-blend-multiply'
-                      : 'object-cover'
-                  }`}
-                  containerClassName="flex h-full w-full items-center justify-center"
-                  fallbackTitle={activeService.name}
-                />
-              </div>
+              {(() => {
+                const activeSlide =
+                  activeService.gallery[galleryIndex] ?? activeService.gallery[0];
+                const slideIsContain = activeSlide?.fit === 'contain';
+                return (
+                  <div
+                    className={`relative flex shrink-0 flex-col lg:w-[50%] lg:min-h-0 ${
+                      isFullscreen ? 'lg:w-[54%]' : ''
+                    } border-b border-[#E6ECE7] bg-[#F8FAF8] lg:border-b-0 lg:border-r`}
+                  >
+                    <div
+                      className={`relative flex w-full items-center justify-center ${
+                        slideIsContain
+                          ? 'aspect-[16/10] bg-white p-4 sm:p-6 lg:aspect-auto lg:min-h-0 lg:flex-1'
+                          : 'aspect-[16/10] bg-[#0E1821] lg:aspect-auto lg:min-h-0 lg:flex-1'
+                      }`}
+                    >
+                      <ResilientImage
+                        src={activeSlide?.src ?? activeService.image}
+                        alt={activeSlide?.alt ?? activeService.imageAlt}
+                        loading="eager"
+                        className={`h-full w-full ${
+                          slideIsContain
+                            ? 'object-contain mix-blend-multiply'
+                            : 'object-cover'
+                        }`}
+                        containerClassName="flex h-full w-full items-center justify-center"
+                        fallbackTitle={activeService.name}
+                      />
+                    </div>
+
+                    {/* Caption + multi-photo thumbnail selector from mrggroup.ae service pages */}
+                    <div className="flex shrink-0 flex-col gap-2.5 border-t border-[#E6ECE7] bg-white px-4 py-3 sm:px-5">
+                      <p className="text-xs font-medium text-[#4A5E70]">
+                        {activeSlide?.caption}
+                      </p>
+                      {activeService.gallery.length > 1 && (
+                        <div
+                          className="flex items-center gap-2 overflow-x-auto pb-0.5"
+                          role="tablist"
+                          aria-label={`${activeService.name} photos`}
+                        >
+                          {activeService.gallery.map((photo, idx) => {
+                            const selected = idx === galleryIndex;
+                            return (
+                              <button
+                                key={photo.src}
+                                type="button"
+                                role="tab"
+                                aria-selected={selected}
+                                aria-label={`Show photo ${idx + 1}: ${photo.caption}`}
+                                onClick={() => setGalleryIndex(idx)}
+                                className={`relative h-14 w-20 shrink-0 overflow-hidden rounded-lg border-2 transition-all cursor-pointer ${
+                                  selected
+                                    ? 'border-[#111E2B] opacity-100'
+                                    : 'border-[#DCE3DE] opacity-70 hover:opacity-100'
+                                }`}
+                              >
+                                <ResilientImage
+                                  src={photo.src}
+                                  alt={photo.alt}
+                                  loading="eager"
+                                  className={`h-full w-full ${
+                                    photo.fit === 'contain'
+                                      ? 'object-contain bg-white p-0.5'
+                                      : 'object-cover'
+                                  }`}
+                                  containerClassName="h-full w-full"
+                                  fallbackTitle={activeService.name}
+                                />
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Technical specification column (scrolls smoothly independently on desktop) */}
               <div className="flex min-h-0 flex-1 flex-col lg:overflow-y-auto">
@@ -354,7 +416,35 @@ export function ServicesSection({ onEnquireService }: ServicesSectionProps) {
                     {activeService.description}
                   </p>
 
-                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  {activeService.warranty && (
+                    <div className="mt-5 rounded-xl border border-[#DCE3DE] bg-[#F3F8EB] px-4 py-3.5 text-sm">
+                      <p className="font-semibold text-[#111E2B]">
+                        {activeService.warranty}
+                      </p>
+                      {activeService.approvals && (
+                        <p className="mt-1 text-xs text-[#4A5E70]">
+                          Approved by: {activeService.approvals.join(' · ')}
+                        </p>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Key advantages pulled from mrggroup.ae service pages */}
+                  <div className="mt-5 rounded-xl border border-[#E6ECE7] bg-white p-4 sm:p-5">
+                    <h4 className="text-xs font-semibold tracking-wide text-[#111E2B]">
+                      Key Advantages
+                    </h4>
+                    <ul className="mt-3 space-y-2 text-sm text-[#4A5E70]">
+                      {activeService.advantages.map((item) => (
+                        <li key={item} className="flex items-baseline gap-2.5">
+                          <span aria-hidden="true" className="text-[#9B540E] font-semibold">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                     <div className="rounded-xl border border-[#E6ECE7] bg-[#F6F8F5] p-4 sm:p-5">
                       <h4 className="text-xs font-semibold tracking-wide text-[#111E2B]">
                         Typical Substrates

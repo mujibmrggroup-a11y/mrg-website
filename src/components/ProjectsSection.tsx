@@ -1,28 +1,68 @@
 import { useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import {
+  COMPLETED_PROJECTS,
   FEATURED_PROJECTS,
+  ONGOING_PROJECTS,
   PROJECT_REGISTER,
   PROJECT_SCOPES,
   type ProjectRecord,
+  type ProjectStatus,
 } from '../data/mrgData';
 import { countProjectsByScope, filterProjects } from '../utils/mrgFilters';
 import { useReveal } from '../hooks/useReveal';
 import { ResilientImage } from './ResilientImage';
 import { TiltCard } from './TiltCard';
 
+type StatusTab = 'all' | ProjectStatus;
+const PAGE_SIZE = 24;
+
 export function ProjectsSection() {
+  const [statusTab, setStatusTab] = useState<StatusTab>('completed');
   const [selectedScope, setSelectedScope] = useState<'All' | ProjectRecord['scopeGroup']>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const reveal = useReveal<HTMLDivElement>();
 
-  const scopeCounts = useMemo(() => countProjectsByScope(PROJECT_REGISTER), []);
+  const statusPool = useMemo(() => {
+    if (statusTab === 'completed') return COMPLETED_PROJECTS;
+    if (statusTab === 'ongoing') return ONGOING_PROJECTS;
+    return PROJECT_REGISTER;
+  }, [statusTab]);
+
+  const scopeCounts = useMemo(() => countProjectsByScope(statusPool), [statusPool]);
+
   const filteredProjects = useMemo(
-    () => filterProjects(PROJECT_REGISTER, selectedScope, searchQuery),
-    [selectedScope, searchQuery]
+    () => filterProjects(statusPool, selectedScope, searchQuery),
+    [statusPool, selectedScope, searchQuery]
   );
 
+  const displayedProjects = useMemo(
+    () => filteredProjects.slice(0, visibleCount),
+    [filteredProjects, visibleCount]
+  );
+
+  const hasMore = filteredProjects.length > displayedProjects.length;
   const hasActiveFilters = selectedScope !== 'All' || searchQuery.trim().length > 0;
+
+  const primaryProjects = FEATURED_PROJECTS.slice(0, 2);
+  const galleryProjects = FEATURED_PROJECTS.slice(2);
+
+  const handleStatusChange = (tab: StatusTab) => {
+    setStatusTab(tab);
+    setSelectedScope('All');
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleScopeChange = (scope: 'All' | ProjectRecord['scopeGroup']) => {
+    setSelectedScope(scope);
+    setVisibleCount(PAGE_SIZE);
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value);
+    setVisibleCount(PAGE_SIZE);
+  };
 
   return (
     <section
@@ -41,17 +81,18 @@ export function ProjectsSection() {
             Verified Track Record
           </p>
           <h2 className="mt-2 font-display text-[clamp(1.7rem,3vw,2.5rem)] font-bold leading-[1.12] tracking-[-0.02em] text-[#132230]">
-            Selected UAE project register
+            Full UAE project portfolio &amp; register
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-[#4A5E70] sm:text-base">
-            Documented commercial, utility, civic, hospitality, and private residential
-            packages delivered for Dubai, Sharjah, Abu Dhabi, and Umm Al Quwain authorities.
+            Explore all 10 featured portfolio builds plus the complete register of{' '}
+            {COMPLETED_PROJECTS.length} completed and {ONGOING_PROJECTS.length} ongoing
+            projects documented across Dubai, Sharjah, Abu Dhabi, Ajman, Fujairah, and UAQ.
           </p>
         </div>
 
-        {/* 3 Elevated 3D Landmark Cards using actual mrggroup.ae 3D renders & photos */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {FEATURED_PROJECTS.map((item, idx) => {
+        {/* 2 Elevated 3D Landmark Cards */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {primaryProjects.map((item, idx) => {
             const clientColor =
               idx === 0
                 ? 'text-[#4B6E13]'
@@ -104,68 +145,134 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Elevated Rounded Project Reference Ledger */}
+        {/* Remaining 8 genuine portfolio renders in balanced 2x4 symmetric grid */}
+        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {galleryProjects.map((item) => (
+            <article
+              key={item.id}
+              className="group flex flex-col overflow-hidden rounded-xl border border-[#DCE3DE] bg-white p-2.5 shadow-arch-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD6CE] hover:shadow-arch"
+            >
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-lg bg-[#132230]">
+                <ResilientImage
+                  src={item.image}
+                  alt={item.imageAlt}
+                  className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  containerClassName="h-full w-full"
+                  fallbackTitle={item.title}
+                />
+              </div>
+              <div className="flex flex-1 flex-col p-3">
+                <p className="text-[11px] font-medium text-[#627688]">
+                  {item.location} · {item.scope}
+                </p>
+                <h3 className="mt-1 font-display text-sm font-bold leading-snug text-[#132230]">
+                  {item.title}
+                </h3>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Elevated Rounded Complete Project Register (376 Completed + 18 Ongoing) */}
         <div className="mt-14 overflow-hidden rounded-2xl border border-[#DCE3DE] bg-white shadow-arch">
           <div aria-hidden="true" className="h-1 w-full bg-mrg-tricolor" />
           <div className="flex flex-col gap-5 border-b border-[#DCE3DE] bg-gradient-to-r from-white to-[#F5F7F4] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h3 className="font-display text-lg font-bold text-[#132230]">
-                Project Reference Ledger
+                Official Project Register
               </h3>
               <p className="mt-0.5 text-xs text-[#627688] tabular-nums">
-                Showing {filteredProjects.length} of {PROJECT_REGISTER.length} selected records
+                Showing {displayedProjects.length} of {filteredProjects.length} matching records
+                {statusTab === 'all' ? ` (${PROJECT_REGISTER.length} total)` : ''}
               </p>
             </div>
 
-            <div className="relative w-full lg:max-w-xs">
-              <label htmlFor="project-search" className="sr-only">
-                Search projects, clients, consultants, or locations
-              </label>
-              <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#627688]"
-                aria-hidden="true"
-              />
-              <input
-                id="project-search"
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search client, consultant, or city"
-                className="min-h-[44px] w-full rounded-lg border border-[#CBD6CE] bg-white py-2.5 pl-10 pr-10 text-sm text-[#132230] shadow-arch-sm placeholder:text-[#627688] focus:border-[#4382C7] focus:outline-none"
-              />
-              {searchQuery && (
-                <button
-                  type="button"
-                  aria-label="Clear search query"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#627688] hover:bg-[#F1F4F2] hover:text-[#132230] cursor-pointer"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              )}
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div
+                role="tablist"
+                aria-label="Filter by project status"
+                className="flex items-center gap-4"
+              >
+                {[
+                  { id: 'completed' as const, label: 'Completed', count: COMPLETED_PROJECTS.length },
+                  { id: 'ongoing' as const, label: 'Ongoing', count: ONGOING_PROJECTS.length },
+                  { id: 'all' as const, label: 'All', count: PROJECT_REGISTER.length },
+                ].map((tab) => {
+                  const active = statusTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => handleStatusChange(tab.id)}
+                      className={`relative pb-2 text-xs font-semibold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                        active
+                          ? 'text-[#111E2B] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:bg-[#111E2B]'
+                          : 'text-[#627688] hover:text-[#111E2B]'
+                      }`}
+                    >
+                      {tab.label}
+                      <span className="ml-1 font-mono text-[11px] opacity-70 tabular-nums">
+                        {tab.count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="relative w-full sm:w-72 lg:w-80">
+                <label htmlFor="project-search" className="sr-only">
+                  Search projects, clients, consultants, or locations
+                </label>
+                <Search
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#627688]"
+                  aria-hidden="true"
+                />
+                <input
+                  id="project-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => handleSearchChange(e.target.value)}
+                  placeholder="Search client, consultant, or city"
+                  className="min-h-[42px] w-full rounded-lg border border-[#CBD6CE] bg-white py-2 pl-10 pr-10 text-sm text-[#132230] shadow-arch-sm placeholder:text-[#627688] focus:border-[#4382C7] focus:outline-none"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search query"
+                    onClick={() => handleSearchChange('')}
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-[#627688] hover:bg-[#F1F4F2] hover:text-[#132230] cursor-pointer"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
           {/* Scrollable touch-friendly scope filter controls */}
           <div className="flex flex-wrap items-center gap-1.5 border-b border-[#DCE3DE] bg-[#F5F7F4] px-5 py-3 sm:px-6">
-            {PROJECT_SCOPES.map((scope) => {
-              const active = selectedScope === scope;
-              return (
-                <button
-                  key={scope}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setSelectedScope(scope)}
-                  className={`min-h-[36px] rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
-                    active
-                      ? 'bg-[#111E2B] text-white'
-                      : 'bg-white text-[#4A5E70] border border-[#DCE3DE] hover:border-[#111E2B] hover:text-[#111E2B]'
-                  }`}
-                >
-                  {scope} ({scopeCounts[scope] ?? 0})
-                </button>
-              );
-            })}
+            {PROJECT_SCOPES.filter((scope) => scope === 'All' || (scopeCounts[scope] ?? 0) > 0).map(
+              (scope) => {
+                const active = selectedScope === scope;
+                return (
+                  <button
+                    key={scope}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => handleScopeChange(scope)}
+                    className={`min-h-[34px] rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                      active
+                        ? 'bg-[#111E2B] text-white'
+                        : 'bg-white text-[#4A5E70] border border-[#DCE3DE] hover:border-[#111E2B] hover:text-[#111E2B]'
+                    }`}
+                  >
+                    {scope} ({scopeCounts[scope] ?? 0})
+                  </button>
+                );
+              }
+            )}
 
             {hasActiveFilters && (
               <button
@@ -173,8 +280,9 @@ export function ProjectsSection() {
                 onClick={() => {
                   setSelectedScope('All');
                   setSearchQuery('');
+                  setVisibleCount(PAGE_SIZE);
                 }}
-                className="ml-auto min-h-[38px] px-2 text-xs font-semibold text-[#285C96] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                className="ml-auto min-h-[34px] px-2 text-xs font-semibold text-[#285C96] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Reset filters
               </button>
@@ -188,24 +296,25 @@ export function ProjectsSection() {
                 No matching projects found
               </p>
               <p className="mt-1 text-xs text-[#627688]">
-                Try another search term or clear the scope filter to view all selected records.
+                Try another search term or clear the scope filter to view all records.
               </p>
               <button
                 type="button"
                 onClick={() => {
                   setSelectedScope('All');
                   setSearchQuery('');
+                  setVisibleCount(PAGE_SIZE);
                 }}
-                className="mt-4 min-h-[42px] rounded-lg border border-[#CBD6CE] bg-white px-4 py-2 text-xs font-semibold text-[#132230] shadow-arch-sm hover:border-[#6E9B24] cursor-pointer"
+                className="mt-4 min-h-[42px] rounded-full border border-[#CBD6CE] bg-white px-5 py-2 text-xs font-semibold text-[#132230] shadow-arch-sm hover:border-[#111E2B] cursor-pointer"
               >
                 Show all projects
               </button>
             </div>
           ) : (
             <>
-              {/* Phone & small tablet stacked card layout (zero horizontal scrolling!) */}
+              {/* Phone & small tablet stacked card layout */}
               <div className="grid grid-cols-1 gap-3.5 bg-[#F5F7F4]/70 p-4 sm:grid-cols-2 md:hidden">
-                {filteredProjects.map((project) => (
+                {displayedProjects.map((project) => (
                   <article
                     key={project.id}
                     className="rounded-xl border border-[#DCE3DE] bg-gradient-to-b from-white to-[#F9FBF9] p-4 shadow-arch-sm"
@@ -231,6 +340,12 @@ export function ProjectsSection() {
                         <dt className="text-[#627688]">Consultant</dt>
                         <dd className="text-right text-[#4A5E70]">{project.consultant}</dd>
                       </div>
+                      <div className="flex justify-between gap-3">
+                        <dt className="text-[#627688]">Period</dt>
+                        <dd className="text-right font-mono text-[11px] text-[#627688]">
+                          {project.period}
+                        </dd>
+                      </div>
                     </dl>
                   </article>
                 ))}
@@ -238,7 +353,7 @@ export function ProjectsSection() {
 
               {/* Desktop full reference table */}
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full min-w-[760px] border-collapse text-left text-sm">
+                <table className="w-full min-w-[820px] border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-[#DCE3DE] bg-white text-xs font-semibold text-[#4A5E70]">
                       <th scope="col" className="px-6 py-3.5">Ref</th>
@@ -250,27 +365,27 @@ export function ProjectsSection() {
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#EDF1EE]">
-                    {filteredProjects.map((project) => (
+                    {displayedProjects.map((project) => (
                       <tr
                         key={project.id}
                         className="transition-colors duration-100 hover:bg-[#F5F8F3]"
                       >
-                        <td className="px-6 py-4 font-mono text-xs text-[#627688] tabular-nums whitespace-nowrap">
+                        <td className="px-6 py-3.5 font-mono text-xs text-[#627688] tabular-nums whitespace-nowrap">
                           {project.id}
                         </td>
-                        <td className="px-4 py-4 font-medium text-[#132230]">
+                        <td className="px-4 py-3.5 font-medium text-[#132230]">
                           {project.name}
                         </td>
-                        <td className="px-4 py-4 text-[#334657]">
+                        <td className="px-4 py-3.5 text-[#334657]">
                           {project.client}
                         </td>
-                        <td className="px-4 py-4 text-[#4A5E70]">
+                        <td className="px-4 py-3.5 text-[#4A5E70]">
                           {project.consultant}
                         </td>
-                        <td className="px-4 py-4 text-xs font-semibold text-[#285C96] whitespace-nowrap">
+                        <td className="px-4 py-3.5 text-xs font-semibold text-[#285C96] whitespace-nowrap">
                           {project.scope}
                         </td>
-                        <td className="px-6 py-4 text-right text-xs text-[#4A5E70] whitespace-nowrap">
+                        <td className="px-6 py-3.5 text-right text-xs text-[#4A5E70] whitespace-nowrap">
                           {project.location}
                         </td>
                       </tr>
@@ -278,6 +393,30 @@ export function ProjectsSection() {
                   </tbody>
                 </table>
               </div>
+
+              {/* Clean pagination bar */}
+              {(hasMore || displayedProjects.length > PAGE_SIZE) && (
+                <div className="flex flex-wrap items-center justify-center gap-3 border-t border-[#E6ECE7] bg-[#FAFBFA] px-5 py-4">
+                  {hasMore && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                      className="min-h-[42px] rounded-full bg-[#111E2B] px-6 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#22394E] cursor-pointer"
+                    >
+                      Load more ({filteredProjects.length - displayedProjects.length} remaining)
+                    </button>
+                  )}
+                  {displayedProjects.length > PAGE_SIZE && (
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount(PAGE_SIZE)}
+                      className="min-h-[42px] rounded-full border border-[#DCE3DE] bg-white px-5 py-2 text-xs font-medium text-[#4A5E70] transition-colors hover:border-[#111E2B] hover:text-[#111E2B] cursor-pointer"
+                    >
+                      Show first {PAGE_SIZE}
+                    </button>
+                  )}
+                </div>
+              )}
             </>
           )}
         </div>

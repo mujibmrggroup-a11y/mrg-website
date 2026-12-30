@@ -1,17 +1,20 @@
 import {
+  AUTHORITY_APPROVALS,
   COMPANY_INFO,
   CORE_PILLARS,
   MATERIAL_PARTNERS,
   MISSION_VISION,
+  ORGANIZATION_STRUCTURE,
+  SECTORS_WE_SERVE,
 } from '../data/mrgData';
 import { useReveal } from '../hooks/useReveal';
 import { ResilientImage } from './ResilientImage';
 import { TiltCard } from './TiltCard';
 
 const PILLAR_ACCENT = {
-  green: { num: 'text-[#4B6E13]', border: 'hover:border-[#84B22E]', dot: 'from-[#6E9B24] to-[#84B22E]' },
-  blue: { num: 'text-[#285C96]', border: 'hover:border-[#64A1E0]', dot: 'from-[#4382C7] to-[#64A1E0]' },
-  amber: { num: 'text-[#9B540E]', border: 'hover:border-[#DE8D2E]', dot: 'from-[#C2701A] to-[#DE8D2E]' },
+  green: { num: 'text-[#4B6E13]', border: 'hover:border-[#84B22E]', bar: 'bg-[#6E9B24]' },
+  blue: { num: 'text-[#285C96]', border: 'hover:border-[#64A1E0]', bar: 'bg-[#4382C7]' },
+  amber: { num: 'text-[#9B540E]', border: 'hover:border-[#DE8D2E]', bar: 'bg-[#C2701A]' },
 } as const;
 
 export function CompanyStandardsSection() {
@@ -28,7 +31,7 @@ export function CompanyStandardsSection() {
           reveal.visible ? 'reveal-visible' : 'reveal-hidden'
         } mx-auto max-w-7xl px-5 sm:px-6 lg:px-10`}
       >
-        {/* Top split: Company history + 3D certification card */}
+        {/* Top split: Company history + Mission / Vision / Core Values + DCL & Authority Approvals */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-10">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-wide text-[#285C96]">
@@ -46,6 +49,7 @@ export function CompanyStandardsSection() {
               the first review.
             </p>
 
+            {/* Mission, Core Values, and Vision (from about.aspx, ourmission.aspx, corevalues.aspx, ourvision.aspx) */}
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
               <TiltCard
                 maxTilt={2.2}
@@ -53,7 +57,7 @@ export function CompanyStandardsSection() {
               >
                 <div className="relative z-20">
                   <h3 className="font-display text-base font-bold text-[#132230]">
-                    Mission
+                    Our Mission
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4A5E70]">
                     {MISSION_VISION.mission}
@@ -87,10 +91,32 @@ export function CompanyStandardsSection() {
                   </ul>
                 </div>
               </TiltCard>
+
+              <div className="rounded-xl border border-[#DCE3DE] bg-gradient-to-br from-white to-[#F1F6FB] p-6 shadow-arch-sm sm:col-span-2">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <h3 className="font-display text-base font-bold text-[#132230]">
+                    Our Vision — Six Guiding Standards
+                  </h3>
+                  <span className="text-xs text-[#627688]">mrggroup.ae</span>
+                </div>
+                <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  {MISSION_VISION.visionPillars.map((pillar, idx) => (
+                    <div
+                      key={pillar}
+                      className="flex items-center gap-2 rounded-lg border border-[#E6ECE7] bg-white px-3.5 py-2.5 text-sm font-medium text-[#132230]"
+                    >
+                      <span className="font-mono text-xs text-[#285C96] tabular-nums">
+                        0{idx + 1}
+                      </span>
+                      <span>{pillar}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Elevated 3D MRG certification specification sheet */}
+          {/* Elevated 3D MRG certification & Authority Approvals sheet */}
           <aside id="standards" className="scroll-mt-24 lg:col-span-5">
             <TiltCard
               dark
@@ -100,7 +126,7 @@ export function CompanyStandardsSection() {
               <div aria-hidden="true" className="h-1.5 w-full bg-mrg-tricolor" />
               <div className="relative z-20 p-7 sm:p-8">
                 <p className="text-xs font-semibold tracking-wide text-[#C7E68A]">
-                  Compliance &amp; Certification
+                  Compliance &amp; Approvals
                 </p>
                 <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white tabular-nums sm:text-[1.75rem]">
                   {COMPANY_INFO.certificationCode}
@@ -111,7 +137,7 @@ export function CompanyStandardsSection() {
                   adhering to Dubai Municipality Green Building Regulations.
                 </p>
 
-                <dl className="mt-7 divide-y divide-white/12 rounded-xl border border-white/10 bg-white/[0.05] px-5 text-sm">
+                <dl className="mt-6 divide-y divide-white/12 rounded-xl border border-white/10 bg-white/[0.05] px-5 text-sm">
                   <div className="flex items-center justify-between gap-4 py-3.5">
                     <dt className="text-slate-300">DCL Certificate</dt>
                     <dd className="font-mono font-medium text-white tabular-nums">
@@ -119,8 +145,8 @@ export function CompanyStandardsSection() {
                     </dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 py-3.5">
-                    <dt className="text-slate-300">Authority</dt>
-                    <dd className="text-right text-slate-100">Dubai Central Laboratory</dd>
+                    <dt className="text-slate-300">GRS Warranty</dt>
+                    <dd className="text-right font-medium text-[#C7E68A]">25 Years Leakage</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 py-3.5">
                     <dt className="text-slate-300">Operating Since</dt>
@@ -133,9 +159,74 @@ export function CompanyStandardsSection() {
                     <dd className="text-right text-slate-100">UAE Nationwide</dd>
                   </div>
                 </dl>
+
+                <div className="mt-5">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-300">
+                    Authority Approvals
+                  </p>
+                  <div className="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    {AUTHORITY_APPROVALS.map((auth) => (
+                      <div
+                        key={auth.name}
+                        className="rounded-lg border border-white/10 bg-white/[0.05] px-3 py-2.5"
+                      >
+                        <p className="text-xs font-semibold text-white">{auth.name}</p>
+                        <p className="mt-0.5 text-[11px] text-slate-300">{auth.code}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </TiltCard>
           </aside>
+        </div>
+
+        {/* 3 Sectors We Serve (Commercial, Government, Townhouses from default.aspx) */}
+        <div className="mt-14">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
+                Sectors We Serve
+              </p>
+              <h3 className="mt-1 font-display text-2xl font-bold text-[#132230]">
+                Built for commercial, civic, and residential developments
+              </h3>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {SECTORS_WE_SERVE.map((sector) => {
+              const acc = PILLAR_ACCENT[sector.accent];
+              return (
+                <TiltCard
+                  key={sector.id}
+                  maxTilt={2.8}
+                  className={`group flex flex-col overflow-hidden rounded-2xl border border-[#DCE3DE] bg-white p-3 shadow-arch shadow-arch-hover ${acc.border}`}
+                >
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-xl bg-[#132230]">
+                    <ResilientImage
+                      src={sector.image}
+                      alt={sector.imageAlt}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                      containerClassName="h-full w-full"
+                      fallbackTitle={sector.title}
+                    />
+                  </div>
+                  <div className="relative z-20 flex flex-1 flex-col p-4">
+                    <h4 className="font-display text-lg font-bold text-[#132230]">
+                      {sector.title}
+                    </h4>
+                    <p className={`mt-0.5 text-xs font-semibold ${acc.num}`}>
+                      {sector.subtitle}
+                    </p>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#4A5E70]">
+                      {sector.description}
+                    </p>
+                  </div>
+                </TiltCard>
+              );
+            })}
+          </div>
         </div>
 
         {/* 4 Elevated rounded Execution Pillar cards */}
@@ -162,6 +253,93 @@ export function CompanyStandardsSection() {
               </TiltCard>
             );
           })}
+        </div>
+
+        {/* Clean, responsive Organization Structure (sourced from ourteam.aspx) */}
+        <div id="team" className="mt-12 scroll-mt-24 rounded-2xl border border-[#DCE3DE] bg-white p-6 shadow-arch sm:p-8">
+          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-end sm:justify-between border-b border-[#E6ECE7] pb-5">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-[#285C96]">
+                Our Team &amp; Organization
+              </p>
+              <h3 className="mt-1 font-display text-xl font-bold text-[#132230]">
+                Dedicated management, QA/QC, and specialist site crews
+              </h3>
+            </div>
+            <p className="text-xs text-[#627688]">
+              Structured across engineering, procurement, operations &amp; field execution
+            </p>
+          </div>
+
+          <div className="mt-6 flex flex-col items-center">
+            {/* Top leadership node */}
+            <div className="rounded-xl bg-[#111E2B] px-6 py-3 text-center text-white shadow-arch-sm">
+              <p className="text-[11px] uppercase tracking-[0.12em] text-slate-300">Executive Leadership</p>
+              <p className="mt-0.5 font-display text-base font-bold">{ORGANIZATION_STRUCTURE.topRole}</p>
+            </div>
+
+            <div aria-hidden="true" className="h-5 w-px bg-[#CBD6CE]" />
+
+            {/* Four operational divisions */}
+            <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {ORGANIZATION_STRUCTURE.divisions.map((div) => {
+                const acc = PILLAR_ACCENT[div.accent];
+                return (
+                  <div
+                    key={div.head}
+                    className="flex flex-col rounded-xl border border-[#DCE3DE] bg-[#F8FAF8] p-4 shadow-arch-sm"
+                  >
+                    <div className="flex items-center gap-2">
+                      <span aria-hidden="true" className={`h-2 w-2 rounded-full ${acc.bar}`} />
+                      <h4 className="font-display text-sm font-bold text-[#132230]">
+                        {div.head}
+                      </h4>
+                    </div>
+                    <ul className="mt-3 space-y-1.5 text-xs font-medium text-[#334657]">
+                      {div.roles.map((role) => (
+                        <li
+                          key={role}
+                          className="rounded-md border border-[#E6ECE7] bg-white px-3 py-1.5"
+                        >
+                          {role}
+                        </li>
+                      ))}
+                    </ul>
+                    {div.notes && (
+                      <p className="mt-3 text-[11px] text-[#627688]">
+                        {div.notes.join(' · ')}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            <div aria-hidden="true" className="h-5 w-px bg-[#CBD6CE]" />
+
+            {/* Field execution chain */}
+            <div className="w-full rounded-xl border border-[#DCE3DE] bg-[#F3F7F9] p-4 sm:p-5">
+              <div className="flex flex-col items-center gap-2 text-center sm:flex-row sm:justify-center sm:gap-3">
+                <span className="rounded-full bg-[#111E2B] px-3.5 py-1 text-xs font-semibold text-white">
+                  {ORGANIZATION_STRUCTURE.siteChain[0]}
+                </span>
+                <span aria-hidden="true" className="text-xs text-[#627688]">→</span>
+                <span className="rounded-full border border-[#CBD6CE] bg-white px-3.5 py-1 text-xs font-semibold text-[#132230]">
+                  {ORGANIZATION_STRUCTURE.siteChain[1]}
+                </span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                {ORGANIZATION_STRUCTURE.fieldCrew.map((crew) => (
+                  <div
+                    key={crew}
+                    className="rounded-lg border border-[#DCE3DE] bg-white px-3 py-2.5 text-center text-xs font-medium text-[#334657]"
+                  >
+                    {crew}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Approved Material & System Partners elevated deck */}
