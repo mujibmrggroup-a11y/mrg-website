@@ -5,6 +5,7 @@ import { TiltCard } from './TiltCard';
 
 interface HeroSectionProps {
   onRequestQuote: () => void;
+  onExploreProjects?: () => void;
 }
 
 const STAT_ACCENT_CLASS = {
@@ -13,7 +14,7 @@ const STAT_ACCENT_CLASS = {
   amber: 'from-white to-[#F5C98E]',
 } as const;
 
-export function HeroSection({ onRequestQuote }: HeroSectionProps) {
+export function HeroSection({ onRequestQuote, onExploreProjects }: HeroSectionProps) {
   return (
     <section
       id="top"
@@ -68,12 +69,13 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
               </button>
 
-              <a
-                href="#projects"
-                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white/70 hover:bg-white/20 sm:w-auto whitespace-nowrap shrink-0"
+              <button
+                type="button"
+                onClick={onExploreProjects}
+                className="inline-flex min-h-[48px] w-full items-center justify-center rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:border-white/70 hover:bg-white/20 sm:w-auto whitespace-nowrap shrink-0 cursor-pointer"
               >
                 Explore Project Register
-              </a>
+              </button>
             </div>
           </div>
         </div>

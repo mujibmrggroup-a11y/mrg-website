@@ -32,6 +32,7 @@ export interface ServiceItem {
   gallery: ServiceGalleryItem[];
   warranty?: string;
   approvals?: string[];
+  suppliers: string[];
   image: string;
   imageAlt: string;
   imageFit?: 'cover' | 'contain';
@@ -128,7 +129,7 @@ export const COMPANY_INFO = {
 export const COMPANY_STATS = [
   { value: '4,500+', label: 'Completed projects across the UAE', accent: 'green' as const },
   { value: '16+', label: 'Years operating since 2008', accent: 'blue' as const },
-  { value: '1,025+', label: 'Contractors, consultants, and clients', accent: 'amber' as const },
+  { value: '1,025+', label: 'Contractors, consultants, and developers', accent: 'amber' as const },
   { value: '63', label: 'Active project sites in progress', accent: 'green' as const },
 ] as const;
 
@@ -188,6 +189,17 @@ export const SERVICES: ServiceItem[] = [
     standards: ['BS EN 14315-1:2013', 'DCL Cert #CL16020394', 'Inverted & combo systems'],
     warranty: '25-year warranty against leakage',
     approvals: ['Dubai Municipality', 'Sharjah Municipality', 'SEWA', 'Dubai Central Laboratory'],
+    suppliers: [
+      'Awazel',
+      'Bitumat',
+      'Sheridan',
+      'Sodamco Weber',
+      'Synuthane',
+      'JK Cement',
+      'Duproof',
+      'Petrozo',
+      'Asian Paints Berger',
+    ],
     advantages: [
       'Joint-free waterproofing and thermal insulation fully bonded to the roof slab',
       '25-year system warranty against water leakage',
@@ -233,6 +245,7 @@ export const SERVICES: ServiceItem[] = [
       'High-rise developments and deep basements carry the entire superstructure load, making substructure protection critical against high water pressure, aggressive soil contaminants, gases, settlement, and structural movement. We install multi-layer torch-applied bituminous membranes, self-adhesive sheets, and crystalline tanking barriers to prevent corrosion, mold, and moisture damage.',
     substrates: ['Raft footings & pile caps', 'Retaining walls & basements', 'Lift pits & podium slabs'],
     standards: ['BS 8102 Type A Barrier', 'Dubai Municipality Approved', 'Full seam-weld inspection'],
+    suppliers: ['Awazel', 'Bitumat', 'Soprema', 'Duproof', 'Petrozo', 'Sika'],
     advantages: [
       'Resists high hydrostatic groundwater pressure beneath deep basements',
       'Shields concrete against aggressive saline soil contaminants and gases',
@@ -271,6 +284,7 @@ export const SERVICES: ServiceItem[] = [
       'High-build self-leveling epoxy, polyurethane screed, and anti-slip car park deck coatings engineered for warehouses, workshops, cold stores, parking structures, and food facilities. Surfaces resist petroleum products, oils, transmission fluids, cleansers, thermal shock, and continuous forklift traffic.',
     substrates: ['Logistics warehouses & factories', 'Multi-storey car parks', 'Commercial kitchens & clinics'],
     standards: ['Chemical & oil resistant', 'Slip-rated deck textures', 'Fast-return cure schedules'],
+    suppliers: ['Sika', 'Asian Paints Berger', 'Sheridan'],
     advantages: [
       'High durability and wide temperature tolerance for Gulf warehouses',
       'Resistant to oils, fuels, chemicals, cleansers, and abrasion',
@@ -315,6 +329,7 @@ export const SERVICES: ServiceItem[] = [
       'Bathrooms, toilets, kitchens, laundries, and balconies face constant water exposure around weak wall joints, cisterns, and pipe penetrations. Without an impermeable barrier over concrete, moisture reaches embedded rebars and causes costly structural damage. Every area undergoes water ponding testing prior to tiling.',
     substrates: ['Bathrooms & shower enclosures', 'Commercial kitchens & gyms', 'Balconies & ablution areas'],
     standards: ['24–48 hr ponding test', 'Crack-bridging elastomeric coat', 'Approved primer & angle fillets'],
+    suppliers: ['Sika', 'Sodamco Weber', 'Sheridan', 'Asian Paints Berger'],
     advantages: [
       'Protects concrete slabs and embedded steel rebars from vital moisture damage',
       'Eliminates leaks around wall joints, cisterns, and floor drains',
@@ -358,6 +373,7 @@ export const SERVICES: ServiceItem[] = [
       'Foamed concrete blends foaming agent into truck-mixed mortar to produce a lightweight (>50% air content), free-flowing, low-permeability void filler and roof slope screed placed without compaction. Paired with high-pressure polyurethane and epoxy crack injection, we permanently shut off active groundwater leaks in basements, retaining walls, and expansion joints.',
     substrates: ['Roof drainage slope screeds', 'Leaking basement cracks', 'Void filling & trench backfill'],
     standards: ['Active leak shutoff', 'Structural epoxy bonding', 'Density-controlled screed pours'],
+    suppliers: ['Awazel', 'Sika', 'Sodamco Weber', 'Sheridan', 'JK Cement', 'Synuthane'],
     advantages: [
       'Lightweight (>50% air content) imposing minimal dead load on slabs',
       'Low thermal conductivity and superior acoustic insulation properties',
@@ -401,6 +417,7 @@ export const SERVICES: ServiceItem[] = [
       'GRP (Glass Reinforced Plastic) lining prevents leakage, corrosion, and contamination of potable, firefighting, and irrigation water tanks. Our process starts with thorough surface preparation and suitable primer application, followed by multiple hand-laid layers of resin and fiberglass reinforcement calibrated to tank size and hydraulic load.',
     substrates: ['Potable water concrete tanks', 'Firefighting & irrigation tanks', 'Drainage chambers & pits'],
     standards: ['Potable-water compliant resin', 'High chemical resistance', 'Holiday & adhesion tested'],
+    suppliers: ['Sika', 'Sheridan', 'Asian Paints Berger'],
     advantages: [
       'Prevents water leakage, concrete corrosion, and stored-water contamination',
       'Dedicated primer coat ensures lasting adhesion across cleaned substrates',
@@ -438,6 +455,7 @@ export const SERVICES: ServiceItem[] = [
       'Swimming pools, balance tanks, and infinity edges endure continuous structural water load and chemical treatment. We install specialized multi-coat crystalline and elastomeric cementitious barriers around pipe penetrations, lighting niches, and movement joints to protect structural integrity and guarantee leak-free tiling foundations.',
     substrates: ['Rooftop & villa swimming pools', 'Balance tanks & infinity edges', 'Fountains & reflecting basins'],
     standards: ['Chlorine & salt resistant', 'Pipe collar detailing', 'Continuous hydrostatic seal'],
+    suppliers: ['Sika', 'Sodamco Weber', 'Sheridan', 'Al Gurg Fosroc LLC'],
     advantages: [
       'Maintains pool water hygiene, clarity, and cleanliness',
       'Preserves structural concrete integrity against constant hydrostatic load',
@@ -481,6 +499,7 @@ export const SERVICES: ServiceItem[] = [
       'Hot-applied pure polyurea forms a monolithic, waterproof membrane within seconds of spraying — bridging active cracks while delivering high durability, temperature tolerance, and chemical resistance across industrial roofs, foundations, decks, secondary containment bunds, and potable water storage surfaces.',
     substrates: ['Industrial roofs & podiums', 'Secondary containment bunds', 'Water features & parking decks'],
     standards: ['Zero-VOC spray application', 'Rapid foot-traffic return', 'High tensile elongation'],
+    suppliers: ['Sika', 'Soprema', 'Awazel'],
     advantages: [
       'High durability and extreme Gulf temperature tolerance',
       'Strong yet highly flexible seamless membrane with zero joints',
@@ -518,6 +537,7 @@ export const SERVICES: ServiceItem[] = [
       'Multi-layered continuous exterior wall cladding combining adhesively or mechanically fixed insulation boards, integrally reinforced fiberglass mesh base coats, and textured protective finishes — available with integrated drainage cavities to eliminate moisture before it enters the wall while renovating building aesthetics.',
     substrates: ['Blockwork & precast elevations', 'Commercial retail facades', 'Villa external envelopes'],
     standards: ['Thermal bridge mitigation', 'Weather & crack resistant', 'Dubai Green Building aligned'],
+    suppliers: ['Emirates Extruded Polystyrene (EEP)', 'Sodamco Weber'],
     advantages: [
       'Substantially reduces cooling & heating energy costs and GHG emissions',
       'Enhances acoustic soundproofing and exterior impact resistance',
@@ -555,6 +575,7 @@ export const SERVICES: ServiceItem[] = [
       'Commercial and industrial tin, steel, and aluminium corrugated roofs face intense temperature swings, rust, corrosion, and fastener leakage. We treat laps, ridge caps, skylights, and cracks with durable weather-resistant elastomeric coatings that protect interiors and boost solar energy efficiency with minimal downtime.',
     substrates: ['Corrugated steel warehouse roofs', 'Standing-seam industrial decks', 'Cold-store & factory roofs'],
     standards: ['UV solar reflectance', 'Corrosion barrier treatment', 'Minimal operational downtime'],
+    suppliers: ['Awazel', 'Sheridan', 'Asian Paints Berger', 'Petrozo'],
     advantages: [
       'Extends durability and longevity of steel, tin, and aluminium roofs',
       'Superior weather resistance stopping rust, corrosion, and lap leaks',
@@ -683,150 +704,562 @@ export const ORGANIZATION_STRUCTURE: {
   ],
 };
 
-export interface ClientLogo {
+export type SupplierGroup =
+  | 'Membranes & bitumen'
+  | 'PU foam & insulation'
+  | 'Coatings & polyurea'
+  | 'Grouts & sealants';
+
+export const SUPPLIER_GROUPS: readonly SupplierGroup[] = [
+  'Membranes & bitumen',
+  'PU foam & insulation',
+  'Coatings & polyurea',
+  'Grouts & sealants',
+] as const;
+
+export interface SupplierItem {
   id: string;
-  logo: string;
-  group: 'government' | 'private';
+  legalName: string;
+  displayName: string;
+  materials: string;
+  groups: SupplierGroup[];
+  website?: string;
+  logo?: string;
   alt: string;
+  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'unknown';
+  approvedToPublish: boolean;
 }
 
-export const MATERIAL_PARTNERS = [
-  { name: 'BASF', specialty: 'Construction Chemicals', logo: './mrg/suppliers/basf.jpg' },
-  { name: 'Sika', specialty: 'Waterproofing & Sealants', logo: './mrg/suppliers/sika1.jpg' },
-  { name: 'Fosroc', specialty: 'Structural Systems', logo: './mrg/suppliers/Fosroc.jpg' },
-  { name: 'Awazel', specialty: 'Bituminous Membranes', logo: './mrg/suppliers/Awazel-Logo.jpg' },
-  { name: 'Pidilite', specialty: 'Specialty Adhesives', logo: './mrg/suppliers/Pidilite.jpg' },
-  { name: 'Falcon', specialty: 'Insulation Systems', logo: './mrg/suppliers/falcon.jpg' },
-  { name: 'Styro', specialty: 'EPS & PIR Thermal Boards', logo: './mrg/suppliers/styro.jpg' },
-] as const;
-
-const GOVERNMENT_CLIENT_IDS = [
-  '1g', '2g', '3g', '4g', '5g', '6g', '7g', '8g',
-  '9g', '10g', '11g', '13g', '14g', '15g',
-] as const;
-
-const PRIVATE_CLIENT_IDS = [
-  '16p', '17p', '18p', '19p', '20p', '21p', '22p', '23p', '24p', '25p',
-  '27p', '28p', '29p', '30p', '31p', '32p', '33p', '34p', '35p', '36p',
-  '37p', '38p', '39p', '41p', '42p', '43p', '44p', '45p', '46p',
-] as const;
-
-export const GOVERNMENT_CLIENTS: ClientLogo[] = GOVERNMENT_CLIENT_IDS.map((id, idx) => ({
-  id,
-  logo: `./mrg/clients/${id}.jpg`,
-  group: 'government',
-  alt: `MRG Group government and public sector client ${idx + 1}`,
-}));
-
-export const PRIVATE_CLIENTS: ClientLogo[] = PRIVATE_CLIENT_IDS.map((id, idx) => ({
-  id,
-  logo: `./mrg/clients/${id}.jpg`,
-  group: 'private',
-  alt: `MRG Group private sector client ${idx + 1}`,
-}));
-
-export const FEATURED_PROJECTS = [
+/**
+ * Main material manufacturers and UAE suppliers recorded in MRG procurement.
+ * Permission gate: logos render ONLY when approvedToPublish === true.
+ */
+export const MAIN_SUPPLIERS: SupplierItem[] = [
   {
-    id: 'al-majaz-waterfront',
-    title: 'Al Majaz Waterfront Complex',
-    client: 'Government of Sharjah · Directorate of Public Works',
-    scope: 'SPRS Thermal Roofing',
-    detail: 'Envelope waterproofing and thermal insulation across 9 buildings, 6 kiosks, 2 public facilities, and play areas.',
-    location: 'Sharjah, UAE',
-    image: MEDIA_ASSETS.projectMajaz,
-    imageAlt: '3D architectural night render of illuminated waterfront residential and podium pool development from MRG Group',
+    id: 'awazel',
+    legalName: 'Awazel International Co LLC',
+    displayName: 'Awazel',
+    materials: 'Membranes, insulation boards, foam concrete, PU coating',
+    groups: ['Membranes & bitumen', 'PU foam & insulation', 'Coatings & polyurea'],
+    logo: './mrg/suppliers/awazel-logo.jpg',
+    alt: 'Awazel logo',
+    permissionStatus: 'owned by MRG',
+    approvedToPublish: true,
   },
+  {
+    id: 'bitumat',
+    legalName: 'Bitumat Company Limited Dubai Branch',
+    displayName: 'Bitumat',
+    materials: 'Membranes, bitumen, insulation boards',
+    groups: ['Membranes & bitumen', 'PU foam & insulation'],
+    website: 'https://www.bitumat.com',
+    alt: 'Bitumat logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'sheridan',
+    legalName: 'Sheridan Specialized Building Products L.L.C',
+    displayName: 'Sheridan',
+    materials: 'PU foam, cementitious and acrylic coatings, membranes',
+    groups: ['PU foam & insulation', 'Coatings & polyurea', 'Membranes & bitumen'],
+    website: 'https://sheridanuae.com',
+    alt: 'Sheridan logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'sika',
+    legalName: 'Sika UAE LLC',
+    displayName: 'Sika',
+    materials: 'Cementitious coatings, membranes, polyurea, grouts',
+    groups: ['Coatings & polyurea', 'Membranes & bitumen', 'Grouts & sealants'],
+    logo: './mrg/suppliers/sika-logo.jpg',
+    alt: 'Sika logo',
+    permissionStatus: 'owned by MRG',
+    approvedToPublish: true,
+  },
+  {
+    id: 'soprema',
+    legalName: 'Soprema for Manufacturing Materials',
+    displayName: 'Soprema',
+    materials: 'Membranes, bitumen, protection board',
+    groups: ['Membranes & bitumen'],
+    website: 'https://soprema.com',
+    alt: 'Soprema logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'sodamco-weber',
+    legalName: 'Sodamco S.A.L Abu Dhabi',
+    displayName: 'Sodamco Weber',
+    materials: 'Grouts, PU foam, cementitious coatings, sealants',
+    groups: ['Grouts & sealants', 'PU foam & insulation', 'Coatings & polyurea'],
+    website: 'https://www.middleeast.weber',
+    alt: 'Sodamco Weber logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'eep',
+    legalName: 'Emirates Extruded Polystyrene L.L.C',
+    displayName: 'Emirates Extruded Polystyrene (EEP)',
+    materials: 'Insulation boards',
+    groups: ['PU foam & insulation'],
+    website: 'https://www.eepdubai.com/',
+    alt: 'Emirates Extruded Polystyrene logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'petrozo',
+    legalName: 'Petrozo Energy L.L.C',
+    displayName: 'Petrozo',
+    materials: 'Membranes, bitumen, protection board',
+    groups: ['Membranes & bitumen'],
+    website: 'https://www.petrozoenergy.com',
+    alt: 'Petrozo logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'asian-paints-berger',
+    legalName: 'Berger Paints Emirates Ltd Co (L.L.C)',
+    displayName: 'Asian Paints Berger',
+    materials: 'Membranes, bitumen, cementitious and PU coatings',
+    groups: ['Membranes & bitumen', 'Coatings & polyurea'],
+    website: 'https://www.asianpaints.com/content/uae/en/home/about-us.html',
+    alt: 'Asian Paints Berger logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'duproof',
+    legalName: 'Duproof L.L.C',
+    displayName: 'Duproof',
+    materials: 'Membranes, sealants, protection board',
+    groups: ['Membranes & bitumen', 'Grouts & sealants'],
+    website: 'https://www.duproof.ae',
+    alt: 'Duproof logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'jk-cement',
+    legalName: 'JK Cement Work (Fujairah) FZC',
+    displayName: 'JK Cement',
+    materials: 'PU foam',
+    groups: ['PU foam & insulation'],
+    website: 'https://www.jkcementuae.com',
+    alt: 'JK Cement logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'synuthane',
+    legalName: 'Synuthane Building Materials L.L.C',
+    displayName: 'Synuthane',
+    materials: 'PU foam',
+    groups: ['PU foam & insulation'],
+    website: 'https://synuthanebuildingmaterials.com/',
+    alt: 'Synuthane logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+];
+
+export const OTHER_SUPPLIERS: SupplierItem[] = [
+  {
+    id: 'grand-seal',
+    legalName: 'Grand Seal Building & Construction Materials L.L.C',
+    displayName: 'Grand Seal Building & Construction Materials L.L.C',
+    materials: 'PU foam',
+    groups: ['PU foam & insulation'],
+    website: 'https://grandseal.ae/',
+    alt: 'Grand Seal logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'srr-building-material',
+    legalName: 'S.R.R. Building Material Trading LLC',
+    displayName: 'S.R.R. Building Material Trading LLC',
+    materials: 'PU foam, protection board, coatings',
+    groups: ['PU foam & insulation', 'Coatings & polyurea'],
+    alt: 'S.R.R. Building Material Trading logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'gs-enterprises',
+    legalName: 'GS Enterprises FZ LLC',
+    displayName: 'GS Enterprises FZ LLC',
+    materials: 'Geotextile',
+    groups: ['Membranes & bitumen'],
+    alt: 'GS Enterprises logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'kanz-chemical',
+    legalName: 'Kanz Chemical Ind LLC',
+    displayName: 'Kanz Chemical Ind LLC',
+    materials: 'PU foam',
+    groups: ['PU foam & insulation'],
+    website: 'https://kanzme.com/',
+    alt: 'Kanz Chemical logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+  {
+    id: 'al-gurg-fosroc',
+    legalName: 'Al Gurg Fosroc LLC',
+    displayName: 'Al Gurg Fosroc',
+    materials: 'Cementitious coating & structural waterproofing systems',
+    groups: ['Coatings & polyurea', 'Grouts & sealants'],
+    logo: './mrg/suppliers/al-gurg-fosroc-logo.jpg',
+    alt: 'Al Gurg Fosroc logo',
+    permissionStatus: 'owned by MRG',
+    approvedToPublish: true,
+  },
+  {
+    id: 'matex',
+    legalName: 'Matex Construction Chemicals Manufacturing L.L.C',
+    displayName: 'Matex Construction Chemicals Manufacturing L.L.C',
+    materials: 'Cement and plaster materials',
+    groups: ['Grouts & sealants'],
+    website: 'https://matex-global.com/',
+    alt: 'Matex Construction Chemicals logo',
+    permissionStatus: 'unknown',
+    approvedToPublish: false,
+  },
+];
+
+export const ALL_SUPPLIERS: SupplierItem[] = [...MAIN_SUPPLIERS, ...OTHER_SUPPLIERS];
+
+export type OrganizationCategory =
+  | 'developers'
+  | 'contractors'
+  | 'consultants'
+  | 'government'
+  | 'commercial';
+
+export interface ProjectOrganization {
+  id: string;
+  name: string;
+  category: OrganizationCategory;
+  projectSearchQuery: string;
+  website?: string;
+  logo?: string;
+  alt: string;
+  needsLegalConfirmation?: boolean;
+  permissionStatus: 'owned by MRG' | 'permission received' | 'published terms allow' | 'unknown';
+  approvedToPublish: boolean;
+}
+
+export interface OrganizationGroupDef {
+  id: OrganizationCategory;
+  title: string;
+  shortLabel: string;
+  description: string;
+  accent: 'green' | 'blue' | 'amber';
+  items: ProjectOrganization[];
+}
+
+/**
+ * Organizations appearing on projects MRG has worked on.
+ * Permission gate: third-party logos and government emblems render ONLY when
+ * approvedToPublish === true (written permission recorded in assets-register.csv).
+ */
+export const ORGANIZATION_GROUPS: OrganizationGroupDef[] = [
+  {
+    id: 'developers',
+    title: 'Developers',
+    shortLabel: 'Developers',
+    description: 'Master developers and real estate owners across UAE communities.',
+    accent: 'green',
+    items: [
+      { id: 'emaar', name: 'Emaar Properties', category: 'developers', projectSearchQuery: 'emaar', website: 'https://www.emaar.com', logo: './mrg/clients/emaar-logo.jpg', alt: 'Emaar Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'damac', name: 'DAMAC Properties', category: 'developers', projectSearchQuery: 'damac', website: 'https://www.damacproperties.com', logo: './mrg/clients/damac-logo.jpg', alt: 'DAMAC Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dubai-holding', name: 'Dubai Holding', category: 'developers', projectSearchQuery: 'dubai holding', website: 'https://www.dubaiholding.com', alt: 'Dubai Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'sobha', name: 'Sobha Realty', category: 'developers', projectSearchQuery: 'sobha', website: 'https://sobharealty.com', alt: 'Sobha Realty logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'modon', name: 'Modon Holding', category: 'developers', projectSearchQuery: 'modon', website: 'https://www.modon.com', alt: 'Modon Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'nakheel', name: 'Nakheel', category: 'developers', projectSearchQuery: 'nakheel', website: 'https://www.nakheel.com', logo: './mrg/clients/nakheel-logo.jpg', alt: 'Nakheel logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'meraas', name: 'Meraas', category: 'developers', projectSearchQuery: 'meraas', website: 'https://www.dubaiholding.com', logo: './mrg/clients/meraas-logo.jpg', alt: 'Meraas logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dubai-properties', name: 'Dubai Properties', category: 'developers', projectSearchQuery: 'dubai properties', website: 'https://www.dubaiholding.com', logo: './mrg/clients/dubai-properties-logo.jpg', alt: 'Dubai Properties logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'aldar', name: 'Aldar', category: 'developers', projectSearchQuery: 'aldar', logo: './mrg/clients/aldar-logo.jpg', alt: 'Aldar logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'wasl', name: 'wasl', category: 'developers', projectSearchQuery: 'wasl', logo: './mrg/clients/wasl-logo.jpg', alt: 'wasl logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'meydan', name: 'Meydan', category: 'developers', projectSearchQuery: 'meydan', logo: './mrg/clients/meydan-logo.jpg', alt: 'Meydan logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'majid-al-futtaim', name: 'Majid Al Futtaim', category: 'developers', projectSearchQuery: 'majid', logo: './mrg/clients/majid-al-futtaim-logo.jpg', alt: 'Majid Al Futtaim logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-zahia', name: 'Al Zahia Sharjah', category: 'developers', projectSearchQuery: 'zahia', logo: './mrg/clients/al-zahia-sharjah-logo.jpg', alt: 'Al Zahia Sharjah logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-ghurair', name: 'Al Ghurair', category: 'developers', projectSearchQuery: 'ghurair', logo: './mrg/clients/al-ghurair-logo.jpg', alt: 'Al Ghurair logo', permissionStatus: 'unknown', approvedToPublish: false },
+    ],
+  },
+  {
+    id: 'contractors',
+    title: 'Main Contractors',
+    shortLabel: 'Contractors',
+    description: 'General and civil contractors with whom MRG has delivered specialist packages.',
+    accent: 'blue',
+    items: [
+      { id: 'ginco', name: 'Ginco General Contracting', category: 'contractors', projectSearchQuery: 'ginco', website: 'https://gccginco.ae/', alt: 'Ginco General Contracting logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'fibrex', name: 'Fibrex', category: 'contractors', projectSearchQuery: 'fibrex', website: 'https://fibrex.ae/', alt: 'Fibrex logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dutco', name: 'Dutco Construction', category: 'contractors', projectSearchQuery: 'dutco', website: 'https://www.dutcoconstruction.com/', alt: 'Dutco Construction logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-shafar-gc', name: 'Al Shafar General Contracting', category: 'contractors', projectSearchQuery: 'shafar', alt: 'Al Shafar General Contracting', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-shafar-nc', name: 'Al Shafar National Contracting', category: 'contractors', projectSearchQuery: 'shafar', alt: 'Al Shafar National Contracting', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'china-nuclear', name: 'China Nuclear', category: 'contractors', projectSearchQuery: 'china nuclear', alt: 'China Nuclear', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'shaanxi', name: 'Shaanxi', category: 'contractors', projectSearchQuery: 'shaanxi', alt: 'Shaanxi', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'kmh', name: 'KMH', category: 'contractors', projectSearchQuery: 'kmh', alt: 'KMH', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'unec', name: 'UNEC', category: 'contractors', projectSearchQuery: 'unec', website: 'https://unec.co/', alt: 'UNEC logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'laing-orourke', name: "Laing O'Rourke", category: 'contractors', projectSearchQuery: 'laing', website: 'https://www.laingorourke.com', alt: "Laing O'Rourke logo", permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-basti-muktha', name: 'Al Basti & Muktha (ABM)', category: 'contractors', projectSearchQuery: 'basti', website: 'https://www.abmgroup.ae', alt: 'Al Basti & Muktha logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-futtaim', name: 'Al-Futtaim', category: 'contractors', projectSearchQuery: 'futtaim', logo: './mrg/clients/al-futtaim-logo.jpg', alt: 'Al-Futtaim logo', permissionStatus: 'unknown', approvedToPublish: false },
+    ],
+  },
+  {
+    id: 'consultants',
+    title: 'Engineers & Consultants',
+    shortLabel: 'Consultants',
+    description: 'Architectural, structural, and project management consultancies.',
+    accent: 'amber',
+    items: [
+      { id: 'mirage', name: 'Mirage Leisure & Development', category: 'consultants', projectSearchQuery: 'mirage', website: 'https://www.mirageglobal.com', alt: 'Mirage Leisure & Development logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'bhns', name: 'BHNS', category: 'consultants', projectSearchQuery: 'bhns', alt: 'BHNS logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dar-consult', name: 'DAR Consult', category: 'consultants', projectSearchQuery: 'dar', alt: 'DAR Consult', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'x-architects', name: 'X Architects', category: 'consultants', projectSearchQuery: 'x architects', website: 'https://x-architects.com/', alt: 'X Architects logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'atkinsrealis', name: 'AtkinsRéalis', category: 'consultants', projectSearchQuery: 'atkins', website: 'https://www.atkinsrealis.com', alt: 'AtkinsRéalis logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'aecom', name: 'AECOM', category: 'consultants', projectSearchQuery: 'aecom', website: 'https://aecom.com', alt: 'AECOM logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'kling-consult', name: 'Kling Consult', category: 'consultants', projectSearchQuery: 'kling', website: 'https://www.klingconsult.com/', alt: 'Kling Consult logo', permissionStatus: 'unknown', approvedToPublish: false },
+    ],
+  },
+  {
+    id: 'government',
+    title: 'Government & Public Authorities',
+    shortLabel: 'Government',
+    description: 'Names listed in text only. No government emblem or authority logo is displayed without written permission.',
+    accent: 'green',
+    items: [
+      { id: 'dewa', name: 'DEWA (Dubai Electricity & Water Authority)', category: 'government', projectSearchQuery: 'dewa', logo: './mrg/clients/dewa-logo.jpg', alt: 'DEWA logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'sewa', name: 'SEWA (Sharjah Electricity & Water Authority)', category: 'government', projectSearchQuery: 'sewa', logo: './mrg/clients/sewa-logo.jpg', alt: 'SEWA logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dubai-municipality', name: 'Dubai Municipality', category: 'government', projectSearchQuery: 'municipality', logo: './mrg/clients/dubai-municipality-logo.jpg', alt: 'Dubai Municipality logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'sheikh-zayed-housing', name: 'Sheikh Zayed Housing Programme', category: 'government', projectSearchQuery: 'zayed', logo: './mrg/clients/sheikh-zayed-housing-programme-logo.jpg', alt: 'Sheikh Zayed Housing Programme logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'ministry-public-works', name: 'Ministry of Public Works (UAE)', category: 'government', projectSearchQuery: 'public works', logo: './mrg/clients/ministry-of-public-works-uae-logo.jpg', alt: 'Ministry of Public Works UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'ministry-infrastructure', name: 'Ministry of Infrastructure Development (UAE)', category: 'government', projectSearchQuery: 'infrastructure', logo: './mrg/clients/ministry-of-infrastructure-development-logo.jpg', alt: 'Ministry of Infrastructure Development UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'ministry-interior', name: 'Ministry of Interior (UAE)', category: 'government', projectSearchQuery: 'interior', logo: './mrg/clients/ministry-of-interior-uae-logo.jpg', alt: 'Ministry of Interior UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'ministry-presidential-affairs', name: 'Ministry of Presidential Affairs (UAE)', category: 'government', projectSearchQuery: 'presidential', logo: './mrg/clients/ministry-of-presidential-affairs-logo.jpg', alt: 'Ministry of Presidential Affairs UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dubai-courts', name: 'Dubai Courts', category: 'government', projectSearchQuery: 'courts', logo: './mrg/clients/dubai-courts-logo.jpg', alt: 'Dubai Courts logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'awqaf', name: 'General Authority of Islamic Affairs & Endowments (Awqaf)', category: 'government', projectSearchQuery: 'awqaf', logo: './mrg/clients/awqaf-uae-logo.jpg', alt: 'Awqaf UAE logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'mbr-charity', name: 'Mohammed Bin Rashid Al Maktoum Humanitarian & Charity Est.', category: 'government', projectSearchQuery: 'charity', logo: './mrg/clients/mbr-humanitarian-charity-logo.jpg', alt: 'MBR Humanitarian & Charity Est. logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'hh-rulers-court', name: "H.H. The Ruler's Court (Dubai)", category: 'government', projectSearchQuery: 'ruler', logo: './mrg/clients/hh-rulers-court-dubai-logo.jpg', alt: "H.H. The Ruler's Court Dubai logo", permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'crown-prince-office', name: 'The Office of H.H. The Crown Prince of Dubai', category: 'government', projectSearchQuery: 'crown prince', logo: './mrg/clients/crown-prince-of-dubai-office-logo.jpg', alt: 'Office of H.H. The Crown Prince of Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'sharjah-holding', name: 'Sharjah Holding', category: 'government', projectSearchQuery: 'sharjah', logo: './mrg/clients/sharjah-holding-logo.jpg', alt: 'Sharjah Holding logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'shurooq', name: 'SHUROOQ (Sharjah Investment & Development Authority)', category: 'government', projectSearchQuery: 'shurooq', logo: './mrg/clients/shurooq-logo.jpg', alt: 'SHUROOQ logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'dso', name: 'Dubai Silicon Oasis Authority', category: 'government', projectSearchQuery: 'silicon oasis', logo: './mrg/clients/dubai-silicon-oasis-logo.jpg', alt: 'Dubai Silicon Oasis Authority logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'trakhees', name: 'Trakhees', category: 'government', projectSearchQuery: 'trakhees', logo: './mrg/clients/trakhees-logo.jpg', alt: 'Trakhees logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'jafza', name: 'Jafza (Jebel Ali Free Zone)', category: 'government', projectSearchQuery: 'jafza', logo: './mrg/clients/jafza-logo.jpg', alt: 'Jafza logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'adnoc', name: 'ADNOC', category: 'government', projectSearchQuery: 'adnoc', logo: './mrg/clients/adnoc-logo.jpg', alt: 'ADNOC logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'eo-office', name: 'EO (The Executive Office)', category: 'government', projectSearchQuery: 'executive', logo: './mrg/clients/eo-executive-office-logo.jpg', alt: 'EO logo', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+    ],
+  },
+  {
+    id: 'commercial',
+    title: 'Commercial, Hospitality & Retail',
+    shortLabel: 'Commercial & Retail',
+    description: 'Brands and facilities listed from legacy project references (text only pending permission).',
+    accent: 'blue',
+    items: [
+      { id: 'amity-university', name: 'Amity University Dubai', category: 'commercial', projectSearchQuery: 'amity', logo: './mrg/clients/amity-university-dubai-logo.jpg', alt: 'Amity University Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'palazzo-versace', name: 'Palazzo Versace Dubai', category: 'commercial', projectSearchQuery: 'versace', logo: './mrg/clients/palazzo-versace-dubai-logo.jpg', alt: 'Palazzo Versace Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'grand-hyatt', name: 'Grand Hyatt Dubai', category: 'commercial', projectSearchQuery: 'hyatt', logo: './mrg/clients/grand-hyatt-dubai-logo.jpg', alt: 'Grand Hyatt Dubai logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'fitness-first', name: 'Fitness First', category: 'commercial', projectSearchQuery: 'fitness first', logo: './mrg/clients/fitness-first-logo.jpg', alt: 'Fitness First logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-wahda-mall', name: 'Al Wahda Mall', category: 'commercial', projectSearchQuery: 'wahda', logo: './mrg/clients/al-wahda-mall-logo.jpg', alt: 'Al Wahda Mall logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'carrefour', name: 'Carrefour', category: 'commercial', projectSearchQuery: 'carrefour', logo: './mrg/clients/carrefour-logo.jpg', alt: 'Carrefour logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-ain-farms', name: 'Al Ain Farms', category: 'commercial', projectSearchQuery: 'al ain', logo: './mrg/clients/al-ain-farms-logo.jpg', alt: 'Al Ain Farms logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'mcdonalds', name: "McDonald's", category: 'commercial', projectSearchQuery: 'mcdonald', logo: './mrg/clients/mcdonalds-logo.jpg', alt: "McDonald's logo", permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'al-madina', name: 'Al Madina Hypermarket', category: 'commercial', projectSearchQuery: 'madina', logo: './mrg/clients/al-madina-hypermarket-logo.jpg', alt: 'Al Madina Hypermarket logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'gargash', name: 'Gargash Enterprises', category: 'commercial', projectSearchQuery: 'gargash', logo: './mrg/clients/gargash-enterprises-logo.jpg', alt: 'Gargash Enterprises logo', permissionStatus: 'unknown', approvedToPublish: false },
+      { id: 'gemini', name: 'Gemini (Building Trust)', category: 'commercial', projectSearchQuery: 'gemini', logo: './mrg/clients/gemini-building-trust-logo.jpg', alt: 'Gemini Building Trust logo', needsLegalConfirmation: true, permissionStatus: 'unknown', approvedToPublish: false },
+    ],
+  },
+];
+
+export interface FeaturedProjectItem {
+  id: string;
+  title: string;
+  organization: string;
+  scope: string;
+  detail: string;
+  location: string;
+  status: 'Completed' | 'Ongoing';
+  image: string;
+  imageAlt: string;
+  approvedToPublish: boolean;
+}
+
+/**
+ * Legacy featured portfolio entries from mrggroup.ae.
+ * Only files recorded as "owned by MRG" / approved_to_publish = yes display images.
+ * Remaining renders show clean text project cards until origin & permission are verified.
+ */
+export const FEATURED_PROJECTS: FeaturedProjectItem[] = [
   {
     id: 'dewa-szr',
     title: 'DEWA Building, Sheikh Zayed Road',
-    client: 'Dubai Electricity & Water Authority (DEWA)',
+    organization: 'Dubai Electricity & Water Authority (DEWA)',
     scope: 'SPRS & Joint Sealant Systems',
     detail: 'Utility-grade G+3 facility thermal roofing and distribution campus sealant protection delivered with Arch Group Consultant.',
     location: 'Dubai, UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectDewa,
-    imageAlt: 'Dubai Electricity and Water Authority (DEWA) headquarters building from MRG Group portfolio',
-  },
-  {
-    id: 'studio-city-hotel',
-    title: 'Studio City Hotel (B+G+9)',
-    client: 'Vice Versa Facilities Management LLC',
-    scope: 'GRS, Substructure & GRP Lining',
-    detail: 'Three coordinated packages covering foundation tanking, green roofing thermal assembly, and potable water tank GRP lining.',
-    location: 'Dubai Studio City',
-    image: MEDIA_ASSETS.projectHotel,
-    imageAlt: '3D architectural render of modern twin-tower hotel complex at twilight from MRG Group',
+    imageAlt: 'DEWA Building on Sheikh Zayed Road, Dubai',
+    approvedToPublish: true,
   },
   {
     id: 'amity-school-dubai',
     title: 'Amity School Dubai',
-    client: 'Educational Facility Package',
+    organization: 'Educational Facility Package',
     scope: 'Roof Waterproofing & Insulation',
     detail: 'Full institutional roof envelope and thermal protection system engineered for high-occupancy campus efficiency.',
     location: 'Dubai, UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectAmity,
-    imageAlt: 'Amity School Dubai exterior entrance facade from MRG Group portfolio',
+    imageAlt: 'Amity School Dubai exterior entrance facade',
+    approvedToPublish: true,
+  },
+  {
+    id: 'al-majaz-waterfront',
+    title: 'Al Majaz Waterfront Complex',
+    organization: 'Government of Sharjah · Directorate of Public Works',
+    scope: 'SPRS Thermal Roofing',
+    detail: 'Envelope waterproofing and thermal insulation across 9 buildings, 6 kiosks, 2 public facilities, and play areas.',
+    location: 'Sharjah, UAE',
+    status: 'Completed',
+    image: MEDIA_ASSETS.projectMajaz,
+    imageAlt: 'Al Majaz Waterfront Complex night architectural view',
+    approvedToPublish: true,
+  },
+  {
+    id: 'studio-city-hotel',
+    title: 'Studio City Hotel (B+G+9)',
+    organization: 'Vice Versa Facilities Management LLC',
+    scope: 'GRS, Substructure & GRP Lining',
+    detail: 'Three coordinated packages covering foundation tanking, green roofing thermal assembly, and potable water tank GRP lining.',
+    location: 'Dubai Studio City',
+    status: 'Completed',
+    image: MEDIA_ASSETS.projectHotel,
+    imageAlt: 'Studio City Hotel complex exterior architectural view',
+    approvedToPublish: true,
   },
   {
     id: 'waterfront-golf-community',
     title: 'Waterfront & Golf Residences',
-    client: 'Master Community Development',
+    organization: 'Master Community Development',
     scope: 'GRS, Podium & Fountain Tanking',
     detail: 'Coordinated podium deck waterproofing, rooftop thermal assemblies, and decorative water feature membranes.',
     location: 'Dubai, UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectWaterfrontGolf,
-    imageAlt: '3D architectural render of waterfront residential buildings beside golf course and fountains',
+    imageAlt: 'Waterfront and golf residential community development',
+    approvedToPublish: true,
   },
   {
-    id: 'damac-towers',
+    id: 'multi-storey-towers',
     title: 'Multi-Storey Residential Towers',
-    client: 'Commercial High-Rise Package',
+    organization: 'Commercial High-Rise Package',
     scope: 'Substructure & Roof Systems',
     detail: 'Multi-layer below-ground tanking, podium insulation, and wet area sealing across twin high-rise residential towers.',
     location: 'Dubai, UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectTowers,
-    imageAlt: '3D architectural render of twin modern residential towers with glass facades',
+    imageAlt: 'Twin modern multi-storey residential towers',
+    approvedToPublish: true,
   },
   {
     id: 'podium-apartments',
     title: 'Twin-Block Podium Residences',
-    client: 'Residential Development',
+    organization: 'Residential Development',
     scope: 'Podium, Pool & GRS Roofing',
     detail: 'Integrated landscaped podium waterproofing, swimming pool tanking, and flat roof thermal insulation.',
     location: 'Dubai, UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectPodium,
-    imageAlt: '3D render of twin contemporary residential blocks sharing a landscaped podium pool deck',
+    imageAlt: 'Twin-block residential buildings with landscaped podium pool deck',
+    approvedToPublish: true,
   },
   {
     id: 'luxury-villa-pool',
     title: 'Private Villa & Swimming Pool',
-    client: 'Private Residential Client',
+    organization: 'Private Residential Development',
     scope: 'SPRS, Wet Area & Pool Sealing',
     detail: 'Turnkey residence roof insulation, bathroom moisture protection, and positive-pressure pool tanking.',
     location: 'Emirates Hills, Dubai',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectLuxuryVilla,
-    imageAlt: '3D render of contemporary luxury villa with private swimming pool and landscaped terrace',
+    imageAlt: 'Contemporary luxury villa with private swimming pool',
+    approvedToPublish: true,
   },
   {
     id: 'townhouse-cluster',
     title: 'Master-Planned Townhouse Community',
-    client: 'Residential Housing Program',
+    organization: 'Residential Housing Program',
     scope: 'SPRS & Wet Area Packages',
     detail: 'Standardized, DCL-certified roof thermal insulation and wet area waterproofing across multi-unit townhouse clusters.',
     location: 'UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectTownhouses,
-    imageAlt: '3D architectural render of desert-toned townhouse residential street lined with palms',
+    imageAlt: 'Master-planned residential townhouse community street',
+    approvedToPublish: true,
   },
   {
     id: 'radial-campus',
     title: 'Institutional Domed Campus',
-    client: 'Civic & Institutional Sector',
+    organization: 'Civic & Institutional Sector',
     scope: 'Full Roof Envelope & Sealants',
     detail: 'Complex curved-roof and radial slab waterproofing engineered for long-span civic and institutional buildings.',
     location: 'UAE',
+    status: 'Completed',
     image: MEDIA_ASSETS.projectCampus,
-    imageAlt: 'Aerial 3D architectural model of radial domed institutional campus surrounded by parking and greenery',
+    imageAlt: 'Aerial view of radial domed institutional campus',
+    approvedToPublish: true,
   },
-] as const;
+];
+
+export interface DeveloperProjectCard {
+  id: string;
+  name: string;
+  developer: string;
+  location: string;
+  system: string;
+  status: 'Ongoing / Recent' | 'Completed';
+  officialSource?: string;
+  approvedToPublish: false;
+}
+
+/**
+ * Part 3 developer projects displayed as clean text cards until MRG site photos
+ * or written developer image permissions are supplied.
+ */
+export const DEVELOPER_PROJECTS: DeveloperProjectCard[] = [
+  { id: 'clearpoint', name: 'Clearpoint', developer: 'Emaar Properties', location: 'Rashid Yachts & Marina, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com/en/properties/clearpoint', approvedToPublish: false },
+  { id: 'ocean-point', name: 'Ocean Point', developer: 'Emaar Properties', location: 'Rashid Yachts & Marina, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com/en/properties/ocean-point', approvedToPublish: false },
+  { id: 'address-villas-tierra', name: 'Address Villas Tierra', developer: 'Emaar Properties', location: 'The Oasis, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'palmiera-2', name: 'Palmiera 2', developer: 'Emaar Properties', location: 'The Oasis, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'palmiera-community-centre', name: 'Palmiera Community Centre', developer: 'Emaar Properties', location: 'The Oasis, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'golf-lane', name: 'Golf Lane', developer: 'Emaar Properties', location: 'Emaar South, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'fairway-villas-3', name: 'Fairway Villas 3', developer: 'Emaar Properties', location: 'Emaar South, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'golf-villas', name: 'Golf Villas', developer: 'Emaar Properties', location: 'Dubai Hills Estate, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'sidra-1-2', name: 'Sidra 1 and 2', developer: 'Emaar Properties', location: 'Dubai Hills Estate, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Completed', officialSource: 'https://www.emaar.com', approvedToPublish: false },
+  { id: 'palm-jebel-ali', name: 'Palm Jebel Ali', developer: 'Nakheel / Dubai Holding', location: 'Dubai, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.nakheel.com', approvedToPublish: false },
+  { id: 'damac-islands-maldives', name: 'DAMAC Islands (Maldives)', developer: 'DAMAC Properties', location: 'Dubai, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.damacproperties.com', approvedToPublish: false },
+  { id: 'damac-lagoons', name: 'DAMAC Lagoons (Monte Carlo, Ibiza)', developer: 'DAMAC Properties', location: 'Dubai, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.damacproperties.com', approvedToPublish: false },
+  { id: 'damac-riverside', name: 'DAMAC Riverside', developer: 'DAMAC Properties', location: 'Dubai, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.damacproperties.com', approvedToPublish: false },
+  { id: 'al-hudayriyat-island', name: 'Al Hudayriyat Island', developer: 'Modon Holding', location: 'Abu Dhabi, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://www.modon.com', approvedToPublish: false },
+  { id: 'sobha-mall', name: 'Sobha Mall', developer: 'Sobha Realty', location: 'Dubai, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://sobharealty.com', approvedToPublish: false },
+  { id: 'sobha-hartland', name: 'Sobha Hartland', developer: 'Sobha Realty', location: 'Mohammed Bin Rashid City, Dubai', system: 'Waterproofing & insulation package (confirm scope)', status: 'Completed', officialSource: 'https://sobharealty.com', approvedToPublish: false },
+  { id: 'khazna-qaj01', name: 'Khazna Data Centre QAJ01', developer: 'Khazna Data Centers', location: 'UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Ongoing / Recent', officialSource: 'https://khaznadatacenters.com', approvedToPublish: false },
+  { id: 'expo-2020-pavilions', name: 'Expo 2020 Pavilions', developer: 'Expo City Dubai', location: 'Dubai South, UAE', system: 'Waterproofing & insulation package (confirm scope)', status: 'Completed', officialSource: 'https://www.expocitydubai.com', approvedToPublish: false },
+];
 
 export const SECTORS = [
   'Commercial',

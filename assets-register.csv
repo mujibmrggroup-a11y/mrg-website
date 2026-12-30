@@ -1,0 +1,142 @@
+file,company_or_project,type,source_url,date_downloaded,usage_terms,permission_status,permission_contact,approved_to_publish
+public/mrg/logo_mrg_transparent.png,MRG Group (Mohd Rashid Ghalban Insulation Works L.L.C.),logo,https://www.mrggroup.ae/images/logo_mrg.png,2026-12-30,First-party company logo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/logo_mrg.png,MRG Group (Mohd Rashid Ghalban Insulation Works L.L.C.),logo,https://www.mrggroup.ae/images/logo_mrg.png,2026-12-30,First-party company logo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/b10.jpg,MRG Group Hero Skyline Backdrop,project_photo,https://www.mrggroup.ae/siteimg/b10.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_grs.jpg,MRG Group Roof Waterproofing & GRS 3D Diagram,system_diagram,https://www.mrggroup.ae/siteimg/services/GRS.jpg,2026-12-30,First-party 3D system cutaway owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/grs6.jpg,MRG Group GRS Layer Diagram,system_diagram,https://www.mrggroup.ae/siteimg/services/final_service/grs6.jpg,2026-12-30,First-party 3D diagram owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/grs7.jpg,MRG Group Thermal Roof Assembly Diagram,system_diagram,https://www.mrggroup.ae/siteimg/services/final_service/grs7.jpg,2026-12-30,First-party 3D diagram owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_stw.jpg,MRG Group Substructure Waterproofing,site_photo,https://www.mrggroup.ae/siteimg/services/stw.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/ssw3.jpg,MRG Group Substructure Foundation Detailing,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/ssw3.png,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_fwp.jpg,MRG Group Industrial Flooring System,site_photo,https://www.mrggroup.ae/siteimg/services/fwp.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/epoxy.jpg,MRG Group Self-Leveling Epoxy Flooring,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/epoxy.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/epoxy8.jpg,MRG Group Industrial Warehouse Flooring,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/epoxy8.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_wetarea.jpg,MRG Group Wet Area 3D Diagram,system_diagram,https://www.mrggroup.ae/siteimg/services/wetarea.jpg,2026-12-30,First-party 3D cutaway owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/waw1.jpg,MRG Group Wet Area Application,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/waw1.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/waw3.jpg,MRG Group Wet Area Flood-Test Ready,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/waw3.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_icr.jpg,MRG Group Crack Injection 3D Diagram,system_diagram,https://www.mrggroup.ae/siteimg/services/icr.jpg,2026-12-30,First-party 3D cutaway owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/fc.jpg,MRG Group Foam Concrete Pour,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/fc.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/fc1.jpg,MRG Group Foam Concrete Levelled Slab,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/fc1.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/grp1.jpg,MRG Group GRP Tank Lining Interior,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/grp1.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/grp3.jpg,MRG Group GRP Lamination Works,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/grp3.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/srv_wtsp.jpg,MRG Group Swimming Pool Spray Waterproofing,site_photo,https://www.mrggroup.ae/siteimg/services/wtsp.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/spw7.jpg,MRG Group Swimming Pool Wall Coating,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/spw7.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/spw8.jpg,MRG Group Swimming Pool Completed Shell,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/spw8.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/puc1.jpg,MRG Group Polyurea Spray Application,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/puc1.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/puc4.jpg,MRG Group Polyurea Membrane Finish,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/puc4.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/eifs4.jpg,MRG Group EIFS Insulation Boards,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/eifs4.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/eifs1.jpg,MRG Group EIFS Exterior Finish,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/eifs1.jpeg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/mrw10.jpg,MRG Group Metal Roof Waterproofing,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/mrw10.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/services/mrw8z.jpg,MRG Group Metal Roof Elastomeric Coating,site_photo,https://www.mrggroup.ae/siteimg/services/final_service/mrw8z.jpg,2026-12-30,First-party site photo owned by MRG Group,owned by MRG,info@mrggroup.ae,yes
+public/mrg/sectors/commercial1.jpg,MRG Group Commercial Sector Photo (Amity School Dubai),project_photo,https://www.mrggroup.ae/siteimg/services/commercial1.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/sectors/government1.jpg,MRG Group Government Sector Photo (DEWA Facility),project_photo,https://www.mrggroup.ae/siteimg/services/government1.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/sectors/townhouses.jpg,MRG Group Townhouses Sector Photo,project_photo,https://www.mrggroup.ae/siteimg/services/townhouses.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/proj_ak3.jpg,Al Majaz Waterfront Complex,project_photo,https://www.mrggroup.ae/siteimg/project/ak3.jpg,2026-12-30,Published on MRG Group own website - confirm copyright before external print,unknown,Owner to verify origin,no
+public/mrg/proj_p7.jpg,DEWA Building Sheikh Zayed Road,project_photo,https://www.mrggroup.ae/siteimg/project/p7.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/proj_p12.jpg,Studio City Hotel (B+G+9),project_photo,https://www.mrggroup.ae/siteimg/project/p12.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/proj_p11.jpg,Amity School Dubai,project_photo,https://www.mrggroup.ae/siteimg/project/p11.jpg,2026-12-30,Published on MRG Group own website,owned by MRG,info@mrggroup.ae,yes
+public/mrg/proj_ak2.jpg,Twin-Block Podium Residences,project_photo,https://www.mrggroup.ae/siteimg/project/ak2.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/projects/ak4.jpg,Waterfront & Golf Residences,project_photo,https://www.mrggroup.ae/siteimg/project/ak4.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/projects/p5.jpg,Multi-Storey Residential Towers (DAMAC visible),project_photo,https://www.mrggroup.ae/siteimg/project/p5.jpg,2026-12-30,Third-party developer branding visible - requires DAMAC permission,unknown,DAMAC Properties Media Centre,no
+public/mrg/projects/p9.jpg,Private Villa & Swimming Pool,project_photo,https://www.mrggroup.ae/siteimg/project/p9.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/projects/p17.jpg,Master-Planned Townhouse Community,project_photo,https://www.mrggroup.ae/siteimg/project/p17.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/projects/p18.jpg,Institutional Domed Campus,project_photo,https://www.mrggroup.ae/siteimg/project/p18.jpg,2026-12-30,Published on MRG Group own website - confirm render origin,unknown,Owner to verify origin,no
+public/mrg/suppliers/awazel-logo.jpg,Awazel International Co LLC,supplier_logo,https://www.awazel.com,2026-12-30,Trademarked logo - written permission required,unknown,Awazel International Co LLC,no
+public/mrg/suppliers/sika-logo.jpg,Sika UAE LLC,supplier_logo,https://gcc.sika.com,2026-12-30,Trademarked logo - written permission required,unknown,Sika UAE LLC,no
+public/mrg/suppliers/al-gurg-fosroc-logo.jpg,Al Gurg Fosroc LLC,supplier_logo,https://algurgfosroc.com,2026-12-30,Trademarked logo - written permission required,unknown,Al Gurg Fosroc LLC,no
+(pending SVG),Bitumat Company Limited Dubai Branch,supplier_logo,https://www.bitumat.com,,Trademarked logo - written permission and official file required,unknown,Bitumat Company Limited Dubai Branch,no
+(pending SVG),Sheridan Specialized Building Products L.L.C,supplier_logo,https://sheridanuae.com,,Trademarked logo - written permission and official file required,unknown,Sheridan Specialized Building Products L.L.C,no
+(pending SVG),Soprema for Manufacturing Materials,supplier_logo,https://soprema.com,,Trademarked logo - written permission and official file required,unknown,Soprema for Manufacturing Materials,no
+(pending SVG),Sodamco S.A.L Abu Dhabi (Weber),supplier_logo,https://www.middleeast.weber,,Trademarked logo - written permission and official file required,unknown,Sodamco S.A.L Abu Dhabi,no
+(pending SVG),Emirates Extruded Polystyrene L.L.C (EEP),supplier_logo,https://www.eepdubai.com/,,Trademarked logo - written permission and official file required,unknown,Emirates Extruded Polystyrene L.L.C,no
+(pending SVG),Petrozo Energy L.L.C,supplier_logo,https://www.petrozoenergy.com,,Trademarked logo - written permission and official file required,unknown,Petrozo Energy L.L.C,no
+(pending SVG),Berger Paints Emirates Ltd Co (Asian Paints Berger),supplier_logo,https://www.asianpaints.com/content/uae/en/home/about-us.html,,Trademarked logo - written permission and official file required,unknown,Berger Paints Emirates Ltd Co,no
+(pending SVG),Duproof L.L.C,supplier_logo,https://www.duproof.ae,,Trademarked logo - written permission and official file required,unknown,Duproof L.L.C,no
+(pending SVG),JK Cement Work (Fujairah) FZC,supplier_logo,https://www.jkcementuae.com,,Trademarked logo - written permission and official file required,unknown,JK Cement Work (Fujairah) FZC,no
+(pending SVG),Synuthane Building Materials L.L.C,supplier_logo,https://synuthanebuildingmaterials.com/,,Trademarked logo - written permission and official file required,unknown,Synuthane Building Materials L.L.C,no
+(pending SVG),Grand Seal Building & Construction Materials L.L.C,supplier_logo,https://grandseal.ae/,,Trademarked logo - optional text listing unless permission received,unknown,Grand Seal Building & Construction Materials L.L.C,no
+(pending confirmation),S.R.R. Building Material Trading LLC,supplier_logo,,,Official website unconfirmed - text listing only,unknown,S.R.R. Building Material Trading LLC,no
+(pending confirmation),GS Enterprises FZ LLC,supplier_logo,,,Official website unconfirmed - text listing only,unknown,GS Enterprises FZ LLC,no
+(pending SVG),Kanz Chemical Ind LLC,supplier_logo,https://kanzme.com/,,Trademarked logo - optional text listing unless permission received,unknown,Kanz Chemical Ind LLC,no
+(pending SVG),Matex Construction Chemicals Manufacturing L.L.C,supplier_logo,https://matex-global.com/,,Trademarked logo - optional text listing unless permission received,unknown,Matex Construction Chemicals Manufacturing L.L.C,no
+public/mrg/clients/sheikh-zayed-housing-programme-logo.jpg,Sheikh Zayed Housing Programme,government_logo,https://www.mrggroup.ae/images/clients/1g.jpg,2026-12-30,Government emblem - written permission required,unknown,Sheikh Zayed Housing Programme,no
+public/mrg/clients/ministry-of-public-works-uae-logo.jpg,Ministry of Public Works (UAE),government_logo,https://www.mrggroup.ae/images/clients/2g.jpg,2026-12-30,UAE federal emblem - written permission required,unknown,Ministry of Public Works / MOEI,no
+public/mrg/clients/dewa-logo.jpg,DEWA (Dubai Electricity & Water Authority),government_logo,https://www.mrggroup.ae/images/clients/3g.jpg,2026-12-30,Government utility logo - written permission required,unknown,DEWA Corporate Communications,no
+public/mrg/clients/dubai-courts-logo.jpg,Dubai Courts,government_logo,https://www.mrggroup.ae/images/clients/4g.jpg,2026-12-30,Government emblem - written permission required,unknown,Dubai Courts,no
+public/mrg/clients/mbr-humanitarian-charity-logo.jpg,Mohammed Bin Rashid Al Maktoum Humanitarian & Charity Est.,government_logo,https://www.mrggroup.ae/images/clients/5g.jpg,2026-12-30,Government/charity logo - written permission required,unknown,MBR Humanitarian & Charity Est.,no
+public/mrg/clients/ministry-of-presidential-affairs-logo.jpg,Ministry of Presidential Affairs (UAE),government_logo,https://www.mrggroup.ae/images/clients/6g.jpg,2026-12-30,UAE federal emblem - written permission required,unknown,Ministry of Presidential Affairs,no
+public/mrg/clients/dubai-municipality-logo.jpg,Dubai Municipality,government_logo,https://www.mrggroup.ae/images/clients/7g.jpg,2026-12-30,Government logo (legacy file also cropped typo) - written permission required,unknown,Dubai Municipality,no
+public/mrg/clients/awqaf-uae-logo.jpg,General Authority of Islamic Affairs & Endowments (Awqaf),government_logo,https://www.mrggroup.ae/images/clients/8g.jpg,2026-12-30,Government emblem - written permission required,unknown,Awqaf UAE,no
+public/mrg/clients/hh-rulers-court-dubai-logo.jpg,H.H. The Ruler's Court (Dubai),government_logo,https://www.mrggroup.ae/images/clients/9g.jpg,2026-12-30,Government emblem - written permission required,unknown,H.H. The Ruler's Court Dubai,no
+public/mrg/clients/ministry-of-infrastructure-development-logo.jpg,Ministry of Infrastructure Development (UAE),government_logo,https://www.mrggroup.ae/images/clients/10g.jpg,2026-12-30,UAE federal emblem - written permission required,unknown,Ministry of Energy & Infrastructure,no
+public/mrg/clients/ministry-of-interior-uae-logo.jpg,Ministry of Interior (UAE),government_logo,https://www.mrggroup.ae/images/clients/11g.jpg,2026-12-30,UAE federal emblem - written permission required,unknown,Ministry of Interior UAE,no
+public/mrg/clients/sharjah-holding-logo.jpg,Sharjah Holding,government_logo,https://www.mrggroup.ae/images/clients/13g.jpg,2026-12-30,Semi-government logo - written permission required,unknown,Sharjah Holding,no
+public/mrg/clients/sewa-logo.jpg,SEWA (Sharjah Electricity & Water Authority),government_logo,https://www.mrggroup.ae/images/clients/14g.jpg,2026-12-30,Government utility emblem - written permission required,unknown,SEWA Corporate Communications,no
+public/mrg/clients/crown-prince-of-dubai-office-logo.jpg,The Office of H.H. The Crown Prince of Dubai,government_logo,https://www.mrggroup.ae/images/clients/15g.jpg,2026-12-30,Government emblem - written permission required,unknown,The Office of H.H. The Crown Prince of Dubai,no
+public/mrg/clients/shurooq-logo.jpg,SHUROOQ (Sharjah Investment & Development Authority),government_logo,https://www.mrggroup.ae/images/clients/33p.jpg,2026-12-30,Government authority logo - written permission required,unknown,SHUROOQ,no
+public/mrg/clients/dubai-silicon-oasis-logo.jpg,Dubai Silicon Oasis Authority,government_logo,https://www.mrggroup.ae/images/clients/35p.jpg,2026-12-30,Government authority logo - written permission required,unknown,Dubai Silicon Oasis Authority,no
+public/mrg/clients/trakhees-logo.jpg,Trakhees,government_logo,https://www.mrggroup.ae/images/clients/39p.jpg,2026-12-30,Government regulatory logo - written permission required,unknown,Trakhees,no
+public/mrg/clients/jafza-logo.jpg,Jafza (Jebel Ali Free Zone),government_logo,https://www.mrggroup.ae/images/clients/44p.jpg,2026-12-30,Semi-government authority logo - written permission required,unknown,Jafza / DP World,no
+public/mrg/clients/adnoc-logo.jpg,ADNOC,government_logo,https://www.mrggroup.ae/images/clients/16p.jpg,2026-12-30,State-owned energy logo - written permission required,unknown,ADNOC,no
+public/mrg/clients/eo-executive-office-logo.jpg,EO (The Executive Office - confirm exact entity),government_logo,https://www.mrggroup.ae/images/clients/45p.jpg,2026-12-30,Needs legal entity confirmation and written permission,unknown,Owner to confirm entity,no
+public/mrg/clients/emaar-logo.jpg,Emaar Properties,developer_logo,https://www.emaar.com,2026-12-30,Legacy logo file - written permission and current official SVG required,unknown,Emaar Corporate Communications,no
+public/mrg/clients/damac-logo.jpg,DAMAC Properties,developer_logo,https://www.damacproperties.com,2026-12-30,Written permission and current official SVG required,unknown,DAMAC Properties Media Centre,no
+public/mrg/clients/nakheel-logo.jpg,Nakheel,developer_logo,https://www.nakheel.com,2026-12-30,Legacy logo file - written permission and current official SVG required,unknown,Nakheel / Dubai Holding,no
+public/mrg/clients/meraas-logo.jpg,Meraas,developer_logo,https://www.dubaiholding.com,2026-12-30,Written permission and current official SVG required,unknown,Meraas / Dubai Holding,no
+public/mrg/clients/dubai-properties-logo.jpg,Dubai Properties,developer_logo,https://www.dubaiholding.com,2026-12-30,Written permission and current official SVG required,unknown,Dubai Properties / Dubai Holding,no
+public/mrg/clients/aldar-logo.jpg,Aldar,developer_logo,https://www.mrggroup.ae/images/clients/32p.jpg,2026-12-30,Written permission and current official SVG required,unknown,Aldar Properties,no
+public/mrg/clients/wasl-logo.jpg,wasl,developer_logo,https://www.mrggroup.ae/images/clients/29p.jpg,2026-12-30,Written permission and current official SVG required,unknown,wasl Asset Management,no
+public/mrg/clients/meydan-logo.jpg,Meydan,developer_logo,https://www.mrggroup.ae/images/clients/46p.jpg,2026-12-30,Written permission and current official SVG required,unknown,Meydan / Dubai Holding,no
+public/mrg/clients/majid-al-futtaim-logo.jpg,Majid Al Futtaim,developer_logo,https://www.mrggroup.ae/images/clients/30p.jpg,2026-12-30,Written permission required,unknown,Majid Al Futtaim,no
+public/mrg/clients/al-zahia-sharjah-logo.jpg,Al Zahia Sharjah,developer_logo,https://www.mrggroup.ae/images/clients/36p.jpg,2026-12-30,Written permission required,unknown,Al Zahia Sharjah,no
+public/mrg/clients/al-futtaim-logo.jpg,Al-Futtaim,contractor_logo,https://www.mrggroup.ae/images/clients/38p.jpg,2026-12-30,Written permission required,unknown,Al-Futtaim Group,no
+public/mrg/clients/al-ghurair-logo.jpg,Al Ghurair,developer_logo,https://www.mrggroup.ae/images/clients/22p.jpg,2026-12-30,Written permission required,unknown,Al Ghurair,no
+public/mrg/clients/gargash-enterprises-logo.jpg,Gargash Enterprises,private_logo,https://www.mrggroup.ae/images/clients/17p.jpg,2026-12-30,Written permission required,unknown,Gargash Enterprises,no
+public/mrg/clients/amity-university-dubai-logo.jpg,Amity University Dubai,private_logo,https://www.mrggroup.ae/images/clients/18p.jpg,2026-12-30,Written permission required,unknown,Amity University Dubai,no
+public/mrg/clients/palazzo-versace-dubai-logo.jpg,Palazzo Versace Dubai,private_logo,https://www.mrggroup.ae/images/clients/19p.jpg,2026-12-30,Written permission required,unknown,Palazzo Versace Dubai,no
+public/mrg/clients/fitness-first-logo.jpg,Fitness First,private_logo,https://www.mrggroup.ae/images/clients/20p.jpg,2026-12-30,Written permission required,unknown,Fitness First Middle East,no
+public/mrg/clients/al-wahda-mall-logo.jpg,Al Wahda Mall,private_logo,https://www.mrggroup.ae/images/clients/21p.jpg,2026-12-30,Written permission required,unknown,Al Wahda Mall,no
+public/mrg/clients/carrefour-logo.jpg,Carrefour,private_logo,https://www.mrggroup.ae/images/clients/23p.jpg,2026-12-30,Written permission required,unknown,Carrefour / Majid Al Futtaim,no
+public/mrg/clients/al-ain-farms-logo.jpg,Al Ain Farms,private_logo,https://www.mrggroup.ae/images/clients/24p.jpg,2026-12-30,Written permission required,unknown,Al Ain Farms,no
+public/mrg/clients/grand-hyatt-dubai-logo.jpg,Grand Hyatt Dubai,private_logo,https://www.mrggroup.ae/images/clients/25p.jpg,2026-12-30,Written permission required,unknown,Grand Hyatt Dubai,no
+public/mrg/clients/mcdonalds-logo.jpg,McDonald's,private_logo,https://www.mrggroup.ae/images/clients/27p.jpg,2026-12-30,Written permission required,unknown,McDonald's UAE,no
+public/mrg/clients/al-madina-hypermarket-logo.jpg,Al Madina Hypermarket,private_logo,https://www.mrggroup.ae/images/clients/28p.jpg,2026-12-30,Written permission required,unknown,Al Madina Group,no
+public/mrg/clients/gemini-building-trust-logo.jpg,Gemini (Building Trust - confirm exact entity),private_logo,https://www.mrggroup.ae/images/clients/34p.jpg,2026-12-30,Needs legal entity confirmation and written permission,unknown,Owner to confirm entity,no
+(pending SVG),Dubai Holding,developer_logo,https://www.dubaiholding.com,,Written permission and official SVG required,unknown,Dubai Holding,no
+(pending SVG),Sobha Realty,developer_logo,https://sobharealty.com,,Written permission and official SVG required,unknown,Sobha Realty,no
+(pending SVG),Modon Holding,developer_logo,https://www.modon.com,,Written permission and official SVG required,unknown,Modon Holding,no
+(pending SVG),Ginco General Contracting,contractor_logo,https://gccginco.ae/,,Written permission and official SVG required,unknown,Ginco General Contracting,no
+(pending SVG),Fibrex,contractor_logo,https://fibrex.ae/,,Written permission and official SVG required,unknown,Fibrex Group,no
+(pending SVG),Dutco Construction,contractor_logo,https://www.dutcoconstruction.com/,,Written permission and official SVG required,unknown,Dutco Construction,no
+(pending confirmation),Al Shafar General Contracting,contractor_logo,,,Confirm exact legal entity on contract before adding logo,unknown,Owner to confirm entity,no
+(pending confirmation),Al Shafar National Contracting,contractor_logo,,,Confirm exact legal entity on contract before adding logo,unknown,Owner to confirm entity,no
+(pending confirmation),China Nuclear,contractor_logo,,,Ambiguous short name - confirm exact legal entity on contract,unknown,Owner to confirm entity,no
+(pending confirmation),Shaanxi,contractor_logo,,,Ambiguous short name - confirm exact legal entity on contract,unknown,Owner to confirm entity,no
+(pending confirmation),KMH,contractor_logo,,,Ambiguous short name - confirm exact legal entity on contract,unknown,Owner to confirm entity,no
+(pending SVG),UNEC (United Engineering Construction),contractor_logo,https://unec.co/,,Written permission and official SVG required,unknown,UNEC,no
+(pending SVG),Laing O'Rourke,contractor_logo,https://www.laingorourke.com,,Written permission and official SVG required,unknown,Laing O'Rourke,no
+(pending SVG),Al Basti & Muktha (ABM Group),contractor_logo,https://www.abmgroup.ae,,Written permission and official SVG required,unknown,ABM Group,no
+(pending SVG),Mirage Leisure & Development,consultant_logo,https://www.mirageglobal.com,,Written permission and official SVG required,unknown,Mirage Leisure & Development,no
+(pending SVG),BHNS,consultant_logo,http://www.bh-ns.com/,,Website intermittently unreachable - confirm active contact and logo,unknown,BHNS Engineering Consultants,no
+(pending confirmation),DAR Consult,consultant_logo,,,Ambiguous short name - confirm exact legal entity on contract,unknown,Owner to confirm entity,no
+(pending SVG),X Architects,consultant_logo,https://x-architects.com/,,Written permission and official SVG required,unknown,X Architects,no
+(pending SVG),AtkinsRéalis,consultant_logo,https://www.atkinsrealis.com,,Written permission and official SVG required,unknown,AtkinsRéalis,no
+(pending SVG),AECOM,consultant_logo,https://aecom.com,,Written permission and official SVG required,unknown,AECOM,no
+(pending SVG),Kling Consult,consultant_logo,https://www.klingconsult.com/,,Written permission and official SVG required,unknown,Kling Consult,no
+(text card),Clearpoint,project_photo,https://www.emaar.com/en/properties/clearpoint,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Ocean Point,project_photo,https://www.emaar.com/en/properties/ocean-point,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Address Villas Tierra (The Oasis),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Palmiera 2 (The Oasis),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Palmiera Community Centre (The Oasis),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Golf Lane (Emaar South),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Fairway Villas 3 (Emaar South),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Golf Villas (Dubai Hills Estate),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Sidra 1 and 2 (Dubai Hills Estate),project_photo,https://www.emaar.com,,Developer image requires permission - showing clean text card,unknown,Emaar Properties,no
+(text card),Palm Jebel Ali,project_photo,https://www.nakheel.com,,Developer image requires permission - showing clean text card,unknown,Nakheel / Dubai Holding,no
+(text card),DAMAC Islands (Maldives),project_photo,https://www.damacproperties.com,,Developer image requires permission - showing clean text card,unknown,DAMAC Properties,no
+(text card),DAMAC Lagoons (Monte Carlo / Ibiza),project_photo,https://www.damacproperties.com,,Developer image requires permission - showing clean text card,unknown,DAMAC Properties,no
+(text card),DAMAC Riverside,project_photo,https://www.damacproperties.com,,Developer image requires permission - showing clean text card,unknown,DAMAC Properties,no
+(text card),Al Hudayriyat Island,project_photo,https://www.modon.com,,Developer image requires permission - showing clean text card,unknown,Modon Holding,no
+(text card),Sobha Mall,project_photo,https://sobharealty.com,,Developer image requires permission - showing clean text card,unknown,Sobha Realty,no
+(text card),Sobha Hartland,project_photo,https://sobharealty.com,,Developer image requires permission - showing clean text card,unknown,Sobha Realty,no
+(text card),Khazna Data Centre QAJ01,project_photo,https://khaznadatacenters.com,,Use only published image with written permission - showing clean text card,unknown,Khazna Data Centers,no
+(text card),Expo 2020 Pavilions,project_photo,https://www.expocitydubai.com,,Media centre image requires permission - showing clean text card,unknown,Expo City Dubai,no

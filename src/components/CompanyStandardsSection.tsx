@@ -1,8 +1,8 @@
 import {
+  ALL_SUPPLIERS,
   AUTHORITY_APPROVALS,
   COMPANY_INFO,
   CORE_PILLARS,
-  MATERIAL_PARTNERS,
   MISSION_VISION,
   ORGANIZATION_STRUCTURE,
   SECTORS_WE_SERVE,
@@ -16,6 +16,10 @@ const PILLAR_ACCENT = {
   blue: { num: 'text-[#285C96]', border: 'hover:border-[#64A1E0]', bar: 'bg-[#4382C7]' },
   amber: { num: 'text-[#9B540E]', border: 'hover:border-[#DE8D2E]', bar: 'bg-[#C2701A]' },
 } as const;
+
+const DISPLAYED_SUPPLIERS = ALL_SUPPLIERS.filter(
+  (supplier) => supplier.approvedToPublish && Boolean(supplier.logo)
+);
 
 export function CompanyStandardsSection() {
   const reveal = useReveal<HTMLDivElement>();
@@ -342,35 +346,61 @@ export function CompanyStandardsSection() {
           </div>
         </div>
 
-        {/* Approved Material & System Partners elevated deck */}
-        <div className="mt-12 rounded-2xl border border-[#DCE3DE] bg-gradient-to-r from-white via-[#F6F9F5] to-white p-6 shadow-arch sm:p-8">
-          <div className="flex flex-col gap-1.5 sm:flex-row sm:items-baseline sm:justify-between">
-            <h3 className="font-display text-base font-bold text-[#132230]">
-              Approved Material &amp; System Partners
+        {/* Materials and systems we use — logo + details only (no outbound links) */}
+        <div
+          id="materials"
+          className="mt-12 scroll-mt-24 rounded-2xl border border-[#DCE3DE] bg-gradient-to-b from-white via-[#F9FBF9] to-white p-6 shadow-arch sm:p-8"
+        >
+          <div className="border-b border-[#E6ECE7] pb-5">
+            <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
+              Procurement &amp; Specifications
+            </p>
+            <h3 className="mt-1.5 font-display text-xl font-bold text-[#132230] sm:text-2xl">
+              Materials and systems we use
             </h3>
-            <p className="text-xs text-[#627688]">
-              Direct manufacturer alignment across waterproofing, insulation, and coatings
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#4A5E70]">
+              MRG installs waterproofing, insulation and coating materials from established
+              manufacturers and UAE suppliers, selected to match the project specification.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-7">
-            {MATERIAL_PARTNERS.map((partner) => (
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            {DISPLAYED_SUPPLIERS.map((supplier) => (
               <div
-                key={partner.name}
-                className="group flex flex-col items-center justify-between rounded-xl border border-[#E6ECE7] bg-white px-3.5 py-4 text-center shadow-arch-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD6CE] hover:shadow-arch"
+                key={supplier.id}
+                className="group flex flex-col justify-between rounded-2xl border border-[#DCE3DE] bg-white p-6 shadow-arch-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CBD6CE] hover:shadow-arch"
               >
-                <div className="flex h-16 w-full items-center justify-center">
-                  <ResilientImage
-                    src={partner.logo}
-                    alt={`${partner.name} — approved material partner`}
-                    className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.05]"
-                    containerClassName="flex h-full w-full items-center justify-center"
-                    fallbackTitle={partner.name}
-                  />
+                <div>
+                  <div className="flex h-24 w-full items-center justify-center rounded-xl border border-[#EDF1EE] bg-white p-4">
+                    <ResilientImage
+                      src={supplier.logo!}
+                      alt={supplier.alt}
+                      className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-200 group-hover:scale-[1.04]"
+                      containerClassName="flex h-full w-full items-center justify-center"
+                      fallbackTitle={supplier.displayName}
+                    />
+                  </div>
+                  <h4 className="mt-4 font-display text-base font-bold text-[#132230]">
+                    {supplier.displayName}
+                  </h4>
+                  <p className="mt-0.5 text-[11px] font-medium text-[#627688]">
+                    {supplier.legalName}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#4A5E70]">
+                    {supplier.materials}
+                  </p>
                 </div>
-                <span className="mt-2.5 text-[11px] font-medium text-[#627688] leading-snug">
-                  {partner.specialty}
-                </span>
+
+                <div className="mt-4 flex flex-wrap gap-1.5 border-t border-[#EDF1EE] pt-3.5">
+                  {supplier.groups.map((group) => (
+                    <span
+                      key={group}
+                      className="rounded-md bg-[#F3F7F4] px-2.5 py-1 text-[11px] font-medium text-[#334657]"
+                    >
+                      {group}
+                    </span>
+                  ))}
+                </div>
               </div>
             ))}
           </div>

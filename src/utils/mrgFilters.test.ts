@@ -7,7 +7,16 @@ import {
   filterServices,
   validateEnquiryForm,
 } from './mrgFilters';
-import { PROJECT_REGISTER, SERVICES } from '../data/mrgData';
+import {
+  ALL_SUPPLIERS,
+  DEVELOPER_PROJECTS,
+  FEATURED_PROJECTS,
+  MAIN_SUPPLIERS,
+  ORGANIZATION_GROUPS,
+  OTHER_SUPPLIERS,
+  PROJECT_REGISTER,
+  SERVICES,
+} from '../data/mrgData';
 
 test('filterServices returns all services for "all" category', () => {
   const result = filterServices(SERVICES, 'all');
@@ -77,4 +86,33 @@ test('validateEnquiryForm catches missing/invalid inputs and accepts valid data'
 test('createEnquiryReference produces deterministic structured reference code', () => {
   const ref = createEnquiryReference(new Date('2026-04-15T10:00:00Z'), 7);
   assert.equal(ref, 'MRG-20260415-007');
+});
+
+test('supplier logo display, project images, and compliance rules are enforced', () => {
+  assert.equal(MAIN_SUPPLIERS.length, 12);
+  assert.equal(OTHER_SUPPLIERS.length, 6);
+  assert.equal(DEVELOPER_PROJECTS.length, 18);
+
+  const banned = /\b(basf|pidilite|falcon|styro)\b/i;
+  for (const s of ALL_SUPPLIERS) {
+    assert.equal(banned.test(s.displayName), false, `Banned supplier found: ${s.displayName}`);
+    assert.equal(banned.test(s.legalName), false, `Banned supplier legal name found: ${s.legalName}`);
+  }
+
+  const displayedSuppliers = ALL_SUPPLIERS.filter((s) => s.approvedToPublish && Boolean(s.logo));
+  assert.deepEqual(
+    displayedSuppliers.map((s) => s.id),
+    ['awazel', 'sika', 'al-gurg-fosroc']
+  );
+  assert.ok(displayedSuppliers.every((s) => !s.website));
+
+  for (const group of ORGANIZATION_GROUPS) {
+    for (const org of group.items) {
+      assert.equal(org.approvedToPublish, false, `Organization logo should remain gated: ${org.id}`);
+      assert.equal(/private sector client|government.*client/i.test(org.alt), false);
+    }
+  }
+
+  assert.equal(FEATURED_PROJECTS.length, 10);
+  assert.ok(FEATURED_PROJECTS.every((p) => p.approvedToPublish === true));
 });

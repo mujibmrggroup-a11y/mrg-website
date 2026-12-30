@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import {
   COMPLETED_PROJECTS,
+  DEVELOPER_PROJECTS,
   FEATURED_PROJECTS,
   ONGOING_PROJECTS,
   PROJECT_REGISTER,
@@ -17,12 +18,24 @@ import { TiltCard } from './TiltCard';
 type StatusTab = 'all' | ProjectStatus;
 const PAGE_SIZE = 24;
 
-export function ProjectsSection() {
+interface ProjectsSectionProps {
+  externalSearchQuery?: { term: string; nonce: number } | null;
+}
+
+export function ProjectsSection({ externalSearchQuery }: ProjectsSectionProps) {
   const [statusTab, setStatusTab] = useState<StatusTab>('completed');
   const [selectedScope, setSelectedScope] = useState<'All' | ProjectRecord['scopeGroup']>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const reveal = useReveal<HTMLDivElement>();
+
+  useEffect(() => {
+    if (!externalSearchQuery) return;
+    setStatusTab('all');
+    setSelectedScope('All');
+    setSearchQuery(externalSearchQuery.term);
+    setVisibleCount(PAGE_SIZE);
+  }, [externalSearchQuery]);
 
   const statusPool = useMemo(() => {
     if (statusTab === 'completed') return COMPLETED_PROJECTS;
@@ -93,18 +106,9 @@ export function ProjectsSection() {
         {/* 2 Elevated 3D Landmark Cards */}
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {primaryProjects.map((item, idx) => {
-            const clientColor =
-              idx === 0
-                ? 'text-[#4B6E13]'
-                : idx === 1
-                ? 'text-[#285C96]'
-                : 'text-[#9B540E]';
+            const orgColor = idx === 0 ? 'text-[#285C96]' : 'text-[#4B6E13]';
             const hoverBorder =
-              idx === 0
-                ? 'hover:border-[#84B22E]'
-                : idx === 1
-                ? 'hover:border-[#64A1E0]'
-                : 'hover:border-[#DE8D2E]';
+              idx === 0 ? 'hover:border-[#64A1E0]' : 'hover:border-[#84B22E]';
             return (
               <TiltCard
                 key={item.id}
@@ -129,12 +133,14 @@ export function ProjectsSection() {
                     <span>{item.location}</span>
                     <span aria-hidden="true" className="mx-1.5">·</span>
                     <span>{item.scope}</span>
+                    <span aria-hidden="true" className="mx-1.5">·</span>
+                    <span>{item.status}</span>
                   </p>
                   <h3 className="mt-2 font-display text-lg font-bold leading-snug text-[#132230]">
                     {item.title}
                   </h3>
-                  <p className={`mt-1 text-xs font-semibold ${clientColor}`}>
-                    {item.client}
+                  <p className={`mt-1 text-xs font-semibold ${orgColor}`}>
+                    {item.organization}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-[#4A5E70]">
                     {item.detail}
@@ -145,7 +151,7 @@ export function ProjectsSection() {
           })}
         </div>
 
-        {/* Remaining 8 genuine portfolio renders in balanced 2x4 symmetric grid */}
+        {/* Remaining 8 genuine portfolio images in balanced 2x4 symmetric grid */}
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {galleryProjects.map((item) => (
             <article
@@ -168,13 +174,57 @@ export function ProjectsSection() {
                 <h3 className="mt-1 font-display text-sm font-bold leading-snug text-[#132230]">
                   {item.title}
                 </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4A5E70]">
+                  {item.detail}
+                </p>
               </div>
             </article>
           ))}
         </div>
 
+        {/* Selected Ongoing & Recent Developments (clean cards, no outbound website links) */}
+        <div className="mt-12 rounded-2xl border border-[#DCE3DE] bg-white p-6 shadow-arch-sm sm:p-8">
+          <div className="flex flex-col gap-2 border-b border-[#E6ECE7] pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-[#4B6E13]">
+                Ongoing &amp; Recent Developments
+              </p>
+              <h3 className="mt-1 font-display text-xl font-bold text-[#132230]">
+                Selected developer projects across the UAE
+              </h3>
+            </div>
+            <p className="text-xs text-[#627688]">
+              18 major community, hospitality, retail, and infrastructure developments
+            </p>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {DEVELOPER_PROJECTS.map((proj) => (
+              <article
+                key={proj.id}
+                className="flex flex-col justify-between rounded-xl border border-[#E6ECE7] bg-[#F8FAF8] p-4"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-3">
+                    <h4 className="font-display text-sm font-bold leading-snug text-[#132230]">
+                      {proj.name}
+                    </h4>
+                    <span className="shrink-0 text-[11px] font-medium text-[#4B6E13]">
+                      {proj.status}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs font-medium text-[#285C96]">
+                    {proj.developer}
+                  </p>
+                  <p className="mt-2 text-xs text-[#4A5E70]">{proj.location}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
         {/* Elevated Rounded Complete Project Register (376 Completed + 18 Ongoing) */}
-        <div className="mt-14 overflow-hidden rounded-2xl border border-[#DCE3DE] bg-white shadow-arch">
+        <div id="project-register" className="mt-14 scroll-mt-24 overflow-hidden rounded-2xl border border-[#DCE3DE] bg-white shadow-arch">
           <div aria-hidden="true" className="h-1 w-full bg-mrg-tricolor" />
           <div className="flex flex-col gap-5 border-b border-[#DCE3DE] bg-gradient-to-r from-white to-[#F5F7F4] p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
             <div>

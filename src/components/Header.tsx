@@ -1,20 +1,24 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO, MEDIA_ASSETS } from '../data/mrgData';
+import type { PageRoute } from '../App';
 
 interface HeaderProps {
+  currentPage: PageRoute;
+  onNavigate: (route: PageRoute) => void;
   onRequestQuote: () => void;
 }
 
-const NAV_LINKS = [
-  { label: 'Systems', href: '#systems' },
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Clients', href: '#clients' },
-  { label: 'Contact', href: '#contact' },
-] as const;
+const NAV_LINKS: Array<{ label: string; route: PageRoute }> = [
+  { label: 'Home', route: 'home' },
+  { label: 'Systems', route: 'systems' },
+  { label: 'About', route: 'about' },
+  { label: 'Projects', route: 'projects' },
+  { label: 'Organizations', route: 'organizations' },
+  { label: 'Contact', route: 'contact' },
+];
 
-export function Header({ onRequestQuote }: HeaderProps) {
+export function Header({ currentPage, onNavigate, onRequestQuote }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -29,10 +33,11 @@ export function Header({ onRequestQuote }: HeaderProps) {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [currentPage]);
 
-  const handleNavClick = () => {
+  const handleSelect = (route: PageRoute) => {
     setMobileMenuOpen(false);
+    onNavigate(route);
   };
 
   return (
@@ -45,32 +50,42 @@ export function Header({ onRequestQuote }: HeaderProps) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 sm:px-6 lg:px-10">
         {/* Zone 1: Official MRG Group Logo */}
-        <a
-          href="#top"
+        <button
+          type="button"
+          onClick={() => handleSelect('home')}
           aria-label={COMPANY_INFO.brandName}
-          className="flex items-center shrink-0 focus-visible:rounded-md"
+          className="flex items-center shrink-0 focus-visible:rounded-md cursor-pointer"
         >
           <img
             src={MEDIA_ASSETS.logo}
             alt="MRG Group"
             className="h-9 w-auto object-contain sm:h-10"
           />
-        </a>
+        </button>
 
-        {/* Zone 2: 5 concise single-line text nav links */}
+        {/* Zone 2: Separate-page navigation */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[#334657]"
+          className="hidden md:flex items-center gap-6 text-sm font-medium text-[#334657]"
         >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="relative py-1 hover:text-[#132230] transition-colors duration-150 whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:rounded-full after:bg-gradient-to-r after:from-[#6E9B24] after:via-[#4382C7] after:to-[#C2701A] after:transition-[width] after:duration-200 hover:after:w-full"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = currentPage === link.route;
+            return (
+              <button
+                key={link.route}
+                type="button"
+                aria-current={active ? 'page' : undefined}
+                onClick={() => handleSelect(link.route)}
+                className={`relative py-1 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer after:absolute after:bottom-0 after:left-0 after:h-[2px] after:rounded-full after:bg-gradient-to-r after:from-[#6E9B24] after:via-[#4382C7] after:to-[#C2701A] after:transition-[width] after:duration-200 ${
+                  active
+                    ? 'font-semibold text-[#111E2B] after:w-full'
+                    : 'hover:text-[#132230] after:w-0 hover:after:w-full'
+                }`}
+              >
+                {link.label}
+              </button>
+            );
+          })}
         </nav>
 
         {/* Zone 3: 1 primary action + mobile menu button */}
@@ -110,16 +125,24 @@ export function Header({ onRequestQuote }: HeaderProps) {
           className="border-t border-[#DCE3DE] bg-gradient-to-b from-white to-[#F5F7F4] px-5 py-4 shadow-arch md:hidden"
         >
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={handleNavClick}
-                className="flex min-h-[46px] items-center rounded-lg px-3 text-base font-medium text-[#132230] transition-colors hover:bg-white hover:text-[#4B6E13]"
-              >
-                {link.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const active = currentPage === link.route;
+              return (
+                <button
+                  key={link.route}
+                  type="button"
+                  aria-current={active ? 'page' : undefined}
+                  onClick={() => handleSelect(link.route)}
+                  className={`flex min-h-[46px] w-full items-center rounded-lg px-3 text-left text-base font-medium transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-white font-semibold text-[#111E2B] shadow-arch-sm'
+                      : 'text-[#132230] hover:bg-white hover:text-[#4B6E13]'
+                  }`}
+                >
+                  {link.label}
+                </button>
+              );
+            })}
           </div>
           <button
             type="button"

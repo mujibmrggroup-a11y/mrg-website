@@ -1,27 +1,30 @@
 import { COMPANY_INFO, MEDIA_ASSETS, SERVICES } from '../data/mrgData';
+import type { PageRoute } from '../App';
 
 interface FooterProps {
+  onNavigate: (route: PageRoute) => void;
   onSelectService: (serviceName: string) => void;
 }
 
-export function Footer({ onSelectService }: FooterProps) {
+export function Footer({ onNavigate, onSelectService }: FooterProps) {
   return (
     <footer className="bg-gradient-to-br from-[#0E1821] via-[#132433] to-[#1D3219] text-slate-300">
       <div aria-hidden="true" className="h-1 w-full bg-mrg-tricolor" />
       <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-10 lg:py-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="sm:col-span-2 lg:col-span-4">
-            <a
-              href="#top"
+            <button
+              type="button"
+              onClick={() => onNavigate('home')}
               aria-label={COMPANY_INFO.brandName}
-              className="inline-flex items-center transition-opacity duration-150 hover:opacity-90"
+              className="inline-flex items-center transition-opacity duration-150 hover:opacity-90 cursor-pointer"
             >
               <img
                 src={MEDIA_ASSETS.logoTransparent}
                 alt="MRG Group"
                 className="h-11 w-auto object-contain brightness-110 sm:h-12"
               />
-            </a>
+            </button>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {COMPANY_INFO.legalName} Specialist waterproofing, thermal insulation,
               GRP tank lining, and industrial flooring contractor serving the UAE since{' '}
@@ -103,10 +106,11 @@ export function Footer({ onSelectService }: FooterProps) {
             © {new Date().getFullYear()} {COMPANY_INFO.legalName} All rights reserved.
           </p>
           <div className="flex flex-wrap items-center gap-6">
-            <a href="#systems" className="hover:text-white transition-colors">Systems</a>
-            <a href="#about" className="hover:text-white transition-colors">About</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+            <button type="button" onClick={() => onNavigate('systems')} className="hover:text-white transition-colors cursor-pointer">Systems</button>
+            <button type="button" onClick={() => onNavigate('about')} className="hover:text-white transition-colors cursor-pointer">About</button>
+            <button type="button" onClick={() => onNavigate('projects')} className="hover:text-white transition-colors cursor-pointer">Projects</button>
+            <button type="button" onClick={() => onNavigate('organizations')} className="hover:text-white transition-colors cursor-pointer">Organizations</button>
+            <button type="button" onClick={() => onNavigate('contact')} className="hover:text-white transition-colors cursor-pointer">Contact</button>
           </div>
         </div>
       </div>
